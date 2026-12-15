@@ -269,6 +269,31 @@ static const u32 sBirchSpeechShadowGfx[] = INCGFX_U32("graphics/birch_speech/sha
 static const u32 sBirchSpeechBgMap[] = INCGFX_U32("graphics/birch_speech/map.bin", ".smolTM");
 static const u16 sBirchSpeechBgGradientPal[] = INCGFX_U16("graphics/birch_speech/bg2.pal", ".gbapal");
 
+// Soul Gallery: the intro's text box (and its menus) use a gray inside and a
+// red border. Same layout as graphics/text_window/message_box.png:
+// 1 window fill, 2 text, 3 text shadow, 11/13/14 border, 12 inner edge.
+#define C(r, g, b) RGB((r) >> 3, (g) >> 3, (b) >> 3)
+static const u16 sIntroTextboxPal[16] =
+{
+    [0]  = C(112, 200, 160),
+    [1]  = C(176, 176, 184),
+    [2]  = C(40, 40, 48),
+    [3]  = C(128, 128, 136),
+    [4]  = C(224, 8, 8),
+    [5]  = C(248, 184, 112),
+    [6]  = C(32, 152, 8),
+    [7]  = C(144, 240, 144),
+    [8]  = C(48, 80, 200),
+    [9]  = C(160, 192, 240),
+    [10] = C(248, 248, 248),
+    [11] = C(152, 24, 32),
+    [12] = C(176, 176, 184),
+    [13] = C(72, 8, 16),
+    [14] = C(216, 48, 48),
+    [15] = C(72, 112, 160),
+};
+#undef C
+
 // Soul Gallery: Professor Dank, a 64x96 picture drawn as a 64x64 and a 64x32
 // piece (one sprite with two subsprites, so fades and hiding work as one)
 #define TAG_PROF_DANK 0x7A11
@@ -1493,6 +1518,7 @@ static void Task_NewGameBirchSpeech_WaitForSpriteFadeInWelcome(u8 taskId)
             InitWindows(sNewGameBirchSpeechTextWindows);
             LoadMainMenuWindowFrameTiles(0, 0xF3);
             LoadMessageBoxGfx(0, BIRCH_DLG_BASE_TILE_NUM, BG_PLTT_ID(15));
+            LoadPalette(sIntroTextboxPal, BG_PLTT_ID(15), PLTT_SIZE_4BPP);
             DrawDialogFrameWithCustomTile(0, TRUE, BIRCH_DLG_BASE_TILE_NUM);
             PutWindowTilemap(0);
             CopyWindowToVram(0, COPYWIN_GFX);
@@ -2275,6 +2301,7 @@ static void CB2_NewGameBirchSpeech_ReturnFromNamingScreen(void)
     InitWindows(sNewGameBirchSpeechTextWindows);
     LoadMainMenuWindowFrameTiles(0, 0xF3);
     LoadMessageBoxGfx(0, BIRCH_DLG_BASE_TILE_NUM, BG_PLTT_ID(15));
+    LoadPalette(sIntroTextboxPal, BG_PLTT_ID(15), PLTT_SIZE_4BPP);
     PutWindowTilemap(0);
     CopyWindowToVram(0, COPYWIN_FULL);
 }
