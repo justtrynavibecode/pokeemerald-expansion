@@ -269,16 +269,17 @@ static const u32 sBirchSpeechShadowGfx[] = INCGFX_U32("graphics/birch_speech/sha
 static const u32 sBirchSpeechBgMap[] = INCGFX_U32("graphics/birch_speech/map.bin", ".smolTM");
 static const u16 sBirchSpeechBgGradientPal[] = INCGFX_U16("graphics/birch_speech/bg2.pal", ".gbapal");
 
-// Soul Gallery: the intro's text box (and its menus) use a gray inside and a
-// red border. Same layout as graphics/text_window/message_box.png:
-// 1 window fill, 2 text, 3 text shadow, 11/13/14 border, 12 inner edge.
+// Soul Gallery: the intro's text box is a plain dark gray box with white text
+// and no border (the border colors match the black background). Same layout as
+// graphics/text_window/message_box.png: 1 window fill, 2 text, 3 text shadow,
+// 11/13/14 border, 12 inner edge.
 #define C(r, g, b) RGB((r) >> 3, (g) >> 3, (b) >> 3)
 static const u16 sIntroTextboxPal[16] =
 {
     [0]  = C(112, 200, 160),
-    [1]  = C(176, 176, 184),
-    [2]  = C(40, 40, 48),
-    [3]  = C(128, 128, 136),
+    [1]  = C(36, 36, 40),
+    [2]  = C(248, 248, 248),
+    [3]  = C(104, 104, 112),
     [4]  = C(224, 8, 8),
     [5]  = C(248, 184, 112),
     [6]  = C(32, 152, 8),
@@ -286,10 +287,10 @@ static const u16 sIntroTextboxPal[16] =
     [8]  = C(48, 80, 200),
     [9]  = C(160, 192, 240),
     [10] = C(248, 248, 248),
-    [11] = C(152, 24, 32),
-    [12] = C(176, 176, 184),
-    [13] = C(72, 8, 16),
-    [14] = C(216, 48, 48),
+    [11] = C(0, 0, 0),
+    [12] = C(36, 36, 40),
+    [13] = C(0, 0, 0),
+    [14] = C(0, 0, 0),
     [15] = C(72, 112, 160),
 };
 #undef C
