@@ -14,6 +14,7 @@
 #include "international_string_util.h"
 #include "link.h"
 #include "main.h"
+#include "m4a.h"
 #include "main_menu.h"
 #include "menu.h"
 #include "list_menu.h"
@@ -147,16 +148,15 @@
  * Task_NewGameBirchSpeech_SoItsPlayerName
  * Task_NewGameBirchSpeech_CreateNameYesNo
  * Task_NewGameBirchSpeech_ProcessNameYesNoMenu
- *  - If confirmed, advance to Task_NewGameBirchSpeech_SlidePlatformAway2.
- *  - Otherwise, return to Task_NewGameBirchSpeech_BoyOrGirl.
+ *  - If confirmed, Dank comments on the name, then Task_NewGameBirchSpeech_SlidePlatformAway2.
+ *  - Otherwise, return to the naming screen.
  *
  * Task_NewGameBirchSpeech_SlidePlatformAway2
  * Task_NewGameBirchSpeech_ReshowBirchLotad
  * Task_NewGameBirchSpeech_WaitForSpriteFadeInAndTextPrinter
  * Task_NewGameBirchSpeech_AreYouReady
  * Task_NewGameBirchSpeech_ShrinkPlayer
- * Task_NewGameBirchSpeech_WaitForPlayerShrink
- * Task_NewGameBirchSpeech_FadePlayerToWhite
+ *  - Soul Gallery: two shrink steps with Dank's lines, then a fade to black.
  * Task_NewGameBirchSpeech_Cleanup
  *  - Advances to CB2_NewGame.
  *
@@ -224,6 +224,18 @@ static void Task_NewGameBirchSpeech_WhatsYourName(u8);
 static void Task_NewGameBirchSpeech_LookIntro(u8);
 static void Task_NewGameBirchSpeech_LookShowMenu(u8);
 static void Task_NewGameBirchSpeech_LookInput(u8);
+static void Task_Dank_StartRecallLarvitar(u8);
+static void Task_Dank_WaitRecallLarvitar(u8);
+static void Task_Dank_StopMusic(u8);
+static void Task_Dank_AzureLatch(u8);
+static void Task_Dank_ResumeMusic(u8);
+static void Task_Dank_InterestingChoice(u8);
+static void Task_Dank_WaitInterestingChoice(u8);
+static void Task_Dank_NameHuh(u8);
+static void Task_Dank_ShrinkGettingSmaller(u8);
+static void Task_Dank_ShrinkIsThatNormal(u8);
+static void Task_Dank_ShrinkWhatever(u8);
+static void Task_Dank_FadeToBlack(u8);
 static void Task_NewGameBirchSpeech_SlideOutOldGenderSprite(u8);
 static void Task_NewGameBirchSpeech_SlideInNewGenderSprite(u8);
 static void Task_NewGameBirchSpeech_WaitForWhatsYourNameToPrint(u8);
@@ -238,9 +250,6 @@ static void Task_NewGameBirchSpeech_ReshowBirchLotad(u8);
 static void Task_NewGameBirchSpeech_WaitForSpriteFadeInAndTextPrinter(u8);
 static void Task_NewGameBirchSpeech_AreYouReady(u8);
 static void Task_NewGameBirchSpeech_ShrinkPlayer(u8);
-static void SpriteCB_MovePlayerDownWhileShrinking(struct Sprite *);
-static void Task_NewGameBirchSpeech_WaitForPlayerShrink(u8);
-static void Task_NewGameBirchSpeech_FadePlayerToWhite(u8);
 static void Task_NewGameBirchSpeech_Cleanup(u8);
 static void SpriteCB_Null(struct Sprite *);
 static void Task_NewGameBirchSpeech_ReturnFromNamingScreenShowTextbox(u8);
@@ -259,6 +268,44 @@ static const u16 sBirchSpeechBgPals[][16] = {
 static const u32 sBirchSpeechShadowGfx[] = INCGFX_U32("graphics/birch_speech/shadow.png", ".4bpp.smol");
 static const u32 sBirchSpeechBgMap[] = INCGFX_U32("graphics/birch_speech/map.bin", ".smolTM");
 static const u16 sBirchSpeechBgGradientPal[] = INCGFX_U16("graphics/birch_speech/bg2.pal", ".gbapal");
+
+// Soul Gallery: Professor Dank, a 64x96 picture drawn as a 64x64 and a 64x32
+// piece (one sprite with two subsprites, so fades and hiding work as one)
+#define TAG_PROF_DANK 0x7A11
+#define DANK_X 136
+#define DANK_Y 48
+#define LARVITAR_X 88
+#define DANK_HAND_X 117
+#define DANK_HAND_Y 62
+static const u32 sProfDank_Gfx[] = INCGFX_U32("graphics/birch_speech/dank.png", ".4bpp");
+static const u16 sProfDank_Pal[] = INCGFX_U16("graphics/birch_speech/dank.png", ".gbapal");
+static const struct SpriteSheet sSpriteSheet_ProfDank = {sProfDank_Gfx, sizeof(sProfDank_Gfx), TAG_PROF_DANK};
+static const struct SpritePalette sSpritePalette_ProfDank = {sProfDank_Pal, TAG_PROF_DANK};
+static const struct OamData sOam_ProfDank =
+{
+    .shape = SPRITE_SHAPE(64x64),
+    .size = SPRITE_SIZE(64x64),
+    .priority = 0,
+};
+static const struct Subsprite sSubsprites_ProfDank[] =
+{
+    {.x = -32, .y = -48, .shape = SPRITE_SHAPE(64x64), .size = SPRITE_SIZE(64x64), .tileOffset = 0, .priority = 0},
+    {.x = -32, .y = 16, .shape = SPRITE_SHAPE(64x32), .size = SPRITE_SIZE(64x32), .tileOffset = 64, .priority = 0},
+};
+static const struct SubspriteTable sSubspriteTables_ProfDank[] =
+{
+    {ARRAY_COUNT(sSubsprites_ProfDank), sSubsprites_ProfDank},
+};
+static const struct SpriteTemplate sSpriteTemplate_ProfDank =
+{
+    .tileTag = TAG_PROF_DANK,
+    .paletteTag = TAG_PROF_DANK,
+    .oam = &sOam_ProfDank,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy,
+};
 
 static const u8 gText_SaveFileCorrupted[] = _("The save file is corrupted. The\nprevious save file will be loaded.");
 static const u8 gText_SaveFileErased[] = _("The save file has been erased\ndue to corruption or damage.");
@@ -527,14 +574,28 @@ static const struct BgTemplate sBirchBgTemplate = {
 
 static const struct ScrollArrowsTemplate sScrollArrowsTemplate_MainMenu = {2, 0x78, 8, 3, 0x78, 0x98, 3, 4, 1, 1, 0};
 
-static const union AffineAnimCmd sSpriteAffineAnim_PlayerShrink[] = {
-    AFFINEANIMCMD_FRAME(-2, -2, 0, 0x30),
+// Soul Gallery: the player shrinks in two steps so Professor Dank can react
+#define SHRINK_STAGE1_FRAMES 64
+#define SHRINK_STAGE2_FRAMES 36
+#define SHRINK_STAGE1_SCALE (256 - SHRINK_STAGE1_FRAMES)
+#define SHRINK_FINAL_SCALE (SHRINK_STAGE1_SCALE - 2 * SHRINK_STAGE2_FRAMES)
+#define PLAYER_FEET_OFFSET 30
+
+static const union AffineAnimCmd sSpriteAffineAnim_PlayerShrink1[] = {
+    AFFINEANIMCMD_FRAME(-1, -1, 0, SHRINK_STAGE1_FRAMES),
+    AFFINEANIMCMD_END
+};
+
+static const union AffineAnimCmd sSpriteAffineAnim_PlayerShrink2[] = {
+    AFFINEANIMCMD_FRAME(SHRINK_STAGE1_SCALE, SHRINK_STAGE1_SCALE, 0, 0),
+    AFFINEANIMCMD_FRAME(-2, -2, 0, SHRINK_STAGE2_FRAMES),
     AFFINEANIMCMD_END
 };
 
 static const union AffineAnimCmd *const sSpriteAffineAnimTable_PlayerShrink[] =
 {
-    sSpriteAffineAnim_PlayerShrink
+    sSpriteAffineAnim_PlayerShrink1,
+    sSpriteAffineAnim_PlayerShrink2,
 };
 
 static const struct MenuAction sMenuActions_Gender[] = {
@@ -1407,8 +1468,8 @@ static void Task_NewGameBirchSpeech_WaitToShowBirch(u8 taskId)
     else
     {
         spriteId = gTasks[taskId].tBirchSpriteId;
-        gSprites[spriteId].x = 136;
-        gSprites[spriteId].y = 60;
+        gSprites[spriteId].x = DANK_X;
+        gSprites[spriteId].y = DANK_Y;
         gSprites[spriteId].invisible = FALSE;
         gSprites[spriteId].oam.objMode = ST_OAM_OBJ_BLEND;
         NewGameBirchSpeech_StartFadeInTarget1OutTarget2(taskId, 10);
@@ -1448,7 +1509,8 @@ static void Task_NewGameBirchSpeech_ThisIsAPokemon(u8 taskId)
     if (!gPaletteFade.active && !RunTextPrintersAndIsPrinter0Active())
     {
         gTasks[taskId].func = Task_NewGameBirchSpeech_MainSpeech;
-        StringExpandPlaceholders(gStringVar4, gText_ThisIsAPokemon);
+        NewGameBirchSpeech_ClearWindow(0); // the text starts with a pause, so clear the old page now
+        StringExpandPlaceholders(gStringVar4, gText_Dank_ThisIsLarvitar);
         AddTextPrinterWithCallbackForMessage(TRUE, NewGameBirchSpeech_WaitForThisIsPokemonText);
         sBirchSpeechMainTaskId = taskId;
     }
@@ -1460,7 +1522,7 @@ static void Task_NewGameBirchSpeech_MainSpeech(u8 taskId)
     {
         StringExpandPlaceholders(gStringVar4, gText_Birch_MainSpeech);
         AddTextPrinterForMessage(TRUE);
-        gTasks[taskId].func = Task_NewGameBirchSpeech_AndYouAre;
+        gTasks[taskId].func = Task_Dank_StartRecallLarvitar;
     }
 }
 
@@ -1470,12 +1532,12 @@ static void Task_NewGameBirchSpeechSub_InitPokeBall(u8 taskId)
 {
     u8 spriteId = gTasks[sBirchSpeechMainTaskId].tLotadSpriteId;
 
-    gSprites[spriteId].x = 100;
+    gSprites[spriteId].x = LARVITAR_X;
     gSprites[spriteId].y = 75;
     gSprites[spriteId].invisible = FALSE;
     gSprites[spriteId].data[0] = 0;
 
-    CreatePokeballSpriteToReleaseMon(spriteId, gSprites[spriteId].oam.paletteNum, 112, 58, 0, 0, 32, PALETTES_BG, SPECIES_LOTAD);
+    CreatePokeballSpriteToReleaseMon(spriteId, gSprites[spriteId].oam.paletteNum, 112, 58, 0, 0, 32, PALETTES_BG, SPECIES_LARVITAR);
     gTasks[taskId].func = Task_NewGameBirchSpeechSub_WaitForLotad;
     gTasks[sBirchSpeechMainTaskId].tTimer = 0;
 }
@@ -1507,6 +1569,89 @@ static void Task_NewGameBirchSpeechSub_WaitForLotad(u8 taskId)
 }
 
 #undef tState
+
+// Soul Gallery: Professor Dank calls LARVITAR back into its Poké Ball
+#define tBallSpriteId data[13]
+
+static void Task_Dank_StartRecallLarvitar(u8 taskId)
+{
+    if (!RunTextPrintersAndIsPrinter0Active())
+    {
+        u8 monSpriteId = gTasks[taskId].tLotadSpriteId;
+        struct Sprite *mon = &gSprites[monSpriteId];
+
+        NewGameBirchSpeech_ClearWindow(0);
+        mon->oam.affineMode = ST_OAM_AFFINE_NORMAL;
+        mon->affineAnimPaused = FALSE;
+        mon->x2 = 0;
+        mon->y2 = 0;
+        gTasks[taskId].tBallSpriteId = CreateTradePokeballSprite(monSpriteId, mon->oam.paletteNum, mon->x, mon->y - 12, 0, 0, 8, 0);
+        gTasks[taskId].tTimer = 0;
+        gTasks[taskId].func = Task_Dank_WaitRecallLarvitar;
+    }
+}
+
+static void Task_Dank_WaitRecallLarvitar(u8 taskId)
+{
+    struct Sprite *ball = &gSprites[gTasks[taskId].tBallSpriteId];
+
+    if (ball->callback != SpriteCallbackDummy)
+        return;
+    // Once closed, the ball flies back into Dank's hand
+    if (gTasks[taskId].tTimer == 0)
+    {
+        gTasks[taskId].data[14] = ball->x;
+        gTasks[taskId].data[15] = ball->y;
+    }
+    if (++gTasks[taskId].tTimer <= 16)
+    {
+        s32 t = gTasks[taskId].tTimer;
+        ball->x = gTasks[taskId].data[14] + (DANK_HAND_X - gTasks[taskId].data[14]) * t / 16;
+        ball->y = gTasks[taskId].data[15] + (DANK_HAND_Y - gTasks[taskId].data[15]) * t / 16 - (t * (16 - t)) / 8;
+        return;
+    }
+    DestroySprite(ball);
+    gSprites[gTasks[taskId].tLotadSpriteId].invisible = TRUE;
+    gSprites[gTasks[taskId].tLotadSpriteId].y2 = 0;
+    StringExpandPlaceholders(gStringVar4, gText_Dank_Sinnoh);
+    AddTextPrinterForMessage(TRUE);
+    gTasks[taskId].func = Task_Dank_StopMusic;
+}
+
+#undef tBallSpriteId
+
+// The music cuts out completely for about a second before the joke
+static void Task_Dank_StopMusic(u8 taskId)
+{
+    if (!RunTextPrintersAndIsPrinter0Active())
+    {
+        NewGameBirchSpeech_ClearWindow(0);
+        m4aMPlayStop(&gMPlayInfo_BGM);
+        gTasks[taskId].tTimer = 60;
+        gTasks[taskId].func = Task_Dank_AzureLatch;
+    }
+}
+
+static void Task_Dank_AzureLatch(u8 taskId)
+{
+    if (gTasks[taskId].tTimer)
+    {
+        gTasks[taskId].tTimer--;
+        return;
+    }
+    StringExpandPlaceholders(gStringVar4, gText_Dank_AzureLatch);
+    AddTextPrinterForMessage(TRUE);
+    gTasks[taskId].func = Task_Dank_ResumeMusic;
+}
+
+static void Task_Dank_ResumeMusic(u8 taskId)
+{
+    if (!RunTextPrintersAndIsPrinter0Active())
+    {
+        m4aMPlayContinue(&gMPlayInfo_BGM);
+        gTasks[taskId].func = Task_NewGameBirchSpeech_AndYouAre;
+    }
+}
 
 static void Task_NewGameBirchSpeech_AndYouAre(u8 taskId)
 {
@@ -1683,7 +1828,6 @@ static void Task_NewGameBirchSpeech_SlideInNewGenderSprite(u8 taskId)
 #define LOOK_WINDOW 3
 #define LOOK_ROW_DONE LOOK_PART_COUNT
 
-static const u8 sText_Birch_YourLook[] = _("Now tell me a little about\nhow you look!");
 static const u8 *const sLookRowNames[] = {COMPOUND_STRING("SKIN"), COMPOUND_STRING("HAIR"), COMPOUND_STRING("OUTFIT"), COMPOUND_STRING("DONE")};
 static const u8 sText_LookCursor[] = _("{RIGHT_ARROW}");
 static const u8 sText_LookLeft[] = _("{LEFT_ARROW}");
@@ -1720,9 +1864,7 @@ static void RecolorBirchPlayerSprite(u8 taskId)
 
 static void Task_NewGameBirchSpeech_LookIntro(u8 taskId)
 {
-    NewGameBirchSpeech_ClearWindow(0);
-    StringExpandPlaceholders(gStringVar4, sText_Birch_YourLook);
-    AddTextPrinterForMessage(TRUE);
+    // "What do you look like?" stays on screen while the colors are picked
     gTasks[taskId].tLookRow = 0;
     gTasks[taskId].func = Task_NewGameBirchSpeech_LookShowMenu;
 }
@@ -1748,7 +1890,7 @@ static void Task_NewGameBirchSpeech_LookInput(u8 taskId)
     {
         PlaySE(SE_SELECT);
         NewGameBirchSpeech_ClearGenderWindow(LOOK_WINDOW, TRUE);
-        gTasks[taskId].func = Task_NewGameBirchSpeech_WhatsYourName;
+        gTasks[taskId].func = Task_Dank_InterestingChoice;
         return;
     }
     if (JOY_NEW(DPAD_UP) && row > 0)
@@ -1781,6 +1923,20 @@ static void Task_NewGameBirchSpeech_LookInput(u8 taskId)
 }
 
 #undef tLookRow
+
+static void Task_Dank_InterestingChoice(u8 taskId)
+{
+    NewGameBirchSpeech_ClearWindow(0);
+    StringExpandPlaceholders(gStringVar4, gText_Dank_InterestingChoice);
+    AddTextPrinterForMessage(TRUE);
+    gTasks[taskId].func = Task_Dank_WaitInterestingChoice;
+}
+
+static void Task_Dank_WaitInterestingChoice(u8 taskId)
+{
+    if (!RunTextPrintersAndIsPrinter0Active())
+        gTasks[taskId].func = Task_NewGameBirchSpeech_WhatsYourName;
+}
 
 static void Task_NewGameBirchSpeech_WhatsYourName(u8 taskId)
 {
@@ -1840,15 +1996,28 @@ static void Task_NewGameBirchSpeech_ProcessNameYesNoMenu(u8 taskId)
     {
     case 0:
         PlaySE(SE_SELECT);
-        gSprites[gTasks[taskId].tPlayerSpriteId].oam.objMode = ST_OAM_OBJ_BLEND;
-        NewGameBirchSpeech_StartFadeOutTarget1InTarget2(taskId, 2);
-        NewGameBirchSpeech_StartFadePlatformIn(taskId, 1);
-        gTasks[taskId].func = Task_NewGameBirchSpeech_SlidePlatformAway2;
+        NewGameBirchSpeech_ClearWindow(0);
+        StringExpandPlaceholders(gStringVar4, gText_Dank_NameHuh);
+        AddTextPrinterForMessage(TRUE);
+        gTasks[taskId].func = Task_Dank_NameHuh;
         break;
     case MENU_B_PRESSED:
     case 1:
         PlaySE(SE_SELECT);
-        gTasks[taskId].func = Task_NewGameBirchSpeech_BoyOrGirl;
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+        gTasks[taskId].func = Task_NewGameBirchSpeech_StartNamingScreen;
+    }
+}
+
+static void Task_Dank_NameHuh(u8 taskId)
+{
+    if (!RunTextPrintersAndIsPrinter0Active())
+    {
+        NewGameBirchSpeech_ClearWindow(0);
+        gSprites[gTasks[taskId].tPlayerSpriteId].oam.objMode = ST_OAM_OBJ_BLEND;
+        NewGameBirchSpeech_StartFadeOutTarget1InTarget2(taskId, 2);
+        NewGameBirchSpeech_StartFadePlatformIn(taskId, 1);
+        gTasks[taskId].func = Task_NewGameBirchSpeech_SlidePlatformAway2;
     }
 }
 
@@ -1874,13 +2043,8 @@ static void Task_NewGameBirchSpeech_ReshowBirchLotad(u8 taskId)
         gSprites[gTasks[taskId].tBrendanSpriteId].invisible = TRUE;
         gSprites[gTasks[taskId].tMaySpriteId].invisible = TRUE;
         spriteId = gTasks[taskId].tBirchSpriteId;
-        gSprites[spriteId].x = 136;
-        gSprites[spriteId].y = 60;
-        gSprites[spriteId].invisible = FALSE;
-        gSprites[spriteId].oam.objMode = ST_OAM_OBJ_BLEND;
-        spriteId = gTasks[taskId].tLotadSpriteId;
-        gSprites[spriteId].x = 100;
-        gSprites[spriteId].y = 75;
+        gSprites[spriteId].x = DANK_X;
+        gSprites[spriteId].y = DANK_Y;
         gSprites[spriteId].invisible = FALSE;
         gSprites[spriteId].oam.objMode = ST_OAM_OBJ_BLEND;
         NewGameBirchSpeech_StartFadeInTarget1OutTarget2(taskId, 2);
@@ -1900,6 +2064,7 @@ static void Task_NewGameBirchSpeech_WaitForSpriteFadeInAndTextPrinter(u8 taskId)
         gSprites[gTasks[taskId].tLotadSpriteId].oam.objMode = ST_OAM_OBJ_NORMAL;
         if (!RunTextPrintersAndIsPrinter0Active())
         {
+            NewGameBirchSpeech_ClearWindow(0);
             gSprites[gTasks[taskId].tBirchSpriteId].oam.objMode = ST_OAM_OBJ_BLEND;
             gSprites[gTasks[taskId].tLotadSpriteId].oam.objMode = ST_OAM_OBJ_BLEND;
             NewGameBirchSpeech_StartFadeOutTarget1InTarget2(taskId, 2);
@@ -1934,55 +2099,101 @@ static void Task_NewGameBirchSpeech_AreYouReady(u8 taskId)
         gTasks[taskId].tPlayerSpriteId = spriteId;
         NewGameBirchSpeech_StartFadeInTarget1OutTarget2(taskId, 2);
         NewGameBirchSpeech_StartFadePlatformOut(taskId, 1);
-        StringExpandPlaceholders(gStringVar4, gText_Birch_AreYouReady);
-        AddTextPrinterForMessage(TRUE);
         gTasks[taskId].func = Task_NewGameBirchSpeech_ShrinkPlayer;
     }
 }
 
+#define sShrinkScale data[0]
+#define sShrinkStep data[1]
+#define sShrinkFrames data[2]
+#define sFeetY data[3]
+
+// Keeps the player's feet on the platform while the picture shrinks
+static void SpriteCB_ShrinkPlayer(struct Sprite *sprite)
+{
+    if (sprite->sShrinkFrames > 0)
+    {
+        sprite->sShrinkFrames--;
+        sprite->sShrinkScale -= sprite->sShrinkStep;
+    }
+    sprite->y = sprite->sFeetY - (PLAYER_FEET_OFFSET * sprite->sShrinkScale) / 256;
+}
+
 static void Task_NewGameBirchSpeech_ShrinkPlayer(u8 taskId)
 {
-    u8 spriteId;
-
     if (gTasks[taskId].tIsDoneFadingSprites)
     {
-        gSprites[gTasks[taskId].tPlayerSpriteId].oam.objMode = ST_OAM_OBJ_NORMAL;
-        if (!RunTextPrintersAndIsPrinter0Active())
-        {
-            spriteId = gTasks[taskId].tPlayerSpriteId;
-            gSprites[spriteId].oam.affineMode = ST_OAM_AFFINE_NORMAL;
-            gSprites[spriteId].affineAnims = sSpriteAffineAnimTable_PlayerShrink;
-            InitSpriteAffineAnim(&gSprites[spriteId]);
-            StartSpriteAffineAnim(&gSprites[spriteId], 0);
-            gSprites[spriteId].callback = SpriteCB_MovePlayerDownWhileShrinking;
-            BeginNormalPaletteFade(PALETTES_BG, 0, 0, 16, RGB_BLACK);
-            FadeOutBGM(4);
-            gTasks[taskId].func = Task_NewGameBirchSpeech_WaitForPlayerShrink;
-        }
+        struct Sprite *sprite = &gSprites[gTasks[taskId].tPlayerSpriteId];
+
+        sprite->oam.objMode = ST_OAM_OBJ_NORMAL;
+        sprite->oam.affineMode = ST_OAM_AFFINE_NORMAL;
+        sprite->affineAnims = sSpriteAffineAnimTable_PlayerShrink;
+        InitSpriteAffineAnim(sprite);
+        StartSpriteAffineAnim(sprite, 0);
+        sprite->sShrinkScale = 256;
+        sprite->sShrinkStep = 1;
+        sprite->sShrinkFrames = SHRINK_STAGE1_FRAMES;
+        sprite->sFeetY = sprite->y + PLAYER_FEET_OFFSET;
+        sprite->callback = SpriteCB_ShrinkPlayer;
+        NewGameBirchSpeech_ClearWindow(0);
+        StringExpandPlaceholders(gStringVar4, gText_Birch_AreYouReady);
+        AddTextPrinterForMessage(TRUE);
+        gTasks[taskId].func = Task_Dank_ShrinkGettingSmaller;
     }
 }
 
-static void Task_NewGameBirchSpeech_WaitForPlayerShrink(u8 taskId)
+static void Task_Dank_ShrinkGettingSmaller(u8 taskId)
 {
-    u8 spriteId = gTasks[taskId].tPlayerSpriteId;
-
-    if (gSprites[spriteId].affineAnimEnded)
-        gTasks[taskId].func = Task_NewGameBirchSpeech_FadePlayerToWhite;
+    if (!RunTextPrintersAndIsPrinter0Active())
+    {
+        StringExpandPlaceholders(gStringVar4, gText_Dank_GettingSmaller);
+        AddTextPrinterForMessage(TRUE);
+        gTasks[taskId].func = Task_Dank_ShrinkIsThatNormal;
+    }
 }
 
-static void Task_NewGameBirchSpeech_FadePlayerToWhite(u8 taskId)
+static void Task_Dank_ShrinkIsThatNormal(u8 taskId)
 {
-    u8 spriteId;
+    struct Sprite *sprite = &gSprites[gTasks[taskId].tPlayerSpriteId];
 
-    if (!gPaletteFade.active)
+    if (!RunTextPrintersAndIsPrinter0Active() && sprite->affineAnimEnded)
     {
-        spriteId = gTasks[taskId].tPlayerSpriteId;
-        gSprites[spriteId].callback = SpriteCB_Null;
-        SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP);
-        BeginNormalPaletteFade(PALETTES_OBJECTS, 0, 0, 16, RGB_WHITEALPHA);
+        StartSpriteAffineAnim(sprite, 1);
+        sprite->sShrinkScale = SHRINK_STAGE1_SCALE;
+        sprite->sShrinkStep = 2;
+        sprite->sShrinkFrames = SHRINK_STAGE2_FRAMES;
+        StringExpandPlaceholders(gStringVar4, gText_Dank_IsThatNormal);
+        AddTextPrinterForMessage(TRUE);
+        gTasks[taskId].func = Task_Dank_ShrinkWhatever;
+    }
+}
+
+static void Task_Dank_ShrinkWhatever(u8 taskId)
+{
+    struct Sprite *sprite = &gSprites[gTasks[taskId].tPlayerSpriteId];
+
+    if (!RunTextPrintersAndIsPrinter0Active() && sprite->affineAnimEnded)
+    {
+        StringExpandPlaceholders(gStringVar4, gText_Dank_Whatever);
+        AddTextPrinterForMessage(TRUE);
+        gTasks[taskId].func = Task_Dank_FadeToBlack;
+    }
+}
+
+static void Task_Dank_FadeToBlack(u8 taskId)
+{
+    if (!RunTextPrintersAndIsPrinter0Active())
+    {
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+        FadeOutBGM(4);
         gTasks[taskId].func = Task_NewGameBirchSpeech_Cleanup;
     }
 }
+
+#undef sShrinkScale
+#undef sShrinkStep
+#undef sShrinkFrames
+#undef sFeetY
 
 static void Task_NewGameBirchSpeech_Cleanup(u8 taskId)
 {
@@ -2072,18 +2283,9 @@ static void SpriteCB_Null(struct Sprite *sprite)
 {
 }
 
-static void SpriteCB_MovePlayerDownWhileShrinking(struct Sprite *sprite)
-{
-    u32 y;
-
-    y = (sprite->y << 16) + sprite->data[0] + 0xC000;
-    sprite->y = y >> 16;
-    sprite->data[0] = y;
-}
-
 static u8 NewGameBirchSpeech_CreateLotadSprite(u8 x, u8 y)
 {
-    return CreateMonPicSprite_Affine(SPECIES_LOTAD, FALSE, 0, MON_PIC_AFFINE_FRONT, x, y, 14, TAG_NONE);
+    return CreateMonPicSprite_Affine(SPECIES_LARVITAR, FALSE, 0, MON_PIC_AFFINE_FRONT, x, y, 14, TAG_NONE);
 }
 
 static void AddBirchSpeechObjects(u8 taskId)
@@ -2093,12 +2295,15 @@ static void AddBirchSpeechObjects(u8 taskId)
     u8 brendanSpriteId;
     u8 maySpriteId;
 
-    birchSpriteId = AddNewGameBirchObject(0x88, 0x3C, 1);
+    LoadSpriteSheet(&sSpriteSheet_ProfDank);
+    LoadSpritePalette(&sSpritePalette_ProfDank);
+    birchSpriteId = CreateSprite(&sSpriteTemplate_ProfDank, DANK_X, DANK_Y, 1);
+    SetSubspriteTables(&gSprites[birchSpriteId], sSubspriteTables_ProfDank);
     gSprites[birchSpriteId].callback = SpriteCB_Null;
     gSprites[birchSpriteId].oam.priority = 0;
     gSprites[birchSpriteId].invisible = TRUE;
     gTasks[taskId].tBirchSpriteId = birchSpriteId;
-    lotadSpriteId = NewGameBirchSpeech_CreateLotadSprite(100, 0x4B);
+    lotadSpriteId = NewGameBirchSpeech_CreateLotadSprite(LARVITAR_X, 0x4B);
     gSprites[lotadSpriteId].callback = SpriteCB_Null;
     gSprites[lotadSpriteId].oam.priority = 0;
     gSprites[lotadSpriteId].invisible = TRUE;

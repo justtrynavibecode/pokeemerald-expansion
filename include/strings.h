@@ -210,6 +210,15 @@ extern const u8 gText_Birch_WhatsYourName[];
 extern const u8 gText_Birch_SoItsPlayer[];
 extern const u8 gText_Birch_YourePlayer[];
 extern const u8 gText_Birch_AreYouReady[];
+// Soul Gallery: Professor Dank's introduction
+extern const u8 gText_Dank_ThisIsLarvitar[];
+extern const u8 gText_Dank_Sinnoh[];
+extern const u8 gText_Dank_AzureLatch[];
+extern const u8 gText_Dank_InterestingChoice[];
+extern const u8 gText_Dank_NameHuh[];
+extern const u8 gText_Dank_GettingSmaller[];
+extern const u8 gText_Dank_IsThatNormal[];
+extern const u8 gText_Dank_Whatever[];
 
 extern const u8 gText_BirchInTrouble[];
 extern const u8 gText_ConfirmStarterChoice[];
