@@ -1,4 +1,5 @@
 #include "global.h"
+#include "player_customization.h"
 #include "trainer_pokemon_sprites.h"
 #include "bg.h"
 #include "constants/rgb.h"
@@ -220,6 +221,9 @@ static void NewGameBirchSpeech_ShowGenderMenu(void);
 static s8 NewGameBirchSpeech_ProcessGenderMenuInput(void);
 static void NewGameBirchSpeech_ClearGenderWindow(u8, u8);
 static void Task_NewGameBirchSpeech_WhatsYourName(u8);
+static void Task_NewGameBirchSpeech_LookIntro(u8);
+static void Task_NewGameBirchSpeech_LookShowMenu(u8);
+static void Task_NewGameBirchSpeech_LookInput(u8);
 static void Task_NewGameBirchSpeech_SlideOutOldGenderSprite(u8);
 static void Task_NewGameBirchSpeech_SlideInNewGenderSprite(u8);
 static void Task_NewGameBirchSpeech_WaitForWhatsYourNameToPrint(u8);
@@ -419,6 +423,16 @@ static const struct WindowTemplate sNewGameBirchSpeechTextWindows[] =
         .height = 10,
         .paletteNum = 15,
         .baseBlock = 0x85
+    },
+    {
+        // Soul Gallery: character customization menu
+        .bg = 0,
+        .tilemapLeft = 2,
+        .tilemapTop = 2,
+        .width = 14,
+        .height = 8,
+        .paletteNum = 15,
+        .baseBlock = 0x10C
     },
     DUMMY_WIN_TEMPLATE
 };
@@ -665,6 +679,7 @@ static u32 InitMainMenu(bool8 returningFromOptionsMenu)
     DeactivateAllTextPrinters();
     LoadMainMenuWindowFrameTiles(0, MAIN_MENU_BORDER_TILE);
     LoadMainMenuGradient();
+    PlayerLook_RefreshObjectEventPalettes();
 
     SetGpuReg(REG_OFFSET_WIN0H, 0);
     SetGpuReg(REG_OFFSET_WIN0V, 0);
@@ -1349,6 +1364,7 @@ static void HighlightSelectedMainMenuItem(enum PartyMenuType menuType, u8 select
 
 static void Task_NewGameBirchSpeech_Init(u8 taskId)
 {
+    PlayerLook_Reset();
     SetGpuReg(REG_OFFSET_DISPCNT, 0);
     SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP);
     InitBgFromTemplate(&sBirchBgTemplate);
@@ -1594,13 +1610,13 @@ static void Task_NewGameBirchSpeech_ChooseGender(u8 taskId)
         PlaySE(SE_SELECT);
         gSaveBlock2Ptr->playerGender = gender;
         NewGameBirchSpeech_ClearGenderWindow(1, 1);
-        gTasks[taskId].func = Task_NewGameBirchSpeech_WhatsYourName;
+        gTasks[taskId].func = Task_NewGameBirchSpeech_LookIntro;
         break;
     case FEMALE:
         PlaySE(SE_SELECT);
         gSaveBlock2Ptr->playerGender = gender;
         NewGameBirchSpeech_ClearGenderWindow(1, 1);
-        gTasks[taskId].func = Task_NewGameBirchSpeech_WhatsYourName;
+        gTasks[taskId].func = Task_NewGameBirchSpeech_LookIntro;
         break;
     default: //repeat task if nothing is selected
         break;
@@ -1657,6 +1673,114 @@ static void Task_NewGameBirchSpeech_SlideInNewGenderSprite(u8 taskId)
         }
     }
 }
+
+// ---------------------------------------------------------------------------
+// Soul Gallery character customization: pick skin, hair and outfit colors
+// with a live preview on the player picture. Outfit styles can be added as a
+// new row later (VAR_PLAYER_LOOK keeps 4 bits free for it).
+// ---------------------------------------------------------------------------
+#define tLookRow data[12]
+#define LOOK_WINDOW 3
+#define LOOK_ROW_DONE LOOK_PART_COUNT
+
+static const u8 sText_Birch_YourLook[] = _("Now tell me a little about\nhow you look!");
+static const u8 *const sLookRowNames[] = {COMPOUND_STRING("SKIN"), COMPOUND_STRING("HAIR"), COMPOUND_STRING("OUTFIT"), COMPOUND_STRING("DONE")};
+static const u8 sText_LookCursor[] = _("{RIGHT_ARROW}");
+static const u8 sText_LookLeft[] = _("{LEFT_ARROW}");
+static const u8 sText_LookRight[] = _("{RIGHT_ARROW}");
+
+static void PrintLookMenu(u8 taskId)
+{
+    u32 row;
+    FillWindowPixelBuffer(LOOK_WINDOW, PIXEL_FILL(1));
+    for (row = 0; row <= LOOK_ROW_DONE; row++)
+    {
+        u32 y = row * 16;
+        if (row == (u32)gTasks[taskId].tLookRow)
+            AddTextPrinterParameterized(LOOK_WINDOW, FONT_NORMAL, sText_LookCursor, 0, y, TEXT_SKIP_DRAW, NULL);
+        AddTextPrinterParameterized(LOOK_WINDOW, FONT_NORMAL, sLookRowNames[row], 8, y, TEXT_SKIP_DRAW, NULL);
+        if (row < LOOK_ROW_DONE)
+        {
+            const u8 *name = PlayerLook_OptionName(row, PlayerLook_Get(row));
+            u32 x = 52;
+            AddTextPrinterParameterized(LOOK_WINDOW, FONT_NORMAL, sText_LookLeft, x, y, TEXT_SKIP_DRAW, NULL);
+            AddTextPrinterParameterized(LOOK_WINDOW, FONT_NORMAL, name, x + 8, y, TEXT_SKIP_DRAW, NULL);
+            x += 8 + GetStringWidth(FONT_NORMAL, name, 0) + 1;
+            AddTextPrinterParameterized(LOOK_WINDOW, FONT_NORMAL, sText_LookRight, x, y, TEXT_SKIP_DRAW, NULL);
+        }
+    }
+}
+
+static void RecolorBirchPlayerSprite(u8 taskId)
+{
+    u32 pic = gSaveBlock2Ptr->playerGender == MALE ? TRAINER_PIC_BRENDAN : TRAINER_PIC_MAY;
+    struct Sprite *sprite = &gSprites[gTasks[taskId].tPlayerSpriteId];
+    LoadPalette(GetTrainerFrontPicPalette(pic), OBJ_PLTT_ID(sprite->oam.paletteNum), PLTT_SIZE_4BPP);
+}
+
+static void Task_NewGameBirchSpeech_LookIntro(u8 taskId)
+{
+    NewGameBirchSpeech_ClearWindow(0);
+    StringExpandPlaceholders(gStringVar4, sText_Birch_YourLook);
+    AddTextPrinterForMessage(TRUE);
+    gTasks[taskId].tLookRow = 0;
+    gTasks[taskId].func = Task_NewGameBirchSpeech_LookShowMenu;
+}
+
+static void Task_NewGameBirchSpeech_LookShowMenu(u8 taskId)
+{
+    if (!RunTextPrintersAndIsPrinter0Active())
+    {
+        DrawMainMenuWindowBorder(&sNewGameBirchSpeechTextWindows[LOOK_WINDOW], 0xF3);
+        PrintLookMenu(taskId);
+        PutWindowTilemap(LOOK_WINDOW);
+        CopyWindowToVram(LOOK_WINDOW, COPYWIN_FULL);
+        gTasks[taskId].func = Task_NewGameBirchSpeech_LookInput;
+    }
+}
+
+static void Task_NewGameBirchSpeech_LookInput(u8 taskId)
+{
+    s32 row = gTasks[taskId].tLookRow;
+    bool32 redraw = FALSE, recolor = FALSE;
+
+    if (JOY_NEW(START_BUTTON) || (JOY_NEW(A_BUTTON) && row == LOOK_ROW_DONE))
+    {
+        PlaySE(SE_SELECT);
+        NewGameBirchSpeech_ClearGenderWindow(LOOK_WINDOW, TRUE);
+        gTasks[taskId].func = Task_NewGameBirchSpeech_WhatsYourName;
+        return;
+    }
+    if (JOY_NEW(DPAD_UP) && row > 0)
+    {
+        row--;
+        redraw = TRUE;
+    }
+    else if ((JOY_NEW(DPAD_DOWN) || JOY_NEW(A_BUTTON)) && row < LOOK_ROW_DONE)
+    {
+        row++;
+        redraw = TRUE;
+    }
+    else if (row < LOOK_ROW_DONE && (JOY_NEW(DPAD_LEFT) || JOY_NEW(DPAD_RIGHT)))
+    {
+        u32 count = PlayerLook_NumOptions(row), value = PlayerLook_Get(row);
+        value = JOY_NEW(DPAD_RIGHT) ? (value + 1) % count : (value + count - 1) % count;
+        PlayerLook_Set(row, value);
+        redraw = recolor = TRUE;
+    }
+
+    if (redraw)
+    {
+        PlaySE(SE_SELECT);
+        gTasks[taskId].tLookRow = row;
+        PrintLookMenu(taskId);
+        CopyWindowToVram(LOOK_WINDOW, COPYWIN_GFX);
+    }
+    if (recolor)
+        RecolorBirchPlayerSprite(taskId);
+}
+
+#undef tLookRow
 
 static void Task_NewGameBirchSpeech_WhatsYourName(u8 taskId)
 {

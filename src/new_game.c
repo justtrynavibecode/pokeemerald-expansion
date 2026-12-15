@@ -160,6 +160,7 @@ void ResetMenuAndMonGlobals(void)
 
 void NewGameInitData(void)
 {
+    u16 playerLook;
 #if IS_FRLG
     u8 rivalName[PLAYER_NAME_LENGTH + 1];
 #endif
@@ -169,6 +170,8 @@ void NewGameInitData(void)
 #if IS_FRLG
     StringCopy(rivalName, gSaveBlock1Ptr->rivalName);
 #endif
+    // Soul Gallery: keep the look chosen in the intro through the save reset
+    playerLook = VarGet(VAR_PLAYER_LOOK);
     gDifferentSaveFile = TRUE;
     gSaveBlock2Ptr->encryptionKey = 0;
     ZeroPlayerPartyMons();
@@ -184,6 +187,7 @@ void NewGameInitData(void)
     PlayTimeCounter_Reset();
     ClearPokedexFlags();
     InitEventData();
+    VarSet(VAR_PLAYER_LOOK, playerLook);
     ClearTVShowData();
     ResetGabbyAndTy();
     ClearSecretBases();
