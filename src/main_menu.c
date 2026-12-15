@@ -447,8 +447,59 @@ static const struct BgTemplate sMainMenuBgTemplates[] = {
         .paletteMode = 0,
         .priority = 3,
         .baseTile = 0
+    },
+    {
+        // Soul Gallery: gray-to-black gradient behind the menu
+        .bg = 2,
+        .charBaseIndex = 1,
+        .mapBaseIndex = 31,
+        .screenSize = 0,
+        .paletteMode = 0,
+        .priority = 3,
+        .baseTile = 0
     }
 };
+
+#define MAIN_MENU_GRADIENT_PAL 13
+
+// Gray at the top of the screen fading to black at the bottom, ordered-dithered
+// so the 16 shades blend smoothly.
+static void LoadMainMenuGradient(void)
+{
+    static const u8 sBayer[4][4] = {{0, 8, 2, 10}, {12, 4, 14, 6}, {3, 11, 1, 9}, {15, 7, 13, 5}};
+    u32 *tiles = (u32 *)BG_CHAR_ADDR(1);
+    u16 *map = (u16 *)BG_SCREEN_ADDR(31);
+    u16 pal[16];
+    u32 i, ty, y, x;
+
+    for (i = 0; i < 16; i++)
+    {
+        u32 g = (i * 14) / 15; // top of the screen is a mid gray
+        pal[i] = RGB(g, g, g);
+    }
+    LoadPalette(pal, BG_PLTT_ID(MAIN_MENU_GRADIENT_PAL), PLTT_SIZE_4BPP);
+
+    for (ty = 0; ty < DISPLAY_HEIGHT / 8; ty++)
+    {
+        for (y = 0; y < 8; y++)
+        {
+            u32 lineY = ty * 8 + y;
+            u32 level = ((DISPLAY_HEIGHT - 1 - lineY) * 15 * 16) / (DISPLAY_HEIGHT - 1); // in 1/16 steps
+            u32 row = 0;
+            for (x = 0; x < 8; x++)
+            {
+                u32 shade = level / 16 + ((level % 16) > sBayer[y % 4][x % 4] ? 1 : 0);
+                if (shade > 15)
+                    shade = 15;
+                row |= shade << (x * 4);
+            }
+            tiles[ty * 8 + y] = row;
+        }
+    }
+    for (y = 0; y < 32; y++)
+        for (x = 0; x < 32; x++)
+            map[y * 32 + x] = (y < DISPLAY_HEIGHT / 8 ? y : DISPLAY_HEIGHT / 8 - 1) | (MAIN_MENU_GRADIENT_PAL << 12);
+}
 
 static const struct BgTemplate sBirchBgTemplate = {
     .bg = 0,
@@ -613,11 +664,12 @@ static u32 InitMainMenu(bool8 returningFromOptionsMenu)
     InitWindows(sWindowTemplates_MainMenu);
     DeactivateAllTextPrinters();
     LoadMainMenuWindowFrameTiles(0, MAIN_MENU_BORDER_TILE);
+    LoadMainMenuGradient();
 
     SetGpuReg(REG_OFFSET_WIN0H, 0);
     SetGpuReg(REG_OFFSET_WIN0V, 0);
-    SetGpuReg(REG_OFFSET_WININ, 0);
-    SetGpuReg(REG_OFFSET_WINOUT, 0);
+    SetGpuReg(REG_OFFSET_WININ, WININ_WIN0_BG2);
+    SetGpuReg(REG_OFFSET_WINOUT, WINOUT_WIN01_BG2);
     SetGpuReg(REG_OFFSET_BLDCNT, 0);
     SetGpuReg(REG_OFFSET_BLDALPHA, 0);
     SetGpuReg(REG_OFFSET_BLDY, 0);
@@ -628,6 +680,7 @@ static u32 InitMainMenu(bool8 returningFromOptionsMenu)
     SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_WIN0_ON | DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP);
     ShowBg(0);
     HideBg(1);
+    ShowBg(2);
     CreateTask(Task_MainMenuCheckSaveFile, 0);
 
     return 0;
@@ -650,8 +703,8 @@ static void Task_MainMenuCheckSaveFile(u8 taskId)
     {
         SetGpuReg(REG_OFFSET_WIN0H, 0);
         SetGpuReg(REG_OFFSET_WIN0V, 0);
-        SetGpuReg(REG_OFFSET_WININ, WININ_WIN0_BG0 | WININ_WIN0_OBJ);
-        SetGpuReg(REG_OFFSET_WINOUT, WINOUT_WIN01_BG0 | WINOUT_WIN01_OBJ | WINOUT_WIN01_CLR);
+        SetGpuReg(REG_OFFSET_WININ, WININ_WIN0_BG0 | WININ_WIN0_BG2 | WININ_WIN0_OBJ);
+        SetGpuReg(REG_OFFSET_WINOUT, WINOUT_WIN01_BG0 | WINOUT_WIN01_BG2 | WINOUT_WIN01_OBJ | WINOUT_WIN01_CLR);
         SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_EFFECT_DARKEN | BLDCNT_TGT1_BG0);
         SetGpuReg(REG_OFFSET_BLDALPHA, 0);
         SetGpuReg(REG_OFFSET_BLDY, 7);
@@ -728,8 +781,8 @@ static void Task_MainMenuCheckBattery(u8 taskId)
     {
         SetGpuReg(REG_OFFSET_WIN0H, 0);
         SetGpuReg(REG_OFFSET_WIN0V, 0);
-        SetGpuReg(REG_OFFSET_WININ, WININ_WIN0_BG0 | WININ_WIN0_OBJ);
-        SetGpuReg(REG_OFFSET_WINOUT, WINOUT_WIN01_BG0 | WINOUT_WIN01_OBJ | WINOUT_WIN01_CLR);
+        SetGpuReg(REG_OFFSET_WININ, WININ_WIN0_BG0 | WININ_WIN0_BG2 | WININ_WIN0_OBJ);
+        SetGpuReg(REG_OFFSET_WINOUT, WINOUT_WIN01_BG0 | WINOUT_WIN01_BG2 | WINOUT_WIN01_OBJ | WINOUT_WIN01_CLR);
         SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_EFFECT_DARKEN | BLDCNT_TGT1_BG0);
         SetGpuReg(REG_OFFSET_BLDALPHA, 0);
         SetGpuReg(REG_OFFSET_BLDY, 7);
@@ -766,8 +819,8 @@ static void Task_DisplayMainMenu(u8 taskId)
     {
         SetGpuReg(REG_OFFSET_WIN0H, 0);
         SetGpuReg(REG_OFFSET_WIN0V, 0);
-        SetGpuReg(REG_OFFSET_WININ, WININ_WIN0_BG0 | WININ_WIN0_OBJ);
-        SetGpuReg(REG_OFFSET_WINOUT, WINOUT_WIN01_BG0 | WINOUT_WIN01_OBJ | WINOUT_WIN01_CLR);
+        SetGpuReg(REG_OFFSET_WININ, WININ_WIN0_BG0 | WININ_WIN0_BG2 | WININ_WIN0_OBJ);
+        SetGpuReg(REG_OFFSET_WINOUT, WINOUT_WIN01_BG0 | WINOUT_WIN01_BG2 | WINOUT_WIN01_OBJ | WINOUT_WIN01_CLR);
         SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_EFFECT_DARKEN | BLDCNT_TGT1_BG0);
         SetGpuReg(REG_OFFSET_BLDALPHA, 0);
         SetGpuReg(REG_OFFSET_BLDY, 7);
