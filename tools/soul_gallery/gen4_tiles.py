@@ -11,6 +11,9 @@ What it does
      yellow-greens in every Emerald tileset palette (FRLG sets untouched).
   2. General tileset: redraws the ground grass, tall grass, the forest tree
      (all its edge/shadow variants) and the flower animation.
+  3. Buildings: Emerald's navy outlines become soft dark grays, roofs lose
+     their ribbed / lattice textures for Gen 4 style horizontal shingles and
+     bands, and the house, Poke Center and Mart colours are retuned.
 """
 import io, math, subprocess, glob, os
 import numpy as np
@@ -50,6 +53,35 @@ GENERAL_PAL2_EXTRA = {5: (200, 144, 96), 7: (144, 96, 64), 8: (72, 48, 40)}
 
 FIELD_EFFECT_EXTRA = {(74, 90, 8): (40, 108, 64), (49, 65, 0): (24, 64, 48)}
 
+# Emerald's blue-navy outline ramp -> neutral dark grays (Gen 4 style)
+OUTLINE_SWAP = {
+    (41, 49, 90): (48, 44, 56),
+    (65, 74, 106): (80, 72, 88),
+    (98, 106, 123): (112, 108, 120),
+    (98, 98, 123): (112, 108, 120),
+    (131, 131, 139): (148, 144, 148),
+}
+COLOR_SWAP.update(OUTLINE_SWAP)
+
+# Building colours, set by palette index after the swaps above
+WINDOW = {9: (168, 216, 248), 10: (104, 168, 232)}
+PAL_SET = {
+    # Littleroot / Oldale house roofs: brick red
+    'data/tilesets/secondary/petalburg/palettes/10.pal':
+        {11: (248, 168, 128), 12: (224, 120, 88), 13: (184, 80, 72), 14: (136, 56, 64)},
+    # house walls: warm cream, wood trim, light blue glass
+    'data/tilesets/secondary/petalburg/palettes/06.pal':
+        {1: (255, 255, 248), 2: (248, 240, 224), 3: (232, 224, 200), 4: (208, 200, 176),
+         11: (232, 200, 144), 12: (208, 164, 112), 13: (176, 128, 88), 14: (136, 96, 72), **WINDOW},
+    'data/tilesets/secondary/petalburg/palettes/09.pal': WINDOW,
+    # Poke Center (and the red-roof house) reds
+    GEN + '/palettes/01.pal':
+        {11: (255, 184, 152), 12: (240, 120, 104), 13: (216, 72, 72), 14: (168, 48, 64)},
+    # Mart blues
+    GEN + '/palettes/00.pal':
+        {11: (136, 200, 248), 12: (96, 160, 240), 13: (72, 120, 208), 14: (56, 88, 168)},
+}
+
 def restyle_palettes():
     pals = sorted(glob.glob(os.path.join(ROOT, 'data/tilesets/*/*/palettes/*.pal')))
     pals += sorted(glob.glob(os.path.join(ROOT, 'graphics/field_effects/palettes/*.pal')))
@@ -69,6 +101,8 @@ def restyle_palettes():
         if rel == GEN + '/palettes/02.pal':
             for i, c in GENERAL_PAL2_EXTRA.items():
                 lines[3 + i] = '%d %d %d' % c
+        for i, c in PAL_SET.get(rel, {}).items():
+            lines[3 + i] = '%d %d %d' % c
         out = nl.join(lines)
         if out != text:
             open(p, 'w', newline='').write(out)
@@ -278,6 +312,85 @@ def flower_frames():
         frames.append(img)
     return frames
 
+# ---------------------------------------------------------------- buildings
+# Roof ramps sit at palette indices 11 (light) .. 14 (dark) in every building
+# palette used here.
+ROOF = (11, 12, 13, 14)
+PET = 'data/tilesets/secondary/petalburg'
+
+def shingle(x, y, b):
+    """Gen 4 style shingle courses, 4 px tall: a lit top row, the body with a
+    staggered seam, and a dark gap line."""
+    r = y % 4
+    seam = x == (3 if (y // 4) % 2 == 0 else 7)
+    v = b - 1 if r == 0 else b + 2 if r == 3 else b + 1 if seam else b
+    return ROOF[min(3, max(0, v))]
+
+def retexture(tile, style):
+    """Replace a roof tile's ribbed / tiled texture. Roof pixels that touch an
+    outline keep their colour so rims and eaves survive; the rest take the
+    local average shade, laid out as shingles or as soft horizontal bands."""
+    t = tile.copy()
+    isroof = np.isin(tile, ROOF)
+    level = np.where(isroof, tile.astype(int) - ROOF[0], 0)
+    for y in range(8):
+        for x in range(8):
+            if not isroof[y, x]:
+                continue
+            if any(0 <= x + dx < 8 and 0 <= y + dy < 8 and not isroof[y + dy, x + dx]
+                   for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                continue
+            if style == 'smooth':
+                ys, xs = slice(y, y + 1), slice(0, 8)
+            else:
+                ys, xs = slice(max(0, y - 1), y + 2), slice(max(0, x - 2), x + 3)
+            mean = level[ys, xs][isroof[ys, xs]].mean()
+            if style == 'smooth':
+                t[y, x] = ROOF[min(3, int(round(mean + (0.8 if y % 4 == 3 else 0))))]
+            else:
+                t[y, x] = shingle(x, y, int(round(mean)))
+    return t
+
+def paint_shingles(tile, x0, x1, y0, y1, b):
+    """Repaint a rectangle (inclusive) with plain shingles, whatever was there."""
+    t = tile.copy()
+    for y in range(y0, y1 + 1):
+        for x in range(x0, x1 + 1):
+            t[y, x] = shingle(x, y, b)
+    return t
+
+# Littleroot and Oldale house roofs (Petalburg tileset, palette 10)
+PET_ROOF = [514, 515, 516, 530, 531, 532, 546, 547, 548, 562, 563, 564, 610, 612, 626, 627, 628]
+# Oldale's smaller house: soft bands on the ridge, the brick-pattern body
+# repainted as plain shingles (rectangles x0, x1, y0, y1 keep the outline edges)
+PET_ROOF_SMOOTH = [520, 521, 522, 536, 537, 538]
+PET_ROOF_BODY = {552: (1, 7, 0, 7), 553: (0, 7, 0, 7), 554: (0, 6, 0, 7),
+                 568: (1, 7, 0, 1), 569: (0, 7, 0, 1), 570: (0, 6, 0, 1),
+                 536: (1, 7, 6, 7), 537: (0, 7, 6, 7), 538: (0, 6, 6, 7)}
+# Red-roof house (Petalburg City): upper slope, and the lattice front slope
+GEN_HOUSE_ROOF = [162, 163, 164, 178, 179, 180]
+GEN_HOUSE_LATTICE = {194: (3, 7, 0, 7), 195: (0, 7, 0, 7), 196: (0, 4, 0, 7),
+                     210: (3, 7, 0, 2), 211: (0, 7, 0, 2), 212: (0, 4, 0, 2)}
+# Poke Center / Mart roof crown (shared tiles, coloured by palette 1 / 0)
+GEN_DOME = [259, 260, 272, 273, 274, 275, 276, 288, 289, 304]
+
+def restyle_buildings(tiles):
+    for tid in GEN_HOUSE_ROOF:
+        set_tile(tiles, tid, retexture(get_tile(tiles, tid), 'shingle'))
+    for tid, (x0, x1, y0, y1) in GEN_HOUSE_LATTICE.items():
+        set_tile(tiles, tid, paint_shingles(get_tile(tiles, tid), x0, x1, y0, y1, 2))
+    for tid in GEN_DOME:
+        set_tile(tiles, tid, retexture(get_tile(tiles, tid), 'smooth'))
+    pet, ppal = read_png(PET + '/tiles.png')
+    pet = pet.copy()
+    for tid in PET_ROOF:
+        set_tile(pet, tid - 512, retexture(get_tile(pet, tid - 512), 'shingle'))
+    for tid in PET_ROOF_SMOOTH:
+        set_tile(pet, tid - 512, retexture(get_tile(pet, tid - 512), 'smooth'))
+    for tid, (x0, x1, y0, y1) in PET_ROOF_BODY.items():
+        set_tile(pet, tid - 512, paint_shingles(get_tile(pet, tid - 512), x0, x1, y0, y1, 2))
+    write_png(PET + '/tiles.png', pet, ppal)
+
 def main():
     restyle_palettes()
     tiles, pal = read_png(GEN + '/tiles.png')
@@ -285,6 +398,7 @@ def main():
     grass = draw_grass(tiles)
     draw_tall_grass(tiles, grass)
     draw_trees(tiles, grass)
+    restyle_buildings(tiles)
     frames = flower_frames()
     # the flower tiles in tiles.png hold frame 0 (the animation overwrites them)
     for tid, (x, y) in {508: (0, 0), 509: (8, 0), 510: (0, 8), 511: (8, 8)}.items():
