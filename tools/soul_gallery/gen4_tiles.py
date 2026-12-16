@@ -37,11 +37,11 @@ def write_png(path, arr, pal):
 
 # ---------------------------------------------------------------- palettes
 COLOR_SWAP = {
-    # grass ground
-    (164, 213, 197): (176, 232, 136),
-    (115, 197, 164): (128, 208, 104),
-    (65, 180, 131): (88, 176, 80),
-    (24, 164, 106): (56, 144, 64),
+    # grass ground (Platinum colors from carti's reference)
+    (164, 213, 197): (165, 198, 115),
+    (115, 197, 164): (123, 173, 82),
+    (65, 180, 131): (82, 148, 66),
+    (24, 164, 106): (56, 120, 56),
     # tree / bush greens
     (180, 255, 131): (128, 208, 96),
     (131, 197, 98): (72, 156, 72),
@@ -133,16 +133,31 @@ def set_tile(tiles, tid, t):
     w = tiles.shape[1] // 8
     tiles[(tid // w) * 8:(tid // w) * 8 + 8, (tid % w) * 8:(tid % w) * 8 + 8] = t
 
-# Ground grass: flat base with small zig-zag tufts in a staggered pattern
+# Ground grass: Platinum style, matched to carti's reference. Little sparkle
+# tufts (a light dot over a dark "v" row) on a lattice that repeats every 8 px
+# diagonally, which fits Emerald's grass metatile (tiles 2,3 / 3,2) exactly.
+GRASS_PATTERN = [
+    ".....#.#........",
+    "................",
+    "..........o.....",
+    "........#.#.#...",
+    ".........#.#....",
+    "................",
+    "..o.............",
+    "#.#.#...........",
+    ".............#.#",
+    "................",
+    "..o.............",
+    "#.#.#...........",
+    ".#.#............",
+    "................",
+    "..........o.....",
+    "........#.#.#...",
+]
+
 def grass_metatile():
-    g = np.full((16, 16), G_BASE, np.uint8)
-    def tuft(x, y):
-        for dx, dy in ((0, 1), (1, 0), (2, 1), (3, 0), (4, 1)):
-            g[(y + dy) % 16, (x + dx) % 16] = G_DARK
-        g[(y + 2) % 16, (x + 2) % 16] = G_LIGHT
-    tuft(1, 3)
-    tuft(9, 11)
-    return g
+    key = {'.': G_BASE, '#': G_DARK, 'o': G_LIGHT}
+    return np.array([[key[c] for c in row] for row in GRASS_PATTERN], np.uint8)
 
 def draw_grass(tiles):
     g = grass_metatile()
