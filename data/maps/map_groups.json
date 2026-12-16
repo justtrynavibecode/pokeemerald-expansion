@@ -74,7 +74,9 @@
     "gMapGroup_IndoorFiveIslandRoute_Frlg",
     "gMapGroup_IndoorTwoIslandRoute_Frlg",
     "gMapGroup_IndoorSixIslandRoute_Frlg",
-    "gMapGroup_IndoorSevenIslandRoute_Frlg"
+    "gMapGroup_IndoorSevenIslandRoute_Frlg",
+    "gMapGroup_SoulGallery_Overworld",
+    "gMapGroup_SoulGallery_Twinleaf"
   ],
   "gMapGroup_TownsAndRoutes": [
     "PetalburgCity",
@@ -1160,5 +1162,17 @@
   ],
   "gMapGroup_IndoorSevenIslandRoute_Frlg": [
     "SevenIsland_SevaultCanyon_House_Frlg"
+  ],
+  "gMapGroup_SoulGallery_Overworld": [
+    "TwinleafTown"
+  ],
+  "gMapGroup_SoulGallery_Twinleaf": [
+    "TwinleafTown_PlayersHouse_1F",
+    "TwinleafTown_PlayersHouse_2F",
+    "TwinleafTown_RivalsHouse_1F",
+    "TwinleafTown_RivalsHouse_2F",
+    "TwinleafTown_House1",
+    "TwinleafTown_House2",
+    "TwinleafTown_House3"
   ]
 }
