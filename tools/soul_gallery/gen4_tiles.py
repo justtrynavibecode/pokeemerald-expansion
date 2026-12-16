@@ -133,16 +133,15 @@ def set_tile(tiles, tid, t):
     w = tiles.shape[1] // 8
     tiles[(tid // w) * 8:(tid // w) * 8 + 8, (tid % w) * 8:(tid % w) * 8 + 8] = t
 
-# Ground grass (Platinum style): flat base with small "w" tufts, each with a
-# light tip, on a diagonal lattice so the pattern doesn't line up in rows
+# Ground grass: flat base with small zig-zag tufts in a staggered pattern
 def grass_metatile():
     g = np.full((16, 16), G_BASE, np.uint8)
-    def put(x, y, c):
-        g[y % 16, x % 16] = c
-    for x, y in ((1, 2), (9, 6), (5, 10), (13, 14)):
-        for dx, dy in ((0, 1), (1, 2), (2, 1), (3, 2), (4, 1)):
-            put(x + dx, y + dy, G_DARK)
-        put(x + 2, y, G_LIGHT)
+    def tuft(x, y):
+        for dx, dy in ((0, 1), (1, 0), (2, 1), (3, 0), (4, 1)):
+            g[(y + dy) % 16, (x + dx) % 16] = G_DARK
+        g[(y + 2) % 16, (x + 2) % 16] = G_LIGHT
+    tuft(1, 3)
+    tuft(9, 11)
     return g
 
 def draw_grass(tiles):
@@ -152,65 +151,32 @@ def draw_grass(tiles):
     set_tile(tiles, 3, g[0:8, 8:16])
     return g
 
-# Tall grass (Platinum style): a dense carpet of pointed tufts in two offset
-# rows per tile. Each tuft has light blade tips, a mid green body and a dark
-# base that the row in front overlaps; the gaps between tips are deep shadow.
-TUFT = [
-    "..L...L.",
-    ".LML.LML",
-    "LMMMLMMM",
-    "MMMMMMMD",
-    "MMMMMMDD",
-    "DMMMMDDD",
-    "DDMMDDDO",
-    "ODDDDDOO",
-]
-TUFT_COLORS = {'L': LIGHT, 'M': MID, 'D': DARK, 'O': OUTLINE}
-
-def tall_grass_rows():
-    """Returns the tile and a mask of the front (lower) row of tufts."""
-    t = np.full((16, 16), DARK, np.uint8)
-    front = np.zeros((16, 16), bool)
-    for oy, off in ((0, 0), (8, 4)):
-        for ox in (off, off + 8):
-            for r, row in enumerate(TUFT):
-                for k, ch in enumerate(row):
-                    if ch != '.':
-                        t[oy + r, (ox + k) % 16] = TUFT_COLORS[ch]
-                        front[oy + r, (ox + k) % 16] = oy == 8
-    return t, front
-
+# Tall grass: clumps of three pointed blades (light on the left side of each
+# blade, darker on the right) in an offset grid, with a soft shadow at the base
 def tall_grass_metatile(grass):
-    return tall_grass_rows()[0]
+    t = grass.copy()
+    def clump(ox, oy):
+        # base shadow
+        for x in range(1, 8):
+            t[(oy + 7) % 16, (ox + x) % 16] = G_DARKER
+        for bx, h in ((1, 5), (3, 7), (5, 6)):
+            for k in range(h):
+                y = (oy + 7 - k) % 16
+                xl, xr = (ox + bx) % 16, (ox + bx + 1) % 16
+                tip = k == h - 1
+                t[y, xl] = LIGHT if (tip or k > h - 3) else MID
+                if not tip:
+                    t[y, xr] = DARK if k < 2 else MID
+            t[(oy + 7) % 16, (ox + bx) % 16] = DARK
+            t[(oy + 7) % 16, (ox + bx + 1) % 16] = OUTLINE
+    for ox, oy in ((0, 0), (8, 0), (4, 8), (12, 8)):
+        clump(ox, oy)
+    return t
 
 def draw_tall_grass(tiles, grass):
     t = tall_grass_metatile(grass)
     for tid, (x, y) in {16: (0, 0), 17: (8, 0), 32: (0, 8), 33: (8, 8)}.items():
         set_tile(tiles, tid, t[y:y + 8, x:x + 8])
-
-# The grass that covers the player's legs in tall grass (field effect) is the
-# front row of tufts, so it lines up with the tiles. The rustle frames keep
-# Emerald's flying leaves above it.
-FX_TALL_GRASS = 'graphics/field_effects/pics/tall_grass.png'
-FX_INDEX = {LIGHT: 1, MID: 2, DARK: 3, OUTLINE: 5}
-
-def draw_tall_grass_effect():
-    orig, pal = read_png(FX_TALL_GRASS)
-    t, front = tall_grass_rows()
-    cover = np.zeros((16, 16), np.uint8)
-    for y in range(10, 16):
-        for x in range(16):
-            if front[y, x]:
-                cover[y, x] = FX_INDEX[t[y, x]]
-    out = np.zeros_like(orig)
-    for f in range(orig.shape[1] // 16):
-        fr = out[:, f * 16:(f + 1) * 16]
-        if f:
-            src = orig[:, f * 16:(f + 1) * 16]
-            leaves = (np.arange(16)[:, None] < 10) & np.isin(src, (1, 2))
-            fr[leaves] = src[leaves]
-        fr[cover > 0] = cover[cover > 0]
-    write_png(FX_TALL_GRASS, out, pal)
 
 # The forest tree: 32 wide, from y=-8 (crown tip, drawn on the cell above) to y=32.
 # A bumpy round crown built from overlapping leaf lobes, lit from above: each
@@ -470,7 +436,6 @@ def main():
     tiles = tiles.copy()
     grass = draw_grass(tiles)
     draw_tall_grass(tiles, grass)
-    draw_tall_grass_effect()
     draw_trees(tiles, grass)
     restyle_buildings(tiles)
     restyle_ground(tiles)
