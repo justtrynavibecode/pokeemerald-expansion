@@ -569,6 +569,7 @@ enum
 #define OBJ_EVENT_PAL_TAG_METEORITE               0x1131
 #define OBJ_EVENT_PAL_TAG_SEAGALLOP               0x1132
 #define OBJ_EVENT_PAL_TAG_SS_ANNE                 0x1133
+#include "constants/event_objects_gen4.h" // Soul Gallery: Gen 4 NPC palettes
 
 #if OW_FOLLOWERS_POKEBALLS
 // Vanilla
