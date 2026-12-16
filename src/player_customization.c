@@ -57,6 +57,9 @@ static const u8 sBoyHairIdx[] = {9};
 static const u8 sBoyOutfitIdx[] = {5, 6, 7, 8};
 static const u8 sGirlHairIdx[] = {7, 8};
 static const u8 sGirlOutfitIdx[] = {12, 13};
+// The boy's Gen 4 style map sprite (Project Octagram hero) uses its own slots
+static const u8 sBoyMapHairIdx[] = {9, 10};
+static const u8 sBoyMapOutfitIdx[] = {5, 6};
 
 u32 PlayerLook_Get(enum PlayerLookPart part)
 {
@@ -109,13 +112,20 @@ static void Retint(u16 *pal, const u8 *indices, u32 count, u16 target)
     }
 }
 
-void PlayerLook_ApplyToPalette(u16 *pal, u32 gender)
+static void ApplyLook(u16 *pal, u32 gender, bool32 isMapSprite)
 {
     u32 skin = PlayerLook_Get(LOOK_SKIN), hair = PlayerLook_Get(LOOK_HAIR), outfit = PlayerLook_Get(LOOK_OUTFIT);
 
     if (skin)
         Retint(pal, sSkinIdx, ARRAY_COUNT(sSkinIdx), sSkinColors[skin]);
-    if (gender == MALE)
+    if (gender == MALE && isMapSprite)
+    {
+        if (hair)
+            Retint(pal, sBoyMapHairIdx, ARRAY_COUNT(sBoyMapHairIdx), sHairColors[hair]);
+        if (outfit)
+            Retint(pal, sBoyMapOutfitIdx, ARRAY_COUNT(sBoyMapOutfitIdx), sOutfitColors[outfit]);
+    }
+    else if (gender == MALE)
     {
         if (hair)
             Retint(pal, sBoyHairIdx, ARRAY_COUNT(sBoyHairIdx), sHairColors[hair]);
@@ -131,6 +141,11 @@ void PlayerLook_ApplyToPalette(u16 *pal, u32 gender)
     }
 }
 
+void PlayerLook_ApplyToPalette(u16 *pal, u32 gender)
+{
+    ApplyLook(pal, gender, FALSE);
+}
+
 // The map sprites read the player's palettes from these RAM copies. Only the
 // player's own gender is recolored, so the rival keeps the original colors.
 void PlayerLook_RefreshObjectEventPalettes(void)
@@ -143,8 +158,8 @@ void PlayerLook_RefreshObjectEventPalettes(void)
     CpuCopy16(gObjectEventPal_MayReflection, gPlayerLookPal_MayReflection, sizeof(gPlayerLookPal_MayReflection));
     if (gender == MALE)
     {
-        PlayerLook_ApplyToPalette(gPlayerLookPal_Brendan, MALE);
-        PlayerLook_ApplyToPalette(gPlayerLookPal_BrendanReflection, MALE);
+        ApplyLook(gPlayerLookPal_Brendan, MALE, TRUE);
+        ApplyLook(gPlayerLookPal_BrendanReflection, MALE, TRUE);
     }
     else
     {
