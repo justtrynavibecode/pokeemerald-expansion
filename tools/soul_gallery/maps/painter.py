@@ -30,6 +30,12 @@ SAND = {'tl': 0x118, 't': 0x119, 'tr': 0x11A, 'l': 0x120, 'c': 0x121, 'r': 0x122
         'bl': 0x128, 'b': 0x129, 'br': 0x12A}
 POND = {'tl': 0x0B0, 't': 0x0B1, 'tr': 0x0B2, 'l': 0x0B8, 'c': 0x0A1, 'r': 0x0BA,
         'in_tr': 0x0C2}
+SEA = 0x170
+# beach shoreline pieces (General). Water-side pieces are surfable water cells.
+SHORE_WATER = {'sand_e': 0x123, 'sand_w': 0x125, 'sand_n': 0x12C, 'sand_ne': 0x145, 'sand_nw': 0x146,
+               'diag_ne': 0x12B, 'diag_nw': 0x12D, 'diag_se': 0x11B, 'diag_sw': 0x11D}
+SHORE_SAND = {'water_n': 0x11C, 'diag_nw': 0x13D, 'diag_ne': 0x13E, 'c': 0x124}
+LEDGE = {'l': 0x0D5, 'm': 0x087, 'r': 0x0D6}   # jump south
 TREE = {'crownL': 0x1D4, 'crownR': 0x1D5, 'crownL_open': 0x1D6, 'crownR_open': 0x1D7,
         'trunkL': 0x1DC, 'trunkR': 0x1DD, 'trunkL_end': 0x1E4, 'trunkR_end': 0x1E5,
         'trunkL_end_open': 0x1E6, 'trunkR_end_open': 0x1E7,
@@ -68,7 +74,10 @@ class Painter:
         self.sand = set()
         self.pond = set()
         self.tall = set()
+        self.beach = set()
+        self.sea = set()
         self.doors = {}
+        self.edge_trees_continue = False   # set when the map below starts with trees
         self.border = border or [[TREE['crownL'], TREE['crownR']], [TREE['trunkL'], TREE['trunkR']]]
         self.fill(0, 0, w, h, fill)
 
@@ -178,6 +187,24 @@ class Painter:
             for xx in range(x, x + w):
                 self.pond.add((xx, yy))
 
+    def ledge(self, x0, x1, y):
+        """A one-way ledge you can jump down (south) from y-1 to y+1."""
+        for x in range(x0, x1 + 1):
+            m = LEDGE['l'] if x == x0 else LEDGE['r'] if x == x1 else LEDGE['m']
+            self.put(x, y, m)
+
+    def beach_rect(self, x, y, w, h):
+        """Beach sand: grass edges like a path, shoreline where it meets sea."""
+        for yy in range(y, y + h):
+            for xx in range(x, x + w):
+                self.beach.add((xx, yy))
+                self.sand.add((xx, yy))
+
+    def sea_rect(self, x, y, w, h):
+        for yy in range(y, y + h):
+            for xx in range(x, x + w):
+                self.sea.add((xx, yy))
+
     def tall_rect(self, x, y, w, h):
         for yy in range(y, y + h):
             for xx in range(x, x + w):
@@ -185,10 +212,10 @@ class Painter:
 
     # -- auto tiling ------------------------------------------------------------
     def _resolve_sand(self):
-        S = self.sand
+        S = self.sand | self.sea
         def has(x, y):
             return (x, y) in S or not self.inb(x, y)
-        for (x, y) in S:
+        for (x, y) in self.sand:
             if not self.inb(x, y):
                 continue
             n, s, w_, e = has(x, y - 1), has(x, y + 1), has(x - 1, y), has(x + 1, y)
@@ -222,6 +249,51 @@ class Painter:
             if not has(x, y + 1) and self.mid(x, y + 1) in (GRASS, FLOWER, TALL_GRASS):
                 self.put(x, y + 1, GRASS_BANK)
 
+    def _resolve_beach(self):
+        B, W = self.beach, self.sea
+        sea_or_out = lambda x, y: (x, y) in W
+        for (x, y) in B:
+            if not self.inb(x, y):
+                continue
+            if self.mid(x, y) != SAND['c']:
+                continue          # keeps its grass edge
+            if sea_or_out(x, y - 1):
+                m = SHORE_SAND['water_n']
+            elif sea_or_out(x - 1, y - 1):
+                m = SHORE_SAND['diag_nw']
+            elif sea_or_out(x + 1, y - 1):
+                m = SHORE_SAND['diag_ne']
+            else:
+                m = SHORE_SAND['c']
+            self.put(x, y, m)
+        land = lambda x, y: (x, y) in B
+        for (x, y) in W:
+            if not self.inb(x, y):
+                continue
+            n, w_, e = land(x, y - 1), land(x - 1, y), land(x + 1, y)
+            if n and e:
+                k = 'sand_ne'
+            elif n and w_:
+                k = 'sand_nw'
+            elif n:
+                k = 'sand_n'
+            elif e:
+                k = 'sand_e'
+            elif w_:
+                k = 'sand_w'
+            elif land(x + 1, y - 1):
+                k = 'diag_ne'
+            elif land(x - 1, y - 1):
+                k = 'diag_nw'
+            elif land(x + 1, y + 1):
+                k = 'diag_se'
+            elif land(x - 1, y + 1):
+                k = 'diag_sw'
+            else:
+                self.put(x, y, SEA)
+                continue
+            self.put(x, y, SHORE_WATER[k])
+
     def _resolve_tall(self):
         for (x, y) in self.tall:
             self.put(x, y, TALL_GRASS)
@@ -238,8 +310,9 @@ class Painter:
             self.put(x, y, T['crownL'] if (x - 1, y) in crownR else T['crownL_open'], 1, 0)
         for (x, y) in crownR:
             self.put(x, y, T['crownR'] if (x + 1, y) in crownL else T['crownR_open'], 1, 0)
+        edge = self.edge_trees_continue
         for (x, y) in trunkL:
-            if (x, y + 1) in crown:
+            if (x, y + 1) in crown or (edge and y + 1 == self.h):
                 m = T['trunkL']
             elif (x - 1, y) in trunk:
                 m = T['trunkL_end']
@@ -247,7 +320,7 @@ class Painter:
                 m = T['trunkL_end_open']
             self.put(x, y, m, 1, 0)
         for (x, y) in trunkR:
-            if (x, y + 1) in crown:
+            if (x, y + 1) in crown or (edge and y + 1 == self.h):
                 m = T['trunkR']
             elif (x + 1, y) in trunk:
                 m = T['trunkR_end']
@@ -268,6 +341,7 @@ class Painter:
 
     def resolve(self):
         self._resolve_sand()
+        self._resolve_beach()
         self._resolve_tall()
         self._resolve_pond()
         self._resolve_trees()

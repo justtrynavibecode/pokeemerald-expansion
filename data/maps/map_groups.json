@@ -76,7 +76,9 @@
     "gMapGroup_IndoorSixIslandRoute_Frlg",
     "gMapGroup_IndoorSevenIslandRoute_Frlg",
     "gMapGroup_SoulGallery_Overworld",
-    "gMapGroup_SoulGallery_Twinleaf"
+    "gMapGroup_SoulGallery_Twinleaf",
+    "gMapGroup_SoulGallery_Lakefront",
+    "gMapGroup_SoulGallery_Sandgem"
   ],
   "gMapGroup_TownsAndRoutes": [
     "PetalburgCity",
@@ -1164,7 +1166,11 @@
     "SevenIsland_SevaultCanyon_House_Frlg"
   ],
   "gMapGroup_SoulGallery_Overworld": [
-    "TwinleafTown"
+    "TwinleafTown",
+    "Route201",
+    "VerityLakefront",
+    "LakeVerity",
+    "SandgemTown"
   ],
   "gMapGroup_SoulGallery_Twinleaf": [
     "TwinleafTown_PlayersHouse_1F",
@@ -1174,5 +1180,20 @@
     "TwinleafTown_House1",
     "TwinleafTown_House2",
     "TwinleafTown_House3"
+  ],
+  "gMapGroup_SoulGallery_Lakefront": [
+    "VerityLakefront_Cabin"
+  ],
+  "gMapGroup_SoulGallery_Sandgem": [
+    "SandgemTown_Lab_1F",
+    "SandgemTown_Lab_2F",
+    "SandgemTown_PokemonCenter_1F",
+    "SandgemTown_PokemonCenter_2F",
+    "SandgemTown_Mart",
+    "SandgemTown_House1",
+    "SandgemTown_House2",
+    "SandgemTown_House3",
+    "SandgemTown_AssistantDorm",
+    "SandgemTown_ResearchStation"
   ]
 }

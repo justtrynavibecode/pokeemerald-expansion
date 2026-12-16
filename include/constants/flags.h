@@ -51,8 +51,8 @@
 
 #else
 
-#define FLAG_UNUSED_0x020    0x20 // Unused Flag
-#define FLAG_UNUSED_0x021    0x21 // Unused Flag
+#define FLAG_SG_RECEIVED_STARTER                     0x020 // Soul Gallery
+#define FLAG_SG_HIDE_LAB_STARTERS                    0x021 // Soul Gallery
 #define FLAG_UNUSED_0x022    0x22 // Unused Flag
 #define FLAG_UNUSED_0x023    0x23 // Unused Flag
 #define FLAG_UNUSED_0x024    0x24 // Unused Flag
@@ -665,14 +665,14 @@
 #define FLAG_HIDDEN_ITEM_ROUTE_105_BIG_PEARL                 (FLAG_HIDDEN_ITEMS_START + 0x6F)
 
 #define FLAG_SG_HIDDEN_TWINLEAF_POTION               0x264 // Soul Gallery
-#define FLAG_UNUSED_0x265  0x265 // Unused Flag
-#define FLAG_UNUSED_0x266  0x266 // Unused Flag
-#define FLAG_UNUSED_0x267  0x267 // Unused Flag
-#define FLAG_UNUSED_0x268  0x268 // Unused Flag
-#define FLAG_UNUSED_0x269  0x269 // Unused Flag
-#define FLAG_UNUSED_0x26A  0x26A // Unused Flag
-#define FLAG_UNUSED_0x26B  0x26B // Unused Flag
-#define FLAG_UNUSED_0x26C  0x26C // Unused Flag
+#define FLAG_SG_ITEM_ROUTE201_POTION                 0x265 // Soul Gallery
+#define FLAG_SG_HIDDEN_ROUTE201_ORAN_BERRY           0x266 // Soul Gallery
+#define FLAG_SG_HIDDEN_ROUTE201_POKE_BALL            0x267 // Soul Gallery
+#define FLAG_SG_HIDDEN_LAKEFRONT_POTION              0x268 // Soul Gallery
+#define FLAG_SG_HIDDEN_LAKE_VERITY_GREAT_BALL        0x269 // Soul Gallery
+#define FLAG_SG_ITEM_LAKE_VERITY_POKE_BALL           0x26A // Soul Gallery
+#define FLAG_SG_HIDDEN_SANDGEM_PEARL                 0x26B // Soul Gallery
+#define FLAG_SG_HIDDEN_SANDGEM_POTION                0x26C // Soul Gallery
 #define FLAG_UNUSED_0x26D  0x26D // Unused Flag
 #define FLAG_UNUSED_0x26E  0x26E // Unused Flag
 #define FLAG_UNUSED_0x26F  0x26F // Unused Flag

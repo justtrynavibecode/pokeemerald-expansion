@@ -611,6 +611,21 @@ gStdScripts_End::
 	.include "data/maps/TwinleafTown_House1/scripts.inc"
 	.include "data/maps/TwinleafTown_House2/scripts.inc"
 	.include "data/maps/TwinleafTown_House3/scripts.inc"
+	.include "data/maps/Route201/scripts.inc"
+	.include "data/maps/VerityLakefront/scripts.inc"
+	.include "data/maps/VerityLakefront_Cabin/scripts.inc"
+	.include "data/maps/LakeVerity/scripts.inc"
+	.include "data/maps/SandgemTown/scripts.inc"
+	.include "data/maps/SandgemTown_Lab_1F/scripts.inc"
+	.include "data/maps/SandgemTown_Lab_2F/scripts.inc"
+	.include "data/maps/SandgemTown_PokemonCenter_1F/scripts.inc"
+	.include "data/maps/SandgemTown_PokemonCenter_2F/scripts.inc"
+	.include "data/maps/SandgemTown_Mart/scripts.inc"
+	.include "data/maps/SandgemTown_House1/scripts.inc"
+	.include "data/maps/SandgemTown_House2/scripts.inc"
+	.include "data/maps/SandgemTown_House3/scripts.inc"
+	.include "data/maps/SandgemTown_AssistantDorm/scripts.inc"
+	.include "data/maps/SandgemTown_ResearchStation/scripts.inc"
 
 .if IS_FRLG
 

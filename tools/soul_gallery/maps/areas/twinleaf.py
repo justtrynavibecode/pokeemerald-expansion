@@ -257,7 +257,7 @@ TwinleafTown_PlayersHouse_2F_EventScript_WallClock::
     r2.sign(7, 1, 'RivalsNotebook', "A notebook full of battle plans... It says \"BEAT {PLAYER}!\" on every page.")
 
     # ---------------------------------------------------------------- houses
-    h1.npc('OBJ_EVENT_GFX_OLD_WOMAN', 2, 4, 'Grandma',
+    h1.npc('OBJ_EVENT_GFX_OLD_WOMAN', 1, 4, 'Grandma',
            "We moved here from Jubilife last year.\n\n"
            "The city kept getting bigger and louder. Twinleaf is so peaceful!",
            movement='MOVEMENT_TYPE_FACE_RIGHT', rx=0, ry=0)
@@ -265,10 +265,10 @@ TwinleafTown_PlayersHouse_2F_EventScript_WallClock::
            "Grandma says the lake is home to a legendary Pokemon.\n\n"
            "I go look every day but I never see anything...",
            rx=1, ry=1)
-    h2.npc('OBJ_EVENT_GFX_MAN_1', 3, 4, 'Builder',
+    h2.npc('OBJ_EVENT_GFX_MAN_1', 2, 4, 'Builder',
            "I helped build the three new houses here in town!\n\n"
            "They finally finished the last one this spring. Good, sturdy work, if I do say so.",
-           movement='MOVEMENT_TYPE_FACE_DOWN', rx=0, ry=0)
+           movement='MOVEMENT_TYPE_FACE_RIGHT', rx=0, ry=0)
     h2.npc('OBJ_EVENT_GFX_WOMAN_5', 8, 5, 'BuildersWife',
            "My husband built the playground too. The kids love it!",
            rx=1, ry=1)

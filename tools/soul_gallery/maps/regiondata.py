@@ -89,7 +89,7 @@ def alloc_flag(name, pool='items', comment='Soul Gallery'):
     if m:
         return int(m.group(1), 16)
     for v in FLAG_POOLS[pool]:
-        pat = re.compile(r'#define FLAG_UNUSED_0x%03X\s+0x%03X[^\n]*' % (v, v))
+        pat = re.compile(r'#define FLAG_UNUSED_0x%03X\s+0x0*%X\b[^\n]*' % (v, v))
         mm = pat.search(s)
         if mm:
             s = s[:mm.start()] + '#define %-44s 0x%03X // %s' % (name, v, comment) + s[mm.end():]
@@ -150,3 +150,57 @@ EARLY_FISHING = [('MAGIKARP', 5, 10), ('MAGIKARP', 5, 10),
                  ('MAGIKARP', 10, 20), ('GOLDEEN', 10, 20), ('FINNEON', 10, 20),
                  ('GOLDEEN', 20, 30), ('FINNEON', 20, 30), ('GYARADOS', 20, 30),
                  ('REMORAID', 20, 30), ('GYARADOS', 25, 35)]
+
+
+# ---------------------------------------------------------------------------
+# Connections from WORLD
+
+def _map_json(name):
+    return os.path.join(ROOT, 'data/maps', name, 'map.json')
+
+
+def link_world():
+    """Write map connections for every WORLD map that exists. Run after building maps."""
+    from mapdef import world_connections, map_const
+    present = {n: r for n, r in WORLD.items() if os.path.exists(_map_json(n))}
+    conns = world_connections(present)
+    for name, lst in conns.items():
+        path = _map_json(name)
+        with open(path) as f:
+            data = json.load(f)
+        data['connections'] = [{'map': map_const(o), 'offset': off, 'direction': d}
+                               for (d, o, off) in sorted(lst)] or None
+        with open(path, 'w') as f:
+            json.dump(data, f, indent=2)
+            f.write('\n')
+    return conns
+
+
+def check_edges():
+    """Report edge cells where one map is walkable and the connected map is not."""
+    import sgmap
+    from painter import layout_id
+    from mapdef import world_connections
+    present = {n: r for n, r in WORLD.items() if os.path.exists(_map_json(n))}
+    lays = {n: sgmap.Layout.load(layout_id(n)) for n in present}
+
+    def walk(L, x, y):
+        return ((L.blocks[y][x] >> 10) & 3) == 0
+    problems = []
+    for a, lst in world_connections(present).items():
+        ax, ay, aw, ah = present[a]
+        A = lays[a]
+        for (d, b, off) in lst:
+            bx, by, bw, bh = present[b]
+            B = lays[b]
+            if d in ('up', 'down'):
+                ya, yb = (0, bh - 1) if d == 'up' else (ah - 1, 0)
+                for wx in range(max(ax, bx), min(ax + aw, bx + bw)):
+                    if walk(A, wx - ax, ya) != walk(B, wx - bx, yb):
+                        problems.append((a, d, b, 'x=%d' % (wx - ax)))
+            else:
+                xa, xb = (0, bw - 1) if d == 'left' else (aw - 1, 0)
+                for wy in range(max(ay, by), min(ay + ah, by + bh)):
+                    if walk(A, xa, wy - ay) != walk(B, xb, wy - by):
+                        problems.append((a, d, b, 'y=%d' % (wy - ay)))
+    return problems
