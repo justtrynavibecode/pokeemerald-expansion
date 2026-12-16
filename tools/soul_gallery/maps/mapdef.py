@@ -141,6 +141,15 @@ class MapDef:
         self.add_script(body)
         return self.obj(gfx, x, y, lbl, movement, rx, ry, flag, elevation, local_id=local_id)
 
+    def trainer(self, gfx, x, y, name, trainer_const, intro, defeat, after,
+                movement='MOVEMENT_TYPE_FACE_DOWN', sight=3, rx=0, ry=0):
+        """A normal sight-range trainer. Team lives in src/data/trainers.party (placeholder)."""
+        lbl = self.label('EventScript', name)
+        ti, td, ta = (self.label('Text', name + k) for k in ('Intro', 'Defeat', 'After'))
+        self.add_script('%s::\n\ttrainerbattle_single %s, %s, %s\n\tmsgbox %s, MSGBOX_AUTOCLOSE\n\tend\n\n%s%s%s' % (
+            lbl, trainer_const, ti, td, ta, text_block(ti, intro), text_block(td, defeat), text_block(ta, after)))
+        return self.obj(gfx, x, y, lbl, movement, rx, ry, trainer_type='TRAINER_TYPE_NORMAL', sight=sight)
+
     def sign(self, x, y, name, text, kind='MSGBOX_SIGN', elevation=0):
         lbl = self.label('EventScript', name)
         tl = self.label('Text', name)

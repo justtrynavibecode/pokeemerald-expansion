@@ -40,3 +40,62 @@ def link_door(outside, door, inside, exits, dest_warp=0):
     for (x, y) in exits:
         inside.warp(x, y, outside.id, wi)
     return wi
+
+
+def pokemon_center(town, door, prefix, mapsec, heal_id, group, nurse_id, npcs=()):
+    """Standard Pokemon Center 1F/2F linked to `door`. Returns (pc1, pc2)."""
+    from mapdef import MapDef
+    import regiondata as R
+    pc1 = MapDef(prefix + '_PokemonCenter_1F', 'LAYOUT_POKEMON_CENTER_1F', mapsec,
+                 music='MUS_POKE_CENTER', indoor=True)
+    pc2 = MapDef(prefix + '_PokemonCenter_2F', 'LAYOUT_POKEMON_CENTER_2F', mapsec,
+                 music='MUS_POKE_CENTER', indoor=True)
+    wi = town.warp(door[0], door[1], pc1.id, 0)
+    pc1.warp(7, 8, town.id, wi, elevation=3)
+    pc1.warp(6, 8, town.id, wi, elevation=3)
+    pc1.warp(1, 6, pc2.id, 0, elevation=4)
+    pc2.warp(1, 6, pc1.id, 2, elevation=4)
+    pc2.warp(5, 1, 'MAP_UNION_ROOM', 0, elevation=3)
+    pc2.warp(9, 1, 'MAP_TRADE_CENTER', 0, elevation=3)
+    n = pc1.name
+    pc1.obj('OBJ_EVENT_GFX_NURSE', 7, 2, script=n + '_EventScript_Nurse', local_id=nurse_id)
+    pc1.add_script('''%(n)s_OnTransition:
+	setrespawn %(h)s
+	end
+
+%(n)s_EventScript_Nurse::
+	setvar VAR_0x800B, %(id)s
+	call Common_EventScript_PkmnCenterNurse
+	waitmessage
+	waitbuttonpress
+	release
+	end
+''' % {'n': n, 'h': heal_id, 'id': nurse_id})
+    pc1.on('MAP_SCRIPT_ON_TRANSITION', n + '_OnTransition')
+    pc1.on('MAP_SCRIPT_ON_RESUME', 'CableClub_OnResume')
+    for args in npcs:
+        pc1.npc(*args[:5], **args[5] if len(args) > 5 else {})
+    pc2.on('MAP_SCRIPT_ON_FRAME_TABLE', 'CableClub_OnFrame')
+    pc2.on('MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE', 'CableClub_OnWarp')
+    pc2.on('MAP_SCRIPT_ON_LOAD', 'CableClub_OnLoad')
+    pc2.on('MAP_SCRIPT_ON_TRANSITION', 'CableClub_OnTransition')
+    pc2.obj('OBJ_EVENT_GFX_TEALA', 6, 2, script='Common_EventScript_UnionRoomAttendant')
+    pc2.obj('OBJ_EVENT_GFX_TEALA', 2, 2, script='Common_EventScript_WirelessClubAttendant')
+    pc2.obj('OBJ_EVENT_GFX_TEALA', 10, 2, script='Common_EventScript_DirectCornerAttendant')
+    pc2.obj('OBJ_EVENT_GFX_MYSTERY_GIFT_MAN', 1, 2, script='CableClub_EventScript_MysteryGiftMan')
+    R.add_heal_location(heal_id, town.id, door[0], door[1] + 1, pc1.id, nurse_id)
+    return pc1, pc2
+
+
+def poke_mart(town, door, prefix, mapsec, clerk_id, items):
+    from mapdef import MapDef
+    mart = MapDef(prefix + '_Mart', 'LAYOUT_MART', mapsec, music='MUS_POKE_MART', indoor=True)
+    link_door(town, door, mart, [(3, 7), (4, 7)])
+    n = mart.name
+    mart.obj('OBJ_EVENT_GFX_MART_EMPLOYEE', 1, 3, script=n + '_EventScript_Clerk',
+             movement='MOVEMENT_TYPE_FACE_RIGHT', local_id=clerk_id)
+    mart.add_script('%s_EventScript_Clerk::\n\tlock\n\tfaceplayer\n\tmessage gText_HowMayIServeYou\n\twaitmessage\n'
+                    '\tpokemart %s_Items\n\tmsgbox gText_PleaseComeAgain, MSGBOX_DEFAULT\n\trelease\n\tend\n\n'
+                    '\t.align 2\n%s_Items:\n%s\tpokemartlistend\n' % (
+                        n, n, n, ''.join('\t.2byte %s\n' % i for i in items)))
+    return mart

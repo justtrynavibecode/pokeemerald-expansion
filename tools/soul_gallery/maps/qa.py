@@ -55,7 +55,10 @@ def main():
 
         def walkable(x, y):
             return 0 <= x < L.w and 0 <= y < L.h and ((L.blocks[y][x] >> 10) & 3) == 0
+        pair = L.pair
         for w in m['warp_events']:
+            if pair.behavior(L.blocks[w['y']][w['x']] & 0x3FF) == 0:
+                problems.append('%s: warp (%d,%d) is on a plain tile (no door/mat/stairs)' % (n, w['x'], w['y']))
             dest = w['dest_map']
             if dest in ('MAP_UNION_ROOM', 'MAP_TRADE_CENTER', 'MAP_DYNAMIC'):
                 continue

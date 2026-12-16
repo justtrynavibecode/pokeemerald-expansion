@@ -204,3 +204,36 @@ def check_edges():
                     if walk(A, xa, wy - ay) != walk(B, xb, wy - by):
                         problems.append((a, d, b, 'y=%d' % (wy - ay)))
     return problems
+
+
+# ---------------------------------------------------------------------------
+# Trainers (PLACEHOLDER teams: replace freely in src/data/trainers.party)
+OPP_H = os.path.join(ROOT, 'include/constants/opponents.h')
+PARTY = os.path.join(ROOT, 'src/data/trainers.party')
+
+
+def add_trainer(const, name, cls, pic, gender, mons, music=None):
+    """mons: [(Species, level)]. Returns the constant. Idempotent."""
+    import re
+    s = open(OPP_H).read()
+    if not re.search(r'#define %s\s' % const, s):
+        n = int(re.search(r'#define TRAINERS_COUNT_EMERALD\s+(\d+)', s).group(1))
+        mx = int(re.search(r'#define MAX_TRAINERS_COUNT_EMERALD\s+(\d+)', s).group(1))
+        assert n < mx, 'out of trainer slots: raise MAX_TRAINERS_COUNT_EMERALD'
+        anchor = '\n// NOTE: Because each Trainer'
+        s = s.replace(anchor, '\n#define %-35s %d // Soul Gallery%s' % (const, n, anchor), 1)
+        s = re.sub(r'(#define TRAINERS_COUNT_EMERALD\s+)\d+', r'\g<1>%d' % (n + 1), s)
+        open(OPP_H, 'w').write(s)
+    p = open(PARTY).read()
+    block = '=== %s ===\nName: %s\nClass: %s\nPic: %s\nGender: %s\nMusic: %s\nDouble Battle: No\nAI: Check Bad Move\n' % (
+        const, name, cls, pic, gender, music or gender)
+    for sp, lv in mons:
+        block += '\n%s\nLevel: %d\nIVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe\n' % (sp, lv)
+    start = p.find('=== %s ===' % const)
+    if start >= 0:
+        end = p.find('\n=== ', start + 1)
+        p = p[:start] + block + (p[end:] if end >= 0 else '')
+    else:
+        p = p.rstrip('\n') + '\n\n' + block
+    open(PARTY, 'w').write(p)
+    return const

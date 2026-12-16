@@ -626,6 +626,21 @@ gStdScripts_End::
 	.include "data/maps/SandgemTown_House3/scripts.inc"
 	.include "data/maps/SandgemTown_AssistantDorm/scripts.inc"
 	.include "data/maps/SandgemTown_ResearchStation/scripts.inc"
+	.include "data/maps/Route202/scripts.inc"
+	.include "data/maps/JubilifeCity/scripts.inc"
+	.include "data/maps/JubilifeCity_TVStation/scripts.inc"
+	.include "data/maps/JubilifeCity_TrainersSchool/scripts.inc"
+	.include "data/maps/JubilifeCity_ApartmentA/scripts.inc"
+	.include "data/maps/JubilifeCity_ApartmentB/scripts.inc"
+	.include "data/maps/JubilifeCity_GiggleswickStore/scripts.inc"
+	.include "data/maps/JubilifeCity_EntertainmentHall/scripts.inc"
+	.include "data/maps/JubilifeCity_Terminal/scripts.inc"
+	.include "data/maps/JubilifeCity_House1/scripts.inc"
+	.include "data/maps/JubilifeCity_House2/scripts.inc"
+	.include "data/maps/JubilifeCity_House3/scripts.inc"
+	.include "data/maps/JubilifeCity_PokemonCenter_1F/scripts.inc"
+	.include "data/maps/JubilifeCity_PokemonCenter_2F/scripts.inc"
+	.include "data/maps/JubilifeCity_Mart/scripts.inc"
 
 .if IS_FRLG
 

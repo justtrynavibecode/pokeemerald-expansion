@@ -673,10 +673,10 @@
 #define FLAG_SG_ITEM_LAKE_VERITY_POKE_BALL           0x26A // Soul Gallery
 #define FLAG_SG_HIDDEN_SANDGEM_PEARL                 0x26B // Soul Gallery
 #define FLAG_SG_HIDDEN_SANDGEM_POTION                0x26C // Soul Gallery
-#define FLAG_UNUSED_0x26D  0x26D // Unused Flag
-#define FLAG_UNUSED_0x26E  0x26E // Unused Flag
-#define FLAG_UNUSED_0x26F  0x26F // Unused Flag
-#define FLAG_UNUSED_0x270  0x270 // Unused Flag
+#define FLAG_SG_ITEM_ROUTE202_POTION                 0x26D // Soul Gallery
+#define FLAG_SG_HIDDEN_ROUTE202_POKE_BALL            0x26E // Soul Gallery
+#define FLAG_SG_HIDDEN_JUBILIFE_SUPER_POTION         0x26F // Soul Gallery
+#define FLAG_SG_ITEM_JUBILIFE_GREAT_BALL             0x270 // Soul Gallery
 #define FLAG_UNUSED_0x271  0x271 // Unused Flag
 #define FLAG_UNUSED_0x272  0x272 // Unused Flag
 #define FLAG_UNUSED_0x273  0x273 // Unused Flag

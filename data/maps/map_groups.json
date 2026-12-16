@@ -78,7 +78,8 @@
     "gMapGroup_SoulGallery_Overworld",
     "gMapGroup_SoulGallery_Twinleaf",
     "gMapGroup_SoulGallery_Lakefront",
-    "gMapGroup_SoulGallery_Sandgem"
+    "gMapGroup_SoulGallery_Sandgem",
+    "gMapGroup_SoulGallery_Jubilife"
   ],
   "gMapGroup_TownsAndRoutes": [
     "PetalburgCity",
@@ -1170,7 +1171,9 @@
     "Route201",
     "VerityLakefront",
     "LakeVerity",
-    "SandgemTown"
+    "SandgemTown",
+    "Route202",
+    "JubilifeCity"
   ],
   "gMapGroup_SoulGallery_Twinleaf": [
     "TwinleafTown_PlayersHouse_1F",
@@ -1195,5 +1198,20 @@
     "SandgemTown_House3",
     "SandgemTown_AssistantDorm",
     "SandgemTown_ResearchStation"
+  ],
+  "gMapGroup_SoulGallery_Jubilife": [
+    "JubilifeCity_TVStation",
+    "JubilifeCity_TrainersSchool",
+    "JubilifeCity_ApartmentA",
+    "JubilifeCity_ApartmentB",
+    "JubilifeCity_GiggleswickStore",
+    "JubilifeCity_EntertainmentHall",
+    "JubilifeCity_Terminal",
+    "JubilifeCity_House1",
+    "JubilifeCity_House2",
+    "JubilifeCity_House3",
+    "JubilifeCity_PokemonCenter_1F",
+    "JubilifeCity_PokemonCenter_2F",
+    "JubilifeCity_Mart"
   ]
 }
