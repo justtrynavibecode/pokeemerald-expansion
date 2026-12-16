@@ -228,6 +228,7 @@ static void Task_Dank_StartRecallLarvitar(u8);
 static void Task_Dank_WaitRecallLarvitar(u8);
 static void Task_Dank_StopMusic(u8);
 static void Task_Dank_AzureLatch(u8);
+static void Task_Dank_ZoomIn(u8);
 static void Task_Dank_ResumeMusic(u8);
 static void Task_Dank_InterestingChoice(u8);
 static void Task_Dank_WaitInterestingChoice(u8);
@@ -332,6 +333,39 @@ static const struct SpriteTemplate sSpriteTemplate_ProfDank =
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = SpriteCallbackDummy,
 };
+
+// Soul Gallery: dramatic zoom on Dank's face for the AZURE LATCH joke.
+// Two snaps scale the whole picture (its two pieces are moved apart by hand,
+// since subsprites don't follow the affine matrix), then the last snap cuts
+// to a close-up crop of his face.
+#define TAG_PROF_DANK_FACE 0x7A12
+#define DANK_ZOOM_X 120
+#define DANK_ZOOM_Y 56            // middle of the screen above the text box
+#define DANK_FACE_Y 18            // face centre row in dank.png
+#define DANK_ORIGIN_Y 48          // dank.png row at the sprite's position
+static const u32 sProfDankFace_Gfx[] = INCGFX_U32("graphics/birch_speech/dank_face.png", ".4bpp");
+static const struct SpriteSheet sSpriteSheet_ProfDankFace = {sProfDankFace_Gfx, sizeof(sProfDankFace_Gfx), TAG_PROF_DANK_FACE};
+static const struct OamData sOam_ProfDankFace =
+{
+    .affineMode = ST_OAM_AFFINE_DOUBLE,
+    .shape = SPRITE_SHAPE(64x64),
+    .size = SPRITE_SIZE(64x64),
+    .priority = 1,                // behind the text box
+};
+static const struct SpriteTemplate sSpriteTemplate_ProfDankFace =
+{
+    .tileTag = TAG_PROF_DANK_FACE,
+    .paletteTag = TAG_PROF_DANK,
+    .oam = &sOam_ProfDankFace,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy,
+};
+static EWRAM_DATA struct Subsprite sDankZoomSubsprites[2] = {0};
+static EWRAM_DATA struct SubspriteTable sDankZoomSubspriteTable = {0};
+static const s8 sDankShakeX[] = {5, -5, 4, -4, 3, -3, 2, -1, 0};
+static const s8 sDankShakeY[] = {-2, 2, -2, 1, -1, 1, 0, 0, 0};
 
 static const u8 gText_SaveFileCorrupted[] = _("The save file is corrupted. The\nprevious save file will be loaded.");
 static const u8 gText_SaveFileErased[] = _("The save file has been erased\ndue to corruption or damage.");
@@ -1654,31 +1688,143 @@ static void Task_Dank_StopMusic(u8 taskId)
     {
         NewGameBirchSpeech_ClearWindow(0);
         m4aMPlayStop(&gMPlayInfo_BGM);
-        gTasks[taskId].tTimer = 60;
+        gTasks[taskId].tTimer = 0;
+        gTasks[taskId].func = Task_Dank_ZoomIn;
+    }
+}
+
+// Turn on scaling for a sprite, with the matrix under our control
+static void Dank_StartAffine(struct Sprite *sprite)
+{
+    sprite->oam.affineMode = ST_OAM_AFFINE_DOUBLE;
+    InitSpriteAffineAnim(sprite);
+    sprite->affineAnimBeginning = FALSE;
+    sprite->affineAnimPaused = TRUE;
+}
+
+// The whole of Dank at `scale` (256 = normal), with his face at the zoom point
+static void Dank_ScaleBody(struct Sprite *dank, s32 scale)
+{
+    u32 i;
+
+    if (!(dank->oam.affineMode & ST_OAM_AFFINE_ON_MASK))
+        Dank_StartAffine(dank);
+    for (i = 0; i < ARRAY_COUNT(sDankZoomSubsprites); i++)
+    {
+        sDankZoomSubsprites[i] = sSubsprites_ProfDank[i];
+        sDankZoomSubsprites[i].priority = 1;
+    }
+    // piece centres (0,-16) and (0,32) move with the scale; double-size boxes
+    sDankZoomSubsprites[0].x = -64;
+    sDankZoomSubsprites[0].y = (-16 * scale) / 256 - 64;
+    sDankZoomSubsprites[1].x = -64;
+    sDankZoomSubsprites[1].y = (32 * scale) / 256 - 32;
+    // only the top piece: his legs would peek out under the text box
+    sDankZoomSubspriteTable.subspriteCount = 1;
+    sDankZoomSubspriteTable.subsprites = sDankZoomSubsprites;
+    SetSubspriteTables(dank, &sDankZoomSubspriteTable);
+    SetOamMatrixRotationScaling(dank->oam.matrixNum, scale, scale, 0);
+    dank->x = DANK_ZOOM_X;
+    dank->y = DANK_ZOOM_Y + ((DANK_ORIGIN_Y - DANK_FACE_Y) * scale) / 256;
+}
+
+static void Dank_ResetBody(struct Sprite *dank)
+{
+    FreeSpriteOamMatrix(dank);
+    dank->affineAnimPaused = FALSE;
+    CalcCenterToCornerVec(dank, dank->oam.shape, dank->oam.size, dank->oam.affineMode);
+    SetSubspriteTables(dank, sSubspriteTables_ProfDank);
+    dank->x = DANK_X;
+    dank->y = DANK_Y;
+    dank->x2 = 0;
+    dank->y2 = 0;
+}
+
+#define tZoomTimer data[12]
+#define tFaceSpriteId data[13]
+
+// Silence... then three snap zooms with a bang each, ending on his face
+static void Task_Dank_ZoomIn(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+    struct Sprite *dank = &gSprites[tBirchSpriteId];
+    struct Sprite *shaking = dank;
+    s32 sinceSnap = -1;
+
+    switch (tTimer)
+    {
+    case 30:
+        HideBg(1);   // the platform and backdrop drop away for the close-up
+        Dank_ScaleBody(dank, 384);
+        PlaySE(SE_BANG);
+        break;
+    case 48:
+        Dank_ScaleBody(dank, 512);
+        PlaySE(SE_BANG);
+        break;
+    case 66:
+        LoadSpriteSheet(&sSpriteSheet_ProfDankFace);
+        tFaceSpriteId = CreateSprite(&sSpriteTemplate_ProfDankFace, DANK_ZOOM_X, DANK_ZOOM_Y, 0);
+        Dank_StartAffine(&gSprites[tFaceSpriteId]);
+        SetOamMatrixRotationScaling(gSprites[tFaceSpriteId].oam.matrixNum, 768, 768, 0x10000 - 0x480); // 3x, slight tilt
+        dank->invisible = TRUE;
+        PlaySE(SE_BANG);
+        break;
+    }
+    if (tTimer >= 66)
+    {
+        shaking = &gSprites[tFaceSpriteId];
+        sinceSnap = tTimer - 66;
+    }
+    else if (tTimer >= 48)
+    {
+        sinceSnap = tTimer - 48;
+    }
+    else if (tTimer >= 30)
+    {
+        sinceSnap = tTimer - 30;
+    }
+    if (sinceSnap >= 0 && sinceSnap < (s32)ARRAY_COUNT(sDankShakeX))
+    {
+        shaking->x2 = sDankShakeX[sinceSnap];
+        shaking->y2 = sDankShakeY[sinceSnap];
+    }
+    if (++tTimer > 96)
+    {
+        tTimer = 0;
         gTasks[taskId].func = Task_Dank_AzureLatch;
     }
 }
 
 static void Task_Dank_AzureLatch(u8 taskId)
 {
-    if (gTasks[taskId].tTimer)
-    {
-        gTasks[taskId].tTimer--;
-        return;
-    }
     StringExpandPlaceholders(gStringVar4, gText_Dank_AzureLatch);
     AddTextPrinterForMessage(TRUE);
     gTasks[taskId].func = Task_Dank_ResumeMusic;
 }
 
+// Snap straight back out once he's done, and the music comes back
 static void Task_Dank_ResumeMusic(u8 taskId)
 {
+    s16 *data = gTasks[taskId].data;
+
     if (!RunTextPrintersAndIsPrinter0Active())
     {
+        struct Sprite *face = &gSprites[tFaceSpriteId];
+
+        FreeSpriteOamMatrix(face);
+        DestroySprite(face);
+        FreeSpriteTilesByTag(TAG_PROF_DANK_FACE);
+        Dank_ResetBody(&gSprites[tBirchSpriteId]);
+        gSprites[tBirchSpriteId].invisible = FALSE;
+        ShowBg(1);
         m4aMPlayContinue(&gMPlayInfo_BGM);
         gTasks[taskId].func = Task_NewGameBirchSpeech_AndYouAre;
     }
 }
+
+#undef tZoomTimer
+#undef tFaceSpriteId
 
 static void Task_NewGameBirchSpeech_AndYouAre(u8 taskId)
 {
