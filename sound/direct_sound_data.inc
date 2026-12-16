@@ -9041,3 +9041,12 @@ DirectSoundWaveData_sd90_classical_whistle::
 	.align 2
 DirectSoundWaveData_sd90_enhanced_delay_shaku::
 	.incbin "sound/direct_sound_samples/sd90_enhanced_delay_shaku.bin"
+
+@ Soul Gallery title songs
+	.align 2
+DirectSoundWaveData_sg_title::
+	.incbin "sound/direct_sound_samples/sg_title.bin"
+
+	.align 2
+DirectSoundWaveData_sg_title_rare::
+	.incbin "sound/direct_sound_samples/sg_title_rare.bin"
