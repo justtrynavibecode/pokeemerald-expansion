@@ -686,8 +686,8 @@ void CB2_InitTitleScreen(void)
                                     | DISPCNT_OBJ_ON
                                     | DISPCNT_WIN0_ON
                                     | DISPCNT_OBJWIN_ON);
-        // Soul Gallery: the title song, or 3% of the time the rare one
-        if ((Random() + gMain.vblankCounter1) % 100 < 3)
+        // Soul Gallery: the title song, or 20% of the time the rare one
+        if ((Random() + gMain.vblankCounter1) % 100 < 20)
             m4aSongNumStart(MUS_SG_TITLE_RARE);
         else
             m4aSongNumStart(MUS_SG_TITLE);

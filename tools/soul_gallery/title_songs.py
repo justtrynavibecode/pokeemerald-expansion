@@ -3,7 +3,7 @@
 #
 #   python3 tools/soul_gallery/title_songs.py SONG1 SONG2
 #
-# SONG1 plays on the title screen; SONG2 is the rare one (3%, see
+# SONG1 plays on the title screen; SONG2 is the rare one (20%, see
 # src/title_screen.c). Needs ffmpeg. Output: 8-bit mono at 13379 Hz (the m4a
 # mixer's rate, so samples play 1:1), silence at the ends trimmed.
 import os, subprocess, sys, wave, math
