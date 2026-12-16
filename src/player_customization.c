@@ -9,13 +9,14 @@
 
 // Soul Gallery character customization (colors). See player_customization.h.
 //
-// Palette layout shared by the boy (Brendan) and girl (May) art, both on the
-// map and in trainer pictures:
-//   1-4 skin (light to dark)          15 black outline, 14 white
-//   boy:  5-8 outfit (navy shades)    9 hair/cap
-//   girl: 12-13 outfit (red shirt)    7-8 hair
+// Palette layout of the two Soul Gallery trainers (boy = Brendan slots,
+// girl = May slots), shared by the battle front/back pictures:
+//   1-4 skin (light to dark)   5-7 outfit (boy: teal jacket, girl: black hoodie)
+//   8 outline                  9-10 hair (girl: 9-11)
+// The Gen 4 style map sprites keep 5-7 for the outfit and 9-10(-11) for the
+// hair, but slot 3 holds another shade there (boy: darkest hair, girl: socks).
 // Each color in a group is retinted to the chosen color while keeping its
-// brightness relative to the group's lightest color, so shading survives.
+// brightness relative to the group's first color, so shading survives.
 
 EWRAM_DATA u16 gPlayerLookPal_Brendan[16] = {0};
 EWRAM_DATA u16 gPlayerLookPal_BrendanReflection[16] = {0};
@@ -51,15 +52,14 @@ static const struct LookPart sParts[LOOK_PART_COUNT] =
     [LOOK_OUTFIT] = {sOutfitColors, sOutfitNames, ARRAY_COUNT(sOutfitColors)},
 };
 
-// Palette indices per part; the first index is the lightest (reference) color
+// Palette indices per part; the first index is the reference color
 static const u8 sSkinIdx[] = {1, 2, 3, 4};
-static const u8 sBoyHairIdx[] = {9};
-static const u8 sBoyOutfitIdx[] = {5, 6, 7, 8};
-static const u8 sGirlHairIdx[] = {7, 8};
-static const u8 sGirlOutfitIdx[] = {12, 13};
-// The boy's Gen 4 style map sprite (Project Octagram hero) uses its own slots
-static const u8 sBoyMapHairIdx[] = {9, 10};
-static const u8 sBoyMapOutfitIdx[] = {5, 6};
+static const u8 sBoyHairIdx[] = {9, 10};
+static const u8 sGirlHairIdx[] = {9, 10, 11};
+static const u8 sOutfitIdx[] = {5, 6, 7};
+// Map sprites
+static const u8 sMapSkinIdx[] = {1, 2, 4};
+static const u8 sBoyMapHairIdx[] = {9, 10, 3};
 
 u32 PlayerLook_Get(enum PlayerLookPart part)
 {
@@ -117,28 +117,23 @@ static void ApplyLook(u16 *pal, u32 gender, bool32 isMapSprite)
     u32 skin = PlayerLook_Get(LOOK_SKIN), hair = PlayerLook_Get(LOOK_HAIR), outfit = PlayerLook_Get(LOOK_OUTFIT);
 
     if (skin)
-        Retint(pal, sSkinIdx, ARRAY_COUNT(sSkinIdx), sSkinColors[skin]);
-    if (gender == MALE && isMapSprite)
     {
-        if (hair)
-            Retint(pal, sBoyMapHairIdx, ARRAY_COUNT(sBoyMapHairIdx), sHairColors[hair]);
-        if (outfit)
-            Retint(pal, sBoyMapOutfitIdx, ARRAY_COUNT(sBoyMapOutfitIdx), sOutfitColors[outfit]);
+        if (isMapSprite)
+            Retint(pal, sMapSkinIdx, ARRAY_COUNT(sMapSkinIdx), sSkinColors[skin]);
+        else
+            Retint(pal, sSkinIdx, ARRAY_COUNT(sSkinIdx), sSkinColors[skin]);
     }
-    else if (gender == MALE)
+    if (hair)
     {
-        if (hair)
-            Retint(pal, sBoyHairIdx, ARRAY_COUNT(sBoyHairIdx), sHairColors[hair]);
-        if (outfit)
-            Retint(pal, sBoyOutfitIdx, ARRAY_COUNT(sBoyOutfitIdx), sOutfitColors[outfit]);
-    }
-    else
-    {
-        if (hair)
+        if (gender == FEMALE)
             Retint(pal, sGirlHairIdx, ARRAY_COUNT(sGirlHairIdx), sHairColors[hair]);
-        if (outfit)
-            Retint(pal, sGirlOutfitIdx, ARRAY_COUNT(sGirlOutfitIdx), sOutfitColors[outfit]);
+        else if (isMapSprite)
+            Retint(pal, sBoyMapHairIdx, ARRAY_COUNT(sBoyMapHairIdx), sHairColors[hair]);
+        else
+            Retint(pal, sBoyHairIdx, ARRAY_COUNT(sBoyHairIdx), sHairColors[hair]);
     }
+    if (outfit)
+        Retint(pal, sOutfitIdx, ARRAY_COUNT(sOutfitIdx), sOutfitColors[outfit]);
 }
 
 void PlayerLook_ApplyToPalette(u16 *pal, u32 gender)
@@ -163,8 +158,8 @@ void PlayerLook_RefreshObjectEventPalettes(void)
     }
     else
     {
-        PlayerLook_ApplyToPalette(gPlayerLookPal_May, FEMALE);
-        PlayerLook_ApplyToPalette(gPlayerLookPal_MayReflection, FEMALE);
+        ApplyLook(gPlayerLookPal_May, FEMALE, TRUE);
+        ApplyLook(gPlayerLookPal_MayReflection, FEMALE, TRUE);
     }
 }
 
