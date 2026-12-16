@@ -80,6 +80,17 @@ PAL_SET = {
     # Mart blues
     GEN + '/palettes/00.pal':
         {11: (136, 200, 248), 12: (96, 160, 240), 13: (72, 120, 208), 14: (56, 88, 168)},
+    # sea: brighter, cleaner blue with pale ripples
+    GEN + '/palettes/04.pal':
+        {6: (176, 208, 232), 7: (80, 152, 232), 8: (64, 128, 216), 9: (48, 104, 192), 10: (40, 80, 168),
+         11: (200, 236, 255), 12: (144, 208, 248), 13: (96, 168, 240), 14: (72, 144, 232)},
+    # rocks, cliffs and ledges: earthy tan-brown instead of Emerald's pink
+    GEN + '/palettes/03.pal':
+        {8: (64, 48, 48), 9: (240, 216, 184), 10: (216, 184, 144), 11: (184, 144, 112),
+         12: (152, 112, 88), 13: (120, 88, 72), 14: (88, 64, 56)},
+    # dirt paths: soft warm tan
+    GEN + '/palettes/05.pal':
+        {11: (248, 232, 184), 12: (232, 208, 152), 13: (208, 176, 120), 14: (176, 136, 96)},
 }
 
 def restyle_palettes():
@@ -374,6 +385,34 @@ GEN_HOUSE_LATTICE = {194: (3, 7, 0, 7), 195: (0, 7, 0, 7), 196: (0, 4, 0, 7),
 # Poke Center / Mart roof crown (shared tiles, coloured by palette 1 / 0)
 GEN_DOME = [259, 260, 272, 273, 274, 275, 276, 288, 289, 304]
 
+# ---------------------------------------------------------------- ground
+# Dirt paths (palette 5) and the light grass patches (palette 2) share a
+# layout: index 12 is the fill, 13+ the speckles and the fringe at the edge.
+SAND_TILES = [247, 248, 263, 264, 279, 280, 295, 296]
+LIGHT_GRASS_TILES = [249, 250, 265, 266, 281, 282, 297, 298]
+
+def despeckle(tile):
+    """Clear Emerald's speckle texture from a fill area, keeping the fringe
+    where it meets the next ground type, for a flat Gen 4 style surface."""
+    t = tile.copy()
+    for y in range(8):
+        for x in range(8):
+            v = tile[y, x]
+            if v == 12:
+                continue
+            near = [tile[y + dy, x + dx] for dx in (-1, 0, 1) for dy in (-1, 0, 1)
+                    if (dx or dy) and 0 <= x + dx < 8 and 0 <= y + dy < 8]
+            fill = sum(1 for n in near if n == 12)
+            if v in (1, 2):
+                t[y, x] = 12
+            elif fill >= len(near) - 1:
+                t[y, x] = 12
+    return t
+
+def restyle_ground(tiles):
+    for tid in SAND_TILES + LIGHT_GRASS_TILES:
+        set_tile(tiles, tid, despeckle(get_tile(tiles, tid)))
+
 def restyle_buildings(tiles):
     for tid in GEN_HOUSE_ROOF:
         set_tile(tiles, tid, retexture(get_tile(tiles, tid), 'shingle'))
@@ -399,6 +438,7 @@ def main():
     draw_tall_grass(tiles, grass)
     draw_trees(tiles, grass)
     restyle_buildings(tiles)
+    restyle_ground(tiles)
     frames = flower_frames()
     # the flower tiles in tiles.png hold frame 0 (the animation overwrites them)
     for tid, (x, y) in {508: (0, 0), 509: (8, 0), 510: (0, 8), 511: (8, 8)}.items():
