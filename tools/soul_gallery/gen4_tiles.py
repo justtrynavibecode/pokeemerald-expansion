@@ -7,10 +7,13 @@ git at BASE), so running it again always gives the same result.
   python3 tools/soul_gallery/gen4_tiles.py
 
 What it does
-  1. Palettes: swaps Emerald's teal grass and tree greens for Gen 4 style
-     yellow-greens in every Emerald tileset palette (FRLG sets untouched).
+  1. Palettes: keeps Emerald's mint grass and lime tree greens (they match
+     carti's reference picture) and adds a dark teal for the tall grass and
+     flower leaf outlines.
   2. General tileset: redraws the ground grass, tall grass, the forest tree
-     (all its edge/shadow variants) and the flower animation.
+     (all its edge/shadow variants), the flower animation and the tall grass
+     overlay, pixelled from carti's reference picture (a 6x zoomed mockup of
+     a route: speckled ground, star bushes, lime trees, red flowers).
   3. Buildings: Emerald's navy outlines become soft dark grays, roofs lose
      their ribbed / lattice textures for Gen 4 style horizontal shingles and
      bands, and the house, Poke Center and Mart colours are retuned.
@@ -36,22 +39,11 @@ def write_png(path, arr, pal):
     im.save(os.path.join(ROOT, path), bits=4)
 
 # ---------------------------------------------------------------- palettes
-COLOR_SWAP = {
-    # grass ground (Platinum colors from carti's reference)
-    (164, 213, 197): (165, 198, 115),
-    (115, 197, 164): (123, 173, 82),
-    (65, 180, 131): (82, 148, 66),
-    (24, 164, 106): (56, 120, 56),
-    # tree / bush greens
-    (180, 255, 131): (128, 208, 96),
-    (131, 197, 98): (72, 156, 72),
-    (57, 139, 49): (40, 108, 64),
-    (57, 82, 0): (24, 64, 48),
-}
-# General palette 2 (nature): trunk browns tuned warmer
-GENERAL_PAL2_EXTRA = {5: (200, 144, 96), 7: (144, 96, 64), 8: (72, 48, 40)}
-
-FIELD_EFFECT_EXTRA = {(74, 90, 8): (40, 108, 64), (49, 65, 0): (24, 64, 48)}
+COLOR_SWAP = {}
+# Dark teal outline for the tall grass bushes and flower leaves. General
+# palette 2 index 5 only coloured a few planter pixels, which move to index 9.
+TEAL = (23, 119, 83)
+GENERAL_PAL2_EXTRA = {5: TEAL}
 
 # Emerald's blue-navy outline ramp -> neutral dark grays (Gen 4 style)
 OUTLINE_SWAP = {
@@ -88,6 +80,8 @@ PAL_SET = {
     GEN + '/palettes/03.pal':
         {8: (64, 48, 48), 9: (240, 216, 184), 10: (216, 184, 144), 11: (184, 144, 112),
          12: (152, 112, 88), 13: (120, 88, 72), 14: (88, 64, 56)},
+    # tall grass overlay sprite: its olive outline becomes the bush teal
+    'graphics/field_effects/palettes/general_1.pal': {4: TEAL},
     # dirt paths: soft warm tan
     GEN + '/palettes/05.pal':
         {11: (248, 232, 184), 12: (232, 208, 152), 13: (208, 176, 120), 14: (176, 136, 96)},
@@ -107,8 +101,6 @@ def restyle_palettes():
             c = tuple(map(int, lines[3 + i].split()))
             if c in COLOR_SWAP:
                 lines[3 + i] = '%d %d %d' % COLOR_SWAP[c]
-            elif 'field_effects' in rel and c in FIELD_EFFECT_EXTRA:
-                lines[3 + i] = '%d %d %d' % FIELD_EFFECT_EXTRA[c]
         if rel == GEN + '/palettes/02.pal':
             for i, c in GENERAL_PAL2_EXTRA.items():
                 lines[3 + i] = '%d %d %d' % c
@@ -119,11 +111,13 @@ def restyle_palettes():
             open(p, 'w', newline='').write(out)
 
 # ---------------------------------------------------------------- tiles
-# palette 2 indices
-LIGHT, MID, DARK, OUTLINE = 1, 2, 3, 4
-BR_LIGHT, BR_GRAY, BR_MID, BR_DARK = 5, 6, 7, 8
-FL_LIGHT, FL_RED, FL_DARK = 9, 10, 11
-G_LIGHT, G_BASE, G_DARK, G_DARKER = 12, 13, 14, 15
+# All the nature art below is pixelled from carti's reference picture.
+# General palette 2 indices
+LIME, LEAF, LEAF_DARK, OLIVE = 1, 2, 3, 4          # tree crown greens, outline
+TEAL_I = 5                                         # bush / leaf outline (TEAL)
+TRUNK, TRUNK_DARK = 6, 8
+FL_CENTER, FL_PETAL, FL_EDGE = 9, 10, 11
+G_LIGHT, G_BASE, G_DARK, G_DARKER = 12, 13, 14, 15  # mint ground ramp
 
 def get_tile(tiles, tid):
     w = tiles.shape[1] // 8
@@ -133,59 +127,75 @@ def set_tile(tiles, tid, t):
     w = tiles.shape[1] // 8
     tiles[(tid // w) * 8:(tid // w) * 8 + 8, (tid % w) * 8:(tid % w) * 8 + 8] = t
 
-# Ground grass: Platinum style, matched to carti's reference. Little sparkle
-# tufts (a light dot over a dark "v" row) on a lattice that repeats every 8 px
-# diagonally, which fits Emerald's grass metatile (tiles 2,3 / 3,2) exactly.
-GRASS_PATTERN = [
-    ".....#.#........",
-    "................",
-    "..........o.....",
-    "........#.#.#...",
-    ".........#.#....",
-    "................",
-    "..o.............",
-    "#.#.#...........",
-    ".............#.#",
-    "................",
-    "..o.............",
-    "#.#.#...........",
-    ".#.#............",
-    "................",
-    "..........o.....",
-    "........#.#.#...",
+def art(rows, key):
+    return np.array([[key[c] for c in row] for row in rows], np.uint8)
+
+# Ground: mint with scattered pale and teal specks, as in the picture.
+# Emerald's grass metatile is tiles 2,3 / 3,2, so it is built from two 8x8
+# tiles: A (top left, bottom right) and B (top right, bottom left).
+GROUND_A = [
+    "........",
+    ".--.....",
+    "........",
+    "........",
+    "........",
+    "........",
+    ".....,..",
+    "........",
 ]
+GROUND_B = [
+    "........",
+    "........",
+    "....,,..",
+    "........",
+    "........",
+    ".--.....",
+    "...-....",
+    "........",
+]
+GROUND_KEY = {'.': G_BASE, ',': G_LIGHT, '-': G_DARK}
 
 def grass_metatile():
-    key = {'.': G_BASE, '#': G_DARK, 'o': G_LIGHT}
-    return np.array([[key[c] for c in row] for row in GRASS_PATTERN], np.uint8)
+    a, b = art(GROUND_A, GROUND_KEY), art(GROUND_B, GROUND_KEY)
+    return np.vstack([np.hstack([a, b]), np.hstack([b, a])])
 
 def draw_grass(tiles):
     g = grass_metatile()
-    # metatile 1 is tiles 2,3 / 3,2: tile 2 = top-left quarter, tile 3 = top-right
     set_tile(tiles, 2, g[0:8, 0:8])
     set_tile(tiles, 3, g[0:8, 8:16])
     return g
 
-# Tall grass: clumps of three pointed blades (light on the left side of each
-# blade, darker on the right) in an offset grid, with a soft shadow at the base
+# Tall grass: the round leafy bush with a dark star in the middle. Left half,
+# mirrored for the right. l = light top leaves, b = lower leaves, o = outline.
+TALL_GRASS_LEFT = [
+    "....o...",
+    "...oloo.",
+    "...olllo",
+    "...ollll",
+    ".oooolll",
+    "olllllll",
+    ".olllllo",
+    ".oollooo",
+    ".bobbboo",
+    ".obbbboo",
+    ".obbbbob",
+    ".obbbbbb",
+    "..oooobb",
+    "..bbbbob",
+    "....bbbo",
+    "......ll",
+]
+TALL_GRASS_KEY = {'.': None, 'l': G_DARK, 'b': G_DARKER, 'o': TEAL_I}
+
+def tall_grass_art():
+    return [row + row[::-1] for row in TALL_GRASS_LEFT]
+
 def tall_grass_metatile(grass):
     t = grass.copy()
-    def clump(ox, oy):
-        # base shadow
-        for x in range(1, 8):
-            t[(oy + 7) % 16, (ox + x) % 16] = G_DARKER
-        for bx, h in ((1, 5), (3, 7), (5, 6)):
-            for k in range(h):
-                y = (oy + 7 - k) % 16
-                xl, xr = (ox + bx) % 16, (ox + bx + 1) % 16
-                tip = k == h - 1
-                t[y, xl] = LIGHT if (tip or k > h - 3) else MID
-                if not tip:
-                    t[y, xr] = DARK if k < 2 else MID
-            t[(oy + 7) % 16, (ox + bx) % 16] = DARK
-            t[(oy + 7) % 16, (ox + bx + 1) % 16] = OUTLINE
-    for ox, oy in ((0, 0), (8, 0), (4, 8), (12, 8)):
-        clump(ox, oy)
+    for y, row in enumerate(tall_grass_art()):
+        for x, c in enumerate(row):
+            if TALL_GRASS_KEY[c] is not None:
+                t[y, x] = TALL_GRASS_KEY[c]
     return t
 
 def draw_tall_grass(tiles, grass):
@@ -193,108 +203,102 @@ def draw_tall_grass(tiles, grass):
     for tid, (x, y) in {16: (0, 0), 17: (8, 0), 32: (0, 8), 33: (8, 8)}.items():
         set_tile(tiles, tid, t[y:y + 8, x:x + 8])
 
-# The forest tree: 32 wide, from y=-8 (crown tip, drawn on the cell above) to y=32.
-# A bumpy round crown built from overlapping leaf lobes, lit from above: each
-# lobe has a light top and a shaded bottom, back lobes get a dark seam where a
-# front lobe overlaps them, and the whole crown has a dark outline. It is kept
-# mirror-symmetric because several tiles are reused flipped.
-TREE_W, TREE_TOP, TREE_BOTTOM = 32, -8, 32
-LOBES = [  # (cx, cy, r, darkness) back to front
-    (16, -1, 6.5, 0.0),
-    (9.5, 4, 7.0, 0.0), (22.5, 4, 7.0, 0.0),
-    (16, 8, 7.5, 0.15),
-    (5.5, 12, 5.8, 0.3), (26.5, 12, 5.8, 0.3),
-    (10, 16.5, 6.8, 0.45), (22, 16.5, 6.8, 0.45),
-    (16, 19, 6.5, 0.6),
+# The tall grass overlay sprite (drawn over the player's feet): frame 0 is the
+# bottom half of the bush; frames 1-4 are the rustle when you step in.
+def tall_grass_overlay():
+    key = {'.': 0, 'l': 14, 'b': 15, 'o': 4}      # general_1 palette indices
+    bush = tall_grass_art()
+    def frame(top_row, leaves=(), spread=0):
+        f = np.zeros((16, 16), np.uint8)
+        for y in range(top_row, 16):
+            for x, c in enumerate(bush[y]):
+                xx = x - spread if x < 8 else x + spread
+                if c != '.' and 0 <= xx < 16:
+                    f[y, xx] = key[c]
+        for (x, y) in leaves:                          # flying leaf bits
+            f[y, x], f[y, x + 1] = 14, 15
+            f[y + 1, x] = 4
+        return f
+    return [
+        frame(8),
+        frame(5, spread=1),
+        frame(8, leaves=[(2, 4), (12, 3)]),
+        frame(8, leaves=[(1, 1), (13, 0)]),
+        frame(8, leaves=[(3, 5)]),
+    ]
+
+# The tree: 32 wide, from y=-8 (crown tip, drawn on the cell above as top
+# layer) to y=32. 1-4 crown greens and outline, t/T trunk, s ground shadow.
+TREE = [
+    "................................",  # -8
+    "................................",  # -7
+    "...............44...............",  # -6
+    "..............4114..............",  # -5
+    "............43111134............",  # -4
+    "..........441111111144..........",  # -3
+    "........4421111111111243........",  # -2
+    "........4111111111222114........",  # -1
+    ".......441111111111221143.......",  # 0
+    "......44211111111111111244......",  # 1
+    ".....4312111221111111122144.....",  # 2
+    "....34112212211111121122114.....",  # 3
+    ".....4111222211111122221114.....",  # 4
+    ".....4111122211111122111114.....",  # 5
+    "....421111112221122211111134....",  # 6
+    "...3422211111122221111111224....",  # 7
+    "...42222111111111111111112233...",  # 8
+    "...4222211111111111111112224....",  # 9
+    "...3422221122111111211122224....",  # 10
+    "...44222222222111122222222243...",  # 11
+    "..4432222222222112222222222344..",  # 12
+    ".433332222222222222212222333344.",  # 13
+    "4433333322222222222211223333334.",  # 14
+    ".443332332222222222222233333343.",  # 15
+    "..4432233222222222222223333343..",  # 16
+    "...34333333333222233333333343...",  # 17
+    "....24333333333333323323334.....",  # 18
+    ".....4333333333333322322334.....",  # 19
+    ".....4333333333333322333344.....",  # 20
+    "......44433333333333233443......",  # 21
+    "........343333333333334s........",  # 22
+    ".......ss44444444444444ss.......",  # 23
+    "......ssss3TTttttttT33ssss......",  # 24
+    ".....ssssssTttttttttTssssss.....",  # 25
+    ".....ssssssTttttttttTssssss.....",  # 26
+    ".....ssssssTttttttttTssssss.....",  # 27
+    "......ssssssTTTTTTTTssssss......",  # 28
+    ".......ssssssssssssssssss.......",  # 29
+    "..........ssssssssssss..........",  # 30
+    "................................",  # 31
 ]
+TREE_TOP = -8
+TREE_KEY = {'.': 0, '1': LIME, '2': LEAF, '3': LEAF_DARK, '4': OLIVE,
+            't': TRUNK, 'T': TRUNK_DARK, 's': G_DARKER}
 
-def tree_layer():
-    H = TREE_BOTTOM - TREE_TOP
-    img = np.zeros((H, TREE_W), np.uint8)
-    # ground shadow and trunk, behind the crown
-    for y in range(27, 32):
-        for x in range(3, 29):
-            dx, dy = (x + 0.5 - 16) / 13.0, (y + 0.5 - 30.0) / 2.5
-            if dx * dx + dy * dy <= 1.0:
-                img[y - TREE_TOP, x] = G_DARKER
-    for y in range(20, 31):
-        for x in range(12, 20):
-            if y == 30 and x in (12, 19):
-                continue
-            img[y - TREE_TOP, x] = (BR_DARK if x in (12, 19) or y == 30 else
-                                    BR_LIGHT if x in (13, 14) else BR_MID)
-    owner = np.full((H, TREE_W), -1, np.int16)
-    for i, (cx, cy, r, _) in enumerate(LOBES):
-        for y in range(TREE_TOP, TREE_BOTTOM):
-            for x in range(TREE_W):
-                if math.hypot(x + 0.5 - cx, y + 0.5 - cy) <= r:
-                    owner[y - TREE_TOP, x] = i
-    inside = owner >= 0
-    tone = [LIGHT, MID, DARK, OUTLINE]
-    for yy in range(H):
-        y = yy + TREE_TOP
-        for x in range(TREE_W):
-            i = owner[yy, x]
-            if i < 0:
-                continue
-            cx, cy, r, dark = LOBES[i]
-            v = (y + 0.5 - cy) / r                     # -1 top .. 1 bottom
-            shade = v + dark * 1.2
-            if shade < -0.25:
-                c = 0
-            elif shade < 0.45:
-                c = 1
-            else:
-                c = 2
-            # seam: this lobe is overlapped by a later lobe right next to it
-            for dx, dy in ((0, 1), (1, 0), (-1, 0), (0, 2)):
-                nx, ny = x + dx, yy + dy
-                if 0 <= nx < TREE_W and 0 <= ny < H and owner[ny, nx] > i:
-                    c = max(c, 2)
-                    break
-            img[yy, x] = tone[c]
-    # leaf texture
-    for yy in range(H):
-        y = yy + TREE_TOP
-        for x in range(16):
-            if not inside[yy, x]:
-                continue
-            h = (x * 5 + y * 7) % 9
-            if img[yy, x] == LIGHT and h == 0:
-                img[yy, x] = MID
-            elif img[yy, x] == MID and h == 4:
-                img[yy, x] = LIGHT if y < 10 else DARK
-    # outline
-    out = img.copy()
-    for yy in range(H):
-        for x in range(TREE_W):
-            if not inside[yy, x]:
-                continue
-            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-                nx, ny = x + dx, yy + dy
-                if not (0 <= nx < TREE_W and 0 <= ny < H) or not inside[ny, nx]:
-                    out[yy, x] = OUTLINE
-                    break
-    out[:, 16:] = out[:, :16][:, ::-1]
-    return out
-
-# tree tile id -> (x, y) of its top-left pixel in tree-cell coordinates
+# tree tile id -> (x, y) of its top-left pixel in tree-cell coordinates.
+# Emerald drew the right half of the middle columns with flipped left-half
+# tiles; the picture's tree is lit from the left, so those get their own
+# tiles (365, 394, 490, 491 were blank and unused).
 TREE_TILES = {
     384: (0, 0), 8: (0, 0), 9: (8, 0), 10: (16, 0), 385: (24, 0), 11: (24, 0),
-    400: (0, 8), 24: (0, 8), 25: (8, 8), 401: (24, 8), 27: (24, 8),
-    416: (0, 16), 40: (0, 16), 41: (8, 16), 417: (24, 16), 43: (24, 16),
-    418: (0, 24), 56: (0, 24), 419: (8, 24), 420: (16, 24), 421: (24, 24), 59: (24, 24), 57: (8, 24),
-    204: (8, -8), 205: (16, -8), 236: (0, 0),
+    400: (0, 8), 24: (0, 8), 25: (8, 8), 365: (16, 8), 401: (24, 8), 27: (24, 8),
+    416: (0, 16), 40: (0, 16), 41: (8, 16), 394: (16, 16), 417: (24, 16), 43: (24, 16),
+    418: (0, 24), 56: (0, 24), 419: (8, 24), 420: (16, 24), 421: (24, 24), 59: (24, 24),
+    57: (8, 24), 490: (16, 24),
+    204: (8, -8), 205: (16, -8), 236: (0, 0), 491: (24, 0),
 }
-TOP_LAYER = {204, 205, 236}
-BG = {G_LIGHT, G_BASE, G_DARK, G_DARKER}
+TOP_LAYER = {204, 205, 236, 491}
+FLIPPED_TO_NEW = {25: 365, 41: 394, 57: 490, 236: 491}
+# outer quarters used where another tree stands beside this one
+FOREST_TILES = {8, 24, 40, 56, 11, 27, 43, 59}
 
 def draw_trees(tiles, grass):
-    tree = tree_layer()
+    tree = art(TREE, TREE_KEY)
     for tid, (px, py) in TREE_TILES.items():
-        old = get_tile(tiles, tid).copy()
-        bgs = [v for v in old.flatten() if v in BG]
-        fill = max(set(bgs), key=bgs.count) if bgs else G_DARKER
+        src = {365: 25, 394: 41, 490: 57, 491: 236}.get(tid, tid)
+        old = get_tile(tiles, src).copy()
+        if src != tid:
+            old = old[:, ::-1]
         new = np.zeros((8, 8), np.uint8)
         for y in range(8):
             for x in range(8):
@@ -303,38 +307,98 @@ def draw_trees(tiles, grass):
                     new[y, x] = tv
                 elif tid in TOP_LAYER:
                     new[y, x] = 0
+                elif old[y, x] in (G_DARK, G_DARKER) and src in FOREST_TILES:
+                    new[y, x] = old[y, x]                  # forest floor shade
                 else:
-                    o = old[y, x]
-                    if o in (G_DARK, G_DARKER):
-                        new[y, x] = o                      # keep the forest shade
-                    elif o in (G_BASE, G_LIGHT):
-                        new[y, x] = grass[(py + y) % 16, (px + x) % 16]
-                    else:
-                        new[y, x] = fill if fill in (G_DARK, G_DARKER) else grass[(py + y) % 16, (px + x) % 16]
+                    new[y, x] = grass[(py + y) % 16, (px + x) % 16]
         set_tile(tiles, tid, new)
 
-# Flowers: four round red flowers with light centres and leaves; the top two
-# sway one pixel in the middle frame
-FLOWERS = [(4, 3), (12, 5), (7, 11), (14, 13)]
+def patch_tree_metatiles():
+    """Point the right-hand tree quarters at the new unflipped tiles."""
+    paths = [GEN + '/metatiles.bin'] + sorted(
+        os.path.relpath(p, ROOT) for p in glob.glob(os.path.join(ROOT, 'data/tilesets/secondary/*/metatiles.bin'))
+        if '_frlg' not in p)
+    for rel in paths:
+        data = np.frombuffer(git_bytes(rel), '<u2').copy()
+        changed = False
+        for i, e in enumerate(data):
+            tid, hflip = e & 0x3ff, (e >> 10) & 1
+            if hflip and tid in FLIPPED_TO_NEW and (e >> 12) == 2:
+                data[i] = (int(e) & 0xF800) | FLIPPED_TO_NEW[tid]   # clear id + hflip
+                changed = True
+        if changed:
+            data.tofile(os.path.join(ROOT, rel))
 
-def flower_frames():
+# Tiles drawn with general palette 2 that used index 5 (a tan, now the teal
+# outline): their few tan pixels move to the nearest remaining peach (9).
+OLD_TAN_TILES = {
+    GEN: [36, 37],                                          # planter boxes
+    'data/tilesets/secondary/fortree': [621, 622],
+    'data/tilesets/secondary/mauville': [523, 539, 555, 556, 572, 588],
+}
+
+def fix_old_tan(tiles):
+    for ts, ids in OLD_TAN_TILES.items():
+        if ts == GEN:
+            arr = tiles
+        else:
+            arr, apal = read_png(ts + '/tiles.png')
+            arr = arr.copy()
+        for tid in ids:
+            local = tid if ts == GEN else tid - 512
+            t = get_tile(arr, local).copy()
+            t[t == TEAL_I] = FL_CENTER
+            set_tile(arr, local, t)
+        if ts != GEN:
+            write_png(ts + '/tiles.png', arr, apal)
+
+# Flowers: two red four-petal flowers with yellow centres over a clump of
+# leaves. In the animation the heads sway left, then bob up.
+FLOWER_HEAD = [
+    ".RR..RR.",
+    "RrrRRrrR",
+    "RrrrrrrR",
+    ".RryyrR.",
+    ".RryyrR.",
+    "RrrrrrrR",
+    "RrrRRrrR",
+    ".RR..RR.",
+]
+FLOWER_LEAVES = [
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "...ooo..........",
+    "..ossso....o....",
+    ".ossssso.oosoo..",
+    ".ossssooosssso..",
+    ".osssosssosssso.",
+    ".ooooosssosssso.",
+    ".-----ossooooo-.",
+    "......-oo-----..",
+]
+FLOWER_KEY = {'.': None, '-': G_DARK, 's': G_DARKER, 'o': TEAL_I,
+              'R': FL_EDGE, 'r': FL_PETAL, 'y': FL_CENTER}
+
+def flower_frames(grass):
     frames = []
-    for f in range(3):
-        img = np.zeros((16, 16), np.uint8)
-        for n, (cx, cy) in enumerate(FLOWERS):
-            sway = 1 if (f == 1 and n < 2) else 0
-            # leaves
-            for dx, dy, c in ((-2, 2, MID), (-1, 2, DARK), (1, 2, DARK), (2, 2, MID), (0, 2, DARK)):
-                x, y = cx + dx, cy + dy
-                if 0 <= x < 16 and 0 <= y < 16:
-                    img[y, x] = c
-            x0 = cx + sway
-            for dx, dy, c in ((0, -1, FL_RED), (-1, 0, FL_RED), (1, 0, FL_RED), (0, 1, FL_DARK),
-                              (-1, -1, FL_LIGHT), (1, -1, FL_RED), (-1, 1, FL_DARK), (1, 1, FL_DARK),
-                              (0, 0, FL_LIGHT)):
-                x, y = x0 + dx, cy + dy
-                if 0 <= x < 16 and 0 <= y < 16:
-                    img[y, x] = c
+    for dx, dy in ((0, 0), (-1, 0), (0, -1)):
+        img = grass.copy()
+        for y, row in enumerate(FLOWER_LEAVES):
+            for x, c in enumerate(row):
+                if FLOWER_KEY[c] is not None:
+                    img[y, x] = FLOWER_KEY[c]
+        for ox, oy in ((1, 1), (8, 5)):
+            for y, row in enumerate(FLOWER_HEAD):
+                for x, c in enumerate(row):
+                    xx, yy = ox + x + dx, oy + y + dy
+                    if FLOWER_KEY[c] is not None and 0 <= xx < 16 and 0 <= yy < 16:
+                        img[yy, xx] = FLOWER_KEY[c]
         frames.append(img)
     return frames
 
@@ -452,9 +516,11 @@ def main():
     grass = draw_grass(tiles)
     draw_tall_grass(tiles, grass)
     draw_trees(tiles, grass)
+    patch_tree_metatiles()
+    fix_old_tan(tiles)
     restyle_buildings(tiles)
     restyle_ground(tiles)
-    frames = flower_frames()
+    frames = flower_frames(grass)
     # the flower tiles in tiles.png hold frame 0 (the animation overwrites them)
     for tid, (x, y) in {508: (0, 0), 509: (8, 0), 510: (0, 8), 511: (8, 8)}.items():
         set_tile(tiles, tid, frames[0][y:y + 8, x:x + 8])
@@ -462,6 +528,8 @@ def main():
     for i, fr in enumerate(frames):
         _, fpal = read_png(GEN + '/anim/flower/%d.png' % i)
         write_png(GEN + '/anim/flower/%d.png' % i, fr, fpal)
+    _, tpal = read_png('graphics/field_effects/pics/tall_grass.png')
+    write_png('graphics/field_effects/pics/tall_grass.png', np.hstack(tall_grass_overlay()), tpal)
 
 if __name__ == '__main__':
     main()
