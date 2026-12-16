@@ -53,8 +53,8 @@ static const struct LookPart sParts[LOOK_PART_COUNT] =
 
 // Palette indices per part; the first index is the lightest (reference) color
 static const u8 sSkinIdx[] = {1, 2, 3, 4};
-static const u8 sBoyHairIdx[] = {9};
-static const u8 sBoyOutfitIdx[] = {5, 6, 7, 8};
+static const u8 sBoyHairIdx[] = {9, 10};
+static const u8 sBoyOutfitIdx[] = {5, 6, 8};
 static const u8 sGirlHairIdx[] = {7, 8};
 static const u8 sGirlOutfitIdx[] = {12, 13};
 
