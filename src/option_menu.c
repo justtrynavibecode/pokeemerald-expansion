@@ -148,7 +148,7 @@ static const struct BgTemplate sOptionMenuBgTemplates[] =
     }
 };
 
-static const u16 sOptionMenuBg_Pal[] = {RGB(17, 18, 31)};
+static const u16 sOptionMenuBg_Pal[] = {RGB(5, 5, 6)}; // Soul Gallery: dark gray (was lavender)
 
 static void MainCB2(void)
 {
