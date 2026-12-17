@@ -12,7 +12,7 @@ used = {}
 for r in rep['replacements']:
     used.setdefault(r['name'], []).append(r['graphics_info'])
 COLS, CW, CH, S = 6, 4 * 34 + 8, 32 + 30, 2
-chars = sorted(rep['characters'].items(), key=lambda kv: int(kv[0]))
+chars = sorted(rep['characters'].items(), key=lambda kv: (not kv[0].isdigit(), int(kv[0]) if kv[0].isdigit() else 0, kv[0]))
 rows = (len(chars) + COLS - 1) // COLS
 img = Image.new('RGB', (COLS * CW * S, (rows * CH + 24) * S), (236, 236, 240))
 d = ImageDraw.Draw(img)
