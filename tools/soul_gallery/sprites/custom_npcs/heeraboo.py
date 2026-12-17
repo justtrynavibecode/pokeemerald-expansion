@@ -21,6 +21,37 @@ WHITE = (248, 248, 248)
 PANTS, PANTS_L = (40, 40, 48), (80, 80, 96)
 
 
+HAIR_SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'heeraboo_v1_hair_source.png')
+
+
+def swap_head(frames):
+    """carti picked the hair of the first Heeraboo preview (Brendan-based,
+    swept spikes with a tuft): put that whole head on the Platinum body.
+    Heads are aligned on the scarf (first red row) and the head's centre."""
+    old = np.array(Image.open(HAIR_SRC).convert('RGBA'))
+    old[np.all(old[:, :, :3] == P.KEYCOLOR, -1)] = 0
+    def scarf_row(fr):
+        red = (fr[:, :, 0] > 180) & (fr[:, :, 1] < 80) & (fr[:, :, 3] > 0)
+        return int(np.nonzero(red.any(1))[0].min())
+    def centre(fr, upto):
+        xs = np.nonzero(fr[:upto, :, 3].any(0))[0]
+        return (xs.min() + xs.max()) / 2
+    out = []
+    for f, new in enumerate(frames):
+        o = old[:, 32 * f:32 * f + 32]
+        ns, os_ = scarf_row(new), scarf_row(o)
+        dy = ns - os_
+        dx = int(round(centre(new, ns) - centre(o, os_)))
+        fr = new.copy()
+        fr[:ns] = 0
+        for y in range(os_):
+            for x in range(32):
+                if o[y, x, 3] and 0 <= y + dy < ns and 0 <= x + dx < 32:
+                    fr[y + dy, x + dx] = o[y, x]
+        out.append(fr)
+    return out
+
+
 def build():
     src = Image.open(os.path.join(P.LIB, 'civilians', 'green_spiky_boy.png'))
     pal = src.getpalette()[:48]
@@ -65,6 +96,7 @@ def build():
                 rgb[y, x, :3] = c
                 rgb[y, x, 3] = 255
         frames.append(rgb)
+    frames = swap_head(frames)
     plt, lut = P.quantise(frames)
     out = np.zeros((32, 288), np.uint8)
     for k, fr in enumerate(frames):
