@@ -676,6 +676,22 @@ gStdScripts_End::
 	.include "data/maps/EternaCity_PokemonCenter_1F/scripts.inc"
 	.include "data/maps/EternaCity_PokemonCenter_2F/scripts.inc"
 	.include "data/maps/EternaCity_Mart/scripts.inc"
+	.include "data/maps/Route207/scripts.inc"
+	.include "data/maps/MtCoronet_South/scripts.inc"
+	.include "data/maps/Route208/scripts.inc"
+	.include "data/maps/Route208_BerryMastersHouse/scripts.inc"
+	.include "data/maps/HearthomeCity/scripts.inc"
+	.include "data/maps/HearthomeCity_ContestHall/scripts.inc"
+	.include "data/maps/HearthomeCity_Chapel/scripts.inc"
+	.include "data/maps/HearthomeCity_Gym/scripts.inc"
+	.include "data/maps/HearthomeCity_PoffinHouse/scripts.inc"
+	.include "data/maps/HearthomeCity_House1/scripts.inc"
+	.include "data/maps/HearthomeCity_House2/scripts.inc"
+	.include "data/maps/HearthomeCity_House3/scripts.inc"
+	.include "data/maps/HearthomeCity_Apartments/scripts.inc"
+	.include "data/maps/HearthomeCity_PokemonCenter_1F/scripts.inc"
+	.include "data/maps/HearthomeCity_PokemonCenter_2F/scripts.inc"
+	.include "data/maps/HearthomeCity_Mart/scripts.inc"
 
 .if IS_FRLG
 

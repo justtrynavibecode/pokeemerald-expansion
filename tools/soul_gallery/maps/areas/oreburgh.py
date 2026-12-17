@@ -54,7 +54,7 @@ def paint():
     p.forest(0, 9, 2, 29)
     p.forest(42, 9, 2, 29)
     p.forest(2, 36, 40, 2)
-    # FUTURE CONNECTION: Route 207 (east, rows 20..23). Open the tree wall when it is built.
+    p.clear_trees(42, 21, 2, 2)     # east: Route 207 (rows 21..22)
 
     d = {}
     # roads
@@ -62,7 +62,7 @@ def paint():
     p.sand_rect(36, 9, 3, 6)           # from the mine
     p.sand_rect(2, 13, 40, 2)          # main street
     p.sand_rect(20, 13, 2, 21)         # south avenue
-    p.sand_rect(6, 21, 32, 2)          # second street
+    p.sand_rect(6, 21, 38, 2)          # second street (to Route 207)
     p.resolve()
     d['pc'] = put_building(p, 'pc', 8, 16)            # (9, 19)
     d['mart'] = put_building(p, 'mart', 14, 16)       # (15, 19)

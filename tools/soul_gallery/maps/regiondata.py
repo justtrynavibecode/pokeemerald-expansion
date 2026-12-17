@@ -70,6 +70,11 @@ WORLD = {
     'FloaromaTown': (82, -140, 40, 32),
     'Route205': (122, -140, 40, 36),
     'EternaCity': (130, -200, 44, 40),
+    # Phase 4 (Oreburgh is reached through Oreburgh Gate; placed here so Route 207 links to it)
+    'OreburghCity': (230, -60, 44, 38),
+    'Route207': (274, -50, 40, 22),
+    'Route208': (400, -50, 50, 22),
+    'HearthomeCity': (450, -64, 50, 44),
 }
 
 

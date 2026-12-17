@@ -82,7 +82,8 @@
     "gMapGroup_SoulGallery_Jubilife",
     "gMapGroup_SoulGallery_Oreburgh",
     "gMapGroup_SoulGallery_Floaroma",
-    "gMapGroup_SoulGallery_Eterna"
+    "gMapGroup_SoulGallery_Eterna",
+    "gMapGroup_SoulGallery_Hearthome"
   ],
   "gMapGroup_TownsAndRoutes": [
     "PetalburgCity",
@@ -1187,7 +1188,12 @@
     "Route205",
     "ValleyWindworks",
     "EternaCity",
-    "EternaForest"
+    "EternaForest",
+    "Route207",
+    "MtCoronet_South",
+    "Route208",
+    "Route208_BerryMastersHouse",
+    "HearthomeCity"
   ],
   "gMapGroup_SoulGallery_Twinleaf": [
     "TwinleafTown_PlayersHouse_1F",
@@ -1257,5 +1263,18 @@
     "EternaCity_PokemonCenter_1F",
     "EternaCity_PokemonCenter_2F",
     "EternaCity_Mart"
+  ],
+  "gMapGroup_SoulGallery_Hearthome": [
+    "HearthomeCity_ContestHall",
+    "HearthomeCity_Chapel",
+    "HearthomeCity_Gym",
+    "HearthomeCity_PoffinHouse",
+    "HearthomeCity_House1",
+    "HearthomeCity_House2",
+    "HearthomeCity_House3",
+    "HearthomeCity_Apartments",
+    "HearthomeCity_PokemonCenter_1F",
+    "HearthomeCity_PokemonCenter_2F",
+    "HearthomeCity_Mart"
   ]
 }
