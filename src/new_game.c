@@ -137,8 +137,8 @@ static void WarpToTruck(void)
 {
     if (IS_FRLG)
         SetWarpDestination(MAP_GROUP(MAP_PALLET_TOWN_PLAYERS_HOUSE_2F), MAP_NUM(MAP_PALLET_TOWN_PLAYERS_HOUSE_2F), WARP_ID_NONE, 6, 6);
-    else // Soul Gallery: start the adventure in the player's room in Twinleaf Town
-        SetWarpDestination(MAP_GROUP(MAP_TWINLEAF_TOWN_PLAYERS_HOUSE_2F), MAP_NUM(MAP_TWINLEAF_TOWN_PLAYERS_HOUSE_2F), WARP_ID_NONE, 4, 4);
+    else // Soul Gallery: no truck. The adventure starts in bed in the Twinleaf bedroom
+        SetWarpDestination(MAP_GROUP(MAP_TWINLEAF_TOWN_PLAYERS_HOUSE_2F), MAP_NUM(MAP_TWINLEAF_TOWN_PLAYERS_HOUSE_2F), WARP_ID_NONE, 1, 4);
     WarpIntoMap();
 }
 

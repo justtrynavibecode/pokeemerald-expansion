@@ -43,8 +43,8 @@ def paint_route201():
     p.forest(0, 4, 2, 14)
     p.forest(82, 4, 2, 14)
     p.clear_trees(18, 18, 4, 4)   # south: road down to Twinleaf Town (x 18..21)
-    p.clear_trees(0, 8, 2, 4)     # west: to Verity Lakefront (rows 8..11)
-    p.clear_trees(82, 10, 2, 2)   # east: to Sandgem Town (rows 10..11)
+    p.clear_trees(0, 8, 2, 6)     # west: to Verity Lakefront (rows 8..13)
+    p.clear_trees(82, 10, 2, 4)   # east: to Sandgem Town (rows 10..13)
     # a few lone trees to break up the open ground
     for t in [(24, 4), (58, 16), (76, 14), (44, 4), (2, 14), (6, 4)]:
         p.tree(*t)
@@ -138,7 +138,7 @@ def paint_lakefront():
     p.forest(4, 24, 20, 4)         # south wall
     p.forest(4, 0, 20, 2)          # north wall
     p.clear_trees(10, 0, 4, 2)     # north: to Lake Verity (x 10..13)
-    p.clear_trees(24, 10, 2, 4)    # east: to Route 201 (rows 10..13)
+    p.clear_trees(24, 10, 2, 6)    # east: to Route 201 (rows 10..15)
     p.tree(4, 2)
     p.tree(20, 2)
     p.tree(4, 6)

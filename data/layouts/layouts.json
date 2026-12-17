@@ -9416,7 +9416,7 @@
       "id": "LAYOUT_SANDGEM_TOWN",
       "name": "SandgemTown_Layout",
       "width": 40,
-      "height": 36,
+      "height": 40,
       "primary_tileset": "gTileset_General",
       "secondary_tileset": "gTileset_SgTown",
       "border_filepath": "data/layouts/SandgemTown/border.bin",

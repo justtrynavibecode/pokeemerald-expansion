@@ -52,7 +52,7 @@ STAMPS = {
     'house_red5': ('LAYOUT_PETALBURG_CITY', 5, 2, 5, 4, (2, 3)),
     'house_red4b': ('LAYOUT_PETALBURG_CITY', 19, 21, 4, 4, (1, 3)),
     'pokecenter': ('LAYOUT_PETALBURG_CITY', 19, 13, 4, 4, (1, 3)),
-    'mart': ('LAYOUT_PETALBURG_CITY', 24, 10, 4, 3, (1, 2)),
+    'mart': ('LAYOUT_MAUVILLE_CITY', 22, 11, 4, 4, (1, 3)),
     'lab': ('LAYOUT_LITTLEROOT_TOWN', 3, 12, 7, 5, (4, 4)),
 }
 

@@ -25,12 +25,12 @@ STARTER_LEVEL = 5
 
 
 def paint():
-    # the sea shows past the map edges (Sandgem is a coastal town)
-    p = Painter('SandgemTown', 40, 36, 'gTileset_General', TS, border=[[0x170, 0x170], [0x170, 0x170]])
+    # the sea is 10 rows deep so the map edge never shows from the beach or pier
+    p = Painter('SandgemTown', 40, 40, 'gTileset_General', TS)
     p.forest(0, 0, 40, 2)            # north wall
     p.clear_trees(18, 0, 4, 2)       # north: Route 202 (x 18..21)
     p.forest(0, 2, 2, 24)            # west wall
-    p.clear_trees(0, 6, 2, 2)        # west: Route 201 (rows 6..7)
+    p.clear_trees(0, 6, 2, 4)        # west: Route 201 (rows 6..9)
     p.forest(38, 2, 2, 24)           # east wall
     p.forest(0, 26, 4, 4)            # rocky headlands either side of the beach
     p.forest(36, 26, 4, 4)
@@ -44,7 +44,7 @@ def paint():
     p.sand_rect(19, 18, 2, 8)        # down to the beach
     # beach and sea
     p.beach_rect(4, 26, 32, 4)
-    p.sea_rect(0, 30, 40, 6)
+    p.sea_rect(0, 30, 40, 10)
 
     flowers(p, [(2, 3), (3, 4), (17, 3), (22, 3), (6, 8), (7, 9), (14, 9), (15, 8), (22, 9),
                 (34, 9), (35, 8), (36, 14), (14, 19), (15, 20), (24, 19), (25, 20), (34, 20),
@@ -53,7 +53,7 @@ def paint():
 
     doors = {}
     doors['pc'] = p.stamp('pokecenter', 8, 2)        # door (9, 5)
-    doors['mart'] = p.stamp('mart', 13, 3)           # door (14, 5)
+    doors['mart'] = p.stamp('mart', 13, 2)           # door (14, 5)
     doors['houseA'] = p.stamp('house_red4', 23, 2)   # door (24, 5)
     doors['lab'] = p.stamp('lab', 6, 10)             # door (10, 14)
     doors['dorm'] = p.stamp('house_red5', 23, 10)    # door (25, 13)

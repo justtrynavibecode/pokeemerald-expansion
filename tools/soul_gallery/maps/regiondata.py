@@ -61,7 +61,7 @@ WORLD = {
     'LakeVerity': (-26, 10, 26, 24),
     'Route201': (0, 36, 84, 22),
     'TwinleafTown': (2, 58, 36, 32),
-    'SandgemTown': (84, 40, 40, 36),
+    'SandgemTown': (84, 40, 40, 40),
     'Route202': (90, -4, 28, 44),
     'JubilifeCity': (74, -58, 60, 54),
 }
