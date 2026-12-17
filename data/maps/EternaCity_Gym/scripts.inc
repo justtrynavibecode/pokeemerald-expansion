@@ -58,7 +58,7 @@ EternaCity_Gym_Text_Guide:
 	.string "Fire, Flying, Poison, Bug and Ice\n"
 	.string "moves will help a lot!$"
 
-@ PLACEHOLDER GYM LEADER: name, sprite, dialogue and team are all temporary.
+@ GYM LEADER HEERABOO: overworld sprite is final; battle pic, dialogue and team are placeholders.
 EternaCity_Gym_EventScript_Leader::
 	trainerbattle_single TRAINER_SG_ETERNA_LEADER, EternaCity_Gym_Text_LeaderIntro, EternaCity_Gym_Text_LeaderDefeat, EternaCity_Gym_EventScript_LeaderDefeated, NO_MUSIC
 	msgbox EternaCity_Gym_Text_LeaderAfter, MSGBOX_DEFAULT

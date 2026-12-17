@@ -17222,11 +17222,11 @@ Level: 16
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_SG_ETERNA_LEADER ===
-Name: LEADER
+Name: HEERABOO
 Class: Leader
 Pic: Leader Winona
-Gender: Female
-Music: Female
+Gender: Male
+Music: Male
 Double Battle: No
 AI: Check Bad Move
 

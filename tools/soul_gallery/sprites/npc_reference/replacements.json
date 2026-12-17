@@ -581,6 +581,12 @@
    "category": "custom",
    "colours": 15,
    "source": "custom (npc043 adapted)"
+  },
+  "heeraboo": {
+   "name": "heeraboo",
+   "category": "custom",
+   "colours": 15,
+   "source": "custom"
   }
  },
  "replacements": [
@@ -589,882 +595,882 @@
    "platinum_id": "npc010",
    "name": "blonde_bun_girl",
    "file": "graphics/object_events/pics/people/platinum/children/blonde_bun_girl.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "Boy1",
    "platinum_id": "npc029",
    "name": "green_spiky_boy",
    "file": "graphics/object_events/pics/people/platinum/civilians/green_spiky_boy.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "Girl1",
    "platinum_id": "npc026",
    "name": "tan_hair_girl",
    "file": "graphics/object_events/pics/people/platinum/civilians/tan_hair_girl.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "Boy2",
    "platinum_id": "npc053",
    "name": "green_hair_boy",
    "file": "graphics/object_events/pics/people/platinum/civilians/green_hair_boy.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "Girl2",
    "platinum_id": "npc067",
    "name": "brown_hair_girl_red",
    "file": "graphics/object_events/pics/people/platinum/civilians/brown_hair_girl_red.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "LittleBoy",
    "platinum_id": "npc036",
    "name": "toddler_boy",
    "file": "graphics/object_events/pics/people/platinum/children/toddler_boy.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "LittleGirl",
    "platinum_id": "npc021",
    "name": "bow_little_girl",
    "file": "graphics/object_events/pics/people/platinum/children/bow_little_girl.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "Boy3",
    "platinum_id": "npc075",
    "name": "green_beret_boy",
    "file": "graphics/object_events/pics/people/platinum/children/green_beret_boy.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "Girl3",
    "platinum_id": "npc077",
    "name": "gold_dress_girl",
    "file": "graphics/object_events/pics/people/platinum/civilians/gold_dress_girl.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "RichBoy",
    "platinum_id": "npc041",
    "name": "blonde_boy",
    "file": "graphics/object_events/pics/people/platinum/civilians/blonde_boy.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "Woman1",
    "platinum_id": "npc023",
    "name": "brown_hair_woman_red",
    "file": "graphics/object_events/pics/people/platinum/civilians/brown_hair_woman_red.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "FatMan",
    "platinum_id": "npc003",
    "name": "bald_heavy_man",
    "file": "graphics/object_events/pics/people/platinum/civilians/bald_heavy_man.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "PokefanF",
    "platinum_id": "npc058",
    "name": "brown_hair_woman_purple",
    "file": "graphics/object_events/pics/people/platinum/civilians/brown_hair_woman_purple.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "Man1",
    "platinum_id": "npc024",
    "name": "brown_hair_man",
    "file": "graphics/object_events/pics/people/platinum/civilians/brown_hair_man.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "Woman2",
    "platinum_id": "npc008",
    "name": "navy_hair_woman",
    "file": "graphics/object_events/pics/people/platinum/civilians/navy_hair_woman.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "ExpertM",
    "platinum_id": "npc048",
    "name": "green_cap_old_man",
    "file": "graphics/object_events/pics/people/platinum/elderly/green_cap_old_man.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "ExpertF",
    "platinum_id": "npc063",
    "name": "gray_hair_woman",
    "file": "graphics/object_events/pics/people/platinum/elderly/gray_hair_woman.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "Man2",
    "platinum_id": "npc004",
    "name": "brown_hat_man",
    "file": "graphics/object_events/pics/people/platinum/civilians/brown_hat_man.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "Woman3",
    "platinum_id": "npc027",
    "name": "dark_hair_woman",
    "file": "graphics/object_events/pics/people/platinum/civilians/dark_hair_woman.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "PokefanM",
    "platinum_id": "npc030",
    "name": "rancher",
    "file": "graphics/object_events/pics/people/platinum/workers/rancher.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "Woman4",
    "platinum_id": "npc068",
    "name": "brown_hair_woman_2",
    "file": "graphics/object_events/pics/people/platinum/civilians/brown_hair_woman_2.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "Cook",
    "platinum_id": "npc025",
    "name": "waitress",
    "file": "graphics/object_events/pics/people/platinum/workers/waitress.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "OldMan",
    "platinum_id": "npc022",
    "name": "bald_old_man",
    "file": "graphics/object_events/pics/people/platinum/elderly/bald_old_man.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "OldWoman",
    "platinum_id": "npc062",
    "name": "granny_red",
    "file": "graphics/object_events/pics/people/platinum/elderly/granny_red.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "Man3",
    "platinum_id": "npc000",
    "name": "goggles_teen",
    "file": "graphics/object_events/pics/people/platinum/civilians/goggles_teen.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "Woman5",
    "platinum_id": "npc011",
    "name": "blonde_woman",
    "file": "graphics/object_events/pics/people/platinum/civilians/blonde_woman.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "Man4",
    "platinum_id": "npc038",
    "name": "red_cap_trainer",
    "file": "graphics/object_events/pics/people/platinum/trainers/red_cap_trainer.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "Man5",
    "platinum_id": "npc071",
    "name": "goggles_man",
    "file": "graphics/object_events/pics/people/platinum/workers/goggles_man.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "Mom",
    "platinum_id": "npc049",
    "name": "dark_hair_woman_white",
    "file": "graphics/object_events/pics/people/platinum/civilians/dark_hair_woman_white.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "GameboyKid",
    "platinum_id": "npc051",
    "name": "kid_boy_blue",
    "file": "graphics/object_events/pics/people/platinum/children/kid_boy_blue.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "HotSpringsOldWoman",
    "platinum_id": "npc050",
    "name": "old_woman_sitting",
    "file": "graphics/object_events/pics/people/platinum/elderly/old_woman_sitting.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "Teala",
    "platinum_id": "npc034",
    "name": "black_hair_woman",
    "file": "graphics/object_events/pics/people/platinum/civilians/black_hair_woman.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "RooftopSaleWoman",
    "platinum_id": "npc035",
    "name": "black_hair_woman_2",
    "file": "graphics/object_events/pics/people/platinum/civilians/black_hair_woman_2.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "DevonEmployee",
    "platinum_id": "npc043",
    "name": "glasses_scientist",
    "file": "graphics/object_events/pics/people/platinum/scientists/glasses_scientist.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "Artist",
    "platinum_id": "npc074",
    "name": "hat_lady",
    "file": "graphics/object_events/pics/people/platinum/civilians/hat_lady.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "ReporterM",
    "platinum_id": "npc028",
    "name": "cameraman",
    "file": "graphics/object_events/pics/people/platinum/workers/cameraman.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "ReporterF",
    "platinum_id": "npc065",
    "name": "visor_girl",
    "file": "graphics/object_events/pics/people/platinum/civilians/visor_girl.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "MysteryEventDeliveryman",
    "platinum_id": "npc037",
    "name": "teal_cap_courier",
    "file": "graphics/object_events/pics/people/platinum/workers/teal_cap_courier.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "UnionRoomAttendant",
    "platinum_id": "npc025",
    "name": "waitress",
    "file": "graphics/object_events/pics/people/platinum/workers/waitress.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "LinkReceptionist",
    "platinum_id": "npc016",
    "name": "white_bonnet_lady",
    "file": "graphics/object_events/pics/people/platinum/civilians/white_bonnet_lady.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "ContestJudge",
    "platinum_id": "npc061",
    "name": "bald_glasses_old_man",
    "file": "graphics/object_events/pics/people/platinum/elderly/bald_glasses_old_man.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "Bard",
    "platinum_id": "npc033",
    "name": "bearded_elder",
    "file": "graphics/object_events/pics/people/platinum/elderly/bearded_elder.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "Hipster",
    "platinum_id": "npc041",
    "name": "blonde_boy",
    "file": "graphics/object_events/pics/people/platinum/civilians/blonde_boy.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "Trader",
    "platinum_id": "npc004",
    "name": "brown_hat_man",
    "file": "graphics/object_events/pics/people/platinum/civilians/brown_hat_man.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "Storyteller",
    "platinum_id": "npc033",
    "name": "bearded_elder",
    "file": "graphics/object_events/pics/people/platinum/elderly/bearded_elder.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "Giddy",
    "platinum_id": "npc000",
    "name": "goggles_teen",
    "file": "graphics/object_events/pics/people/platinum/civilians/goggles_teen.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "UnusedMauvilleOldMan1",
    "platinum_id": "npc022",
    "name": "bald_old_man",
    "file": "graphics/object_events/pics/people/platinum/elderly/bald_old_man.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "UnusedMauvilleOldMan2",
    "platinum_id": "npc061",
    "name": "bald_glasses_old_man",
    "file": "graphics/object_events/pics/people/platinum/elderly/bald_glasses_old_man.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "RubySapphireLittleBoy",
    "platinum_id": "npc018",
    "name": "brown_hair_kid",
    "file": "graphics/object_events/pics/people/platinum/children/brown_hair_kid.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "Camper",
    "platinum_id": "npc009",
    "name": "olive_hair_boy",
    "file": "graphics/object_events/pics/people/platinum/trainers/olive_hair_boy.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "Picnicker",
    "platinum_id": "npc006",
    "name": "green_cap_girl",
    "file": "graphics/object_events/pics/people/platinum/trainers/green_cap_girl.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "Youngster",
    "platinum_id": "npc017",
    "name": "blue_cap_boy",
    "file": "graphics/object_events/pics/people/platinum/trainers/blue_cap_boy.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "BugCatcher",
    "platinum_id": "npc001",
    "name": "straw_hat_boy",
    "file": "graphics/object_events/pics/people/platinum/trainers/straw_hat_boy.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "PsychicM",
    "platinum_id": "npc054",
    "name": "hooded_man",
    "file": "graphics/object_events/pics/people/platinum/trainers/hooded_man.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "SchoolKidM",
    "platinum_id": "npc019",
    "name": "green_cap_schoolboy",
    "file": "graphics/object_events/pics/people/platinum/children/green_cap_schoolboy.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "Maniac",
    "platinum_id": "npc014",
    "name": "safari_hat_man",
    "file": "graphics/object_events/pics/people/platinum/trainers/safari_hat_man.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "HexManiac",
    "platinum_id": "npc059",
    "name": "purple_bun_woman",
    "file": "graphics/object_events/pics/people/platinum/trainers/purple_bun_woman.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "BlackBelt",
    "platinum_id": "npc005",
    "name": "headband_fighter",
    "file": "graphics/object_events/pics/people/platinum/trainers/headband_fighter.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "Beauty",
    "platinum_id": "npc060",
    "name": "antler_hair_woman",
    "file": "graphics/object_events/pics/people/platinum/trainers/antler_hair_woman.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "Scientist1",
    "platinum_id": "npc043",
    "name": "glasses_scientist",
    "file": "graphics/object_events/pics/people/platinum/scientists/glasses_scientist.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "Lass",
    "platinum_id": "npc013",
    "name": "headband_girl",
    "file": "graphics/object_events/pics/people/platinum/trainers/headband_girl.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "Gentleman",
    "platinum_id": "npc061",
    "name": "bald_glasses_old_man",
    "file": "graphics/object_events/pics/people/platinum/elderly/bald_glasses_old_man.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "Sailor",
    "platinum_id": "npc039",
    "name": "sailor",
    "file": "graphics/object_events/pics/people/platinum/workers/sailor.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "Fisherman",
    "platinum_id": "npc044",
    "name": "old_fisherman",
    "file": "graphics/object_events/pics/people/platinum/trainers/old_fisherman.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "TuberF",
    "platinum_id": "npc079",
    "name": "bandana_girl",
    "file": "graphics/object_events/pics/people/platinum/children/bandana_girl.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "TuberM",
    "platinum_id": "npc078",
    "name": "bandana_boy",
    "file": "graphics/object_events/pics/people/platinum/children/bandana_boy.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "Hiker",
    "platinum_id": "npc040",
    "name": "hiker",
    "file": "graphics/object_events/pics/people/platinum/trainers/hiker.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "Nurse",
    "platinum_id": "npc064",
    "name": "nurse",
    "file": "graphics/object_events/pics/people/platinum/nurses/nurse_bow.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "MartEmployee",
    "platinum_id": "npc042",
    "name": "shop_clerk",
    "file": "graphics/object_events/pics/people/platinum/shopkeepers/shop_clerk.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "Cameraman",
    "platinum_id": "npc028",
    "name": "cameraman",
    "file": "graphics/object_events/pics/people/platinum/workers/cameraman.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "Scientist2",
    "platinum_id": "npc061",
    "name": "bald_glasses_old_man",
    "file": "graphics/object_events/pics/people/platinum/elderly/bald_glasses_old_man.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "SwimmerM",
    "platinum_id": "npc072",
    "name": "swimmer_m",
    "file": "graphics/object_events/pics/people/platinum/trainers/swimmer_m.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "SwimmerF",
    "platinum_id": "npc073",
    "name": "swimmer_f",
    "file": "graphics/object_events/pics/people/platinum/trainers/swimmer_f.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "RunningTriathleteM",
    "platinum_id": "npc053",
    "name": "green_hair_boy",
    "file": "graphics/object_events/pics/people/platinum/civilians/green_hair_boy.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "RunningTriathleteF",
    "platinum_id": "npc057",
    "name": "blue_hair_girl",
    "file": "graphics/object_events/pics/people/platinum/trainers/blue_hair_girl.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "NinjaBoy",
    "platinum_id": "npc018",
    "name": "brown_hair_kid",
    "file": "graphics/object_events/pics/people/platinum/children/brown_hair_kid.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "LittleBoyFrlg",
    "platinum_id": "npc018",
    "name": "brown_hair_kid",
    "file": "graphics/object_events/pics/people/platinum/children/brown_hair_kid.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "LittleGirlFrlg",
    "platinum_id": "npc052",
    "name": "kid_girl_pink",
    "file": "graphics/object_events/pics/people/platinum/children/kid_girl_pink.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "LassFrlg",
    "platinum_id": "npc066",
    "name": "navy_hair_girl",
    "file": "graphics/object_events/pics/people/platinum/children/navy_hair_girl.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "YoungsterFrlg",
    "platinum_id": "npc017",
    "name": "blue_cap_boy",
    "file": "graphics/object_events/pics/people/platinum/trainers/blue_cap_boy.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "Woman1Frlg",
    "platinum_id": "npc002",
    "name": "green_hair_woman",
    "file": "graphics/object_events/pics/people/platinum/civilians/green_hair_woman.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "Woman3Frlg",
    "platinum_id": "npc012",
    "name": "green_hair_girl",
    "file": "graphics/object_events/pics/people/platinum/civilians/green_hair_girl.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "Boy",
    "platinum_id": "npc075",
    "name": "green_beret_boy",
    "file": "graphics/object_events/pics/people/platinum/children/green_beret_boy.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "CrushGirl",
    "platinum_id": "npc055",
    "name": "helmet_girl",
    "file": "graphics/object_events/pics/people/platinum/workers/helmet_girl.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "BugCatcherFrlg",
    "platinum_id": "npc001",
    "name": "straw_hat_boy",
    "file": "graphics/object_events/pics/people/platinum/trainers/straw_hat_boy.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "FatManFrlg",
    "platinum_id": "npc003",
    "name": "bald_heavy_man",
    "file": "graphics/object_events/pics/people/platinum/civilians/bald_heavy_man.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "BaldingMan",
    "platinum_id": "npc061",
    "name": "bald_glasses_old_man",
    "file": "graphics/object_events/pics/people/platinum/elderly/bald_glasses_old_man.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "Woman2Frlg",
    "platinum_id": "npc007",
    "name": "purple_hair_woman",
    "file": "graphics/object_events/pics/people/platinum/trainers/purple_hair_woman.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "OldMan1",
    "platinum_id": "npc033",
    "name": "bearded_elder",
    "file": "graphics/object_events/pics/people/platinum/elderly/bearded_elder.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "WorkerM",
    "platinum_id": "npc045",
    "name": "hardhat_worker",
    "file": "graphics/object_events/pics/people/platinum/workers/hardhat_worker.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "WorkerF",
    "platinum_id": "npc055",
    "name": "helmet_girl",
    "file": "graphics/object_events/pics/people/platinum/workers/helmet_girl.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "BeautyFrlg",
    "platinum_id": "npc016",
    "name": "white_bonnet_lady",
    "file": "graphics/object_events/pics/people/platinum/civilians/white_bonnet_lady.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "Chef",
    "platinum_id": "npc025",
    "name": "waitress",
    "file": "graphics/object_events/pics/people/platinum/workers/waitress.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "OldMan2",
    "platinum_id": "npc048",
    "name": "green_cap_old_man",
    "file": "graphics/object_events/pics/people/platinum/elderly/green_cap_old_man.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "OldWomanFrlg",
    "platinum_id": "npc063",
    "name": "gray_hair_woman",
    "file": "graphics/object_events/pics/people/platinum/elderly/gray_hair_woman.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "CamperFrlg",
    "platinum_id": "npc009",
    "name": "olive_hair_boy",
    "file": "graphics/object_events/pics/people/platinum/trainers/olive_hair_boy.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "PicnickerFrlg",
    "platinum_id": "npc056",
    "name": "green_bandana_girl",
    "file": "graphics/object_events/pics/people/platinum/trainers/green_bandana_girl.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "CooltrainerM",
    "platinum_id": "npc038",
    "name": "red_cap_trainer",
    "file": "graphics/object_events/pics/people/platinum/trainers/red_cap_trainer.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "CooltrainerF",
    "platinum_id": "npc057",
    "name": "blue_hair_girl",
    "file": "graphics/object_events/pics/people/platinum/trainers/blue_hair_girl.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "PokeManiacFrlg",
    "platinum_id": "npc014",
    "name": "safari_hat_man",
    "file": "graphics/object_events/pics/people/platinum/trainers/safari_hat_man.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "Channeler",
    "platinum_id": "npc059",
    "name": "purple_bun_woman",
    "file": "graphics/object_events/pics/people/platinum/trainers/purple_bun_woman.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "SwimmerMWater",
    "platinum_id": "npc072",
    "name": "swimmer_m",
    "file": "graphics/object_events/pics/people/platinum/trainers/swimmer_m.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "SwimmerFWater",
    "platinum_id": "npc073",
    "name": "swimmer_f",
    "file": "graphics/object_events/pics/people/platinum/trainers/swimmer_f.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "BlackBeltFrlg",
    "platinum_id": "npc005",
    "name": "headband_fighter",
    "file": "graphics/object_events/pics/people/platinum/trainers/headband_fighter.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "Scientist",
    "platinum_id": "npc043",
    "name": "glasses_scientist",
    "file": "graphics/object_events/pics/people/platinum/scientists/glasses_scientist.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "GentlemanFrlg",
    "platinum_id": "npc074",
    "name": "hat_lady",
    "file": "graphics/object_events/pics/people/platinum/civilians/hat_lady.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "SailorFrlg",
    "platinum_id": "npc039",
    "name": "sailor",
    "file": "graphics/object_events/pics/people/platinum/workers/sailor.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "Captain",
    "platinum_id": "npc039",
    "name": "sailor",
    "file": "graphics/object_events/pics/people/platinum/workers/sailor.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "Fisher",
    "platinum_id": "npc044",
    "name": "old_fisherman",
    "file": "graphics/object_events/pics/people/platinum/trainers/old_fisherman.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "TuberFFrlg",
    "platinum_id": "npc079",
    "name": "bandana_girl",
    "file": "graphics/object_events/pics/people/platinum/children/bandana_girl.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "HikerFrlg",
    "platinum_id": "npc040",
    "name": "hiker",
    "file": "graphics/object_events/pics/people/platinum/trainers/hiker.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "GymGuy",
    "platinum_id": "npc069",
    "name": "blue_cap_guide",
    "file": "graphics/object_events/pics/people/platinum/gym_staff/blue_cap_guide.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "NurseFrlg",
    "platinum_id": "npc064",
    "name": "nurse",
    "file": "graphics/object_events/pics/people/platinum/nurses/nurse_bow.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "Man",
    "platinum_id": "npc024",
    "name": "brown_hair_man",
    "file": "graphics/object_events/pics/people/platinum/civilians/brown_hair_man.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "Rocker",
    "platinum_id": "npc069",
    "name": "blue_cap_guide",
    "file": "graphics/object_events/pics/people/platinum/gym_staff/blue_cap_guide.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "Clerk",
    "platinum_id": "npc042",
    "name": "shop_clerk",
    "file": "graphics/object_events/pics/people/platinum/shopkeepers/shop_clerk.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "MGDeliveryman",
    "platinum_id": "npc037",
    "name": "teal_cap_courier",
    "file": "graphics/object_events/pics/people/platinum/workers/teal_cap_courier.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "TrainerTowerDude",
    "platinum_id": "npc038",
    "name": "red_cap_trainer",
    "file": "graphics/object_events/pics/people/platinum/trainers/red_cap_trainer.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "CableClubReceptionist",
    "platinum_id": "npc016",
    "name": "white_bonnet_lady",
    "file": "graphics/object_events/pics/people/platinum/civilians/white_bonnet_lady.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "UnionRoomReceptionist",
    "platinum_id": "npc065",
    "name": "visor_girl",
    "file": "graphics/object_events/pics/people/platinum/civilians/visor_girl.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "Policeman",
    "platinum_id": "npc047",
    "name": "policeman",
    "file": "graphics/object_events/pics/people/platinum/workers/policeman.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "GBAKid",
    "platinum_id": "npc051",
    "name": "kid_boy_blue",
    "file": "graphics/object_events/pics/people/platinum/children/kid_boy_blue.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "MomFrlg",
    "platinum_id": "npc058",
    "name": "brown_hair_woman_purple",
    "file": "graphics/object_events/pics/people/platinum/civilians/brown_hair_woman_purple.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "TeachyTVHost",
    "platinum_id": "npc024",
    "name": "brown_hair_man",
    "file": "graphics/object_events/pics/people/platinum/civilians/brown_hair_man.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "SittingBoy",
    "platinum_id": "npc036",
    "name": "toddler_boy",
    "file": "graphics/object_events/pics/people/platinum/children/toddler_boy.png",
-   "changed": true
+   "changed": false
   },
   {
    "graphics_info": "ProfBirch",
    "platinum_id": "dank",
    "name": "prof_dank",
    "file": "graphics/object_events/pics/people/platinum/custom/prof_dank.png",
-   "changed": true
+   "changed": false
   }
  ]
 }

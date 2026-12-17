@@ -73,3 +73,4 @@
     {gObjectEventPal_Plat_NavyHairWoman, OBJ_EVENT_PAL_TAG_PLAT_NAVY_HAIR_WOMAN},
     {gObjectEventPal_Plat_OliveHairBoy, OBJ_EVENT_PAL_TAG_PLAT_OLIVE_HAIR_BOY},
     {gObjectEventPal_Plat_ProfDank, OBJ_EVENT_PAL_TAG_PLAT_PROF_DANK},
+    {gObjectEventPal_Plat_Heeraboo, OBJ_EVENT_PAL_TAG_PLAT_HEERABOO},

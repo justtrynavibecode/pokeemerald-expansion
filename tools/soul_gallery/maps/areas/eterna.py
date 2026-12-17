@@ -102,7 +102,7 @@ def build():
 
     # ---------------------------------------------------------------- city
     city.sign(22, 32, 'CitySign', 'ETERNA CITY\n\nA city that remembers the old days.')
-    city.sign(23, 11, 'GymSign', 'ETERNA CITY POKEMON GYM\n\nLEADER: ???\nThe lovely, blooming Trainer!')
+    city.sign(23, 11, 'GymSign', 'ETERNA CITY POKEMON GYM\n\nLEADER: HEERABOO\nThe lovely, blooming Trainer!')
     city.sign(19, 14, 'StatueSign', 'STATUE PLAZA\n\nThe ancient statue is being restored. Please come back later!')
     city.add_script('@ RESERVED STORY EVENT: statue plaza (x 15..26, y 13..16).\n')
     city.sign(26, 26, 'LotSign', 'RESERVED LOT\n\nSomething big is being built here soon...')
@@ -112,7 +112,7 @@ def build():
              "They say it shows a legendary Pokemon from Sinnoh's myths.",
              movement='MOVEMENT_TYPE_FACE_UP', rx=0, ry=0)
     city.npc('OBJ_EVENT_GFX_BOY_1', 27, 21, 'Kid',
-             "The Gym Leader here is super nice! But her Grass Pokemon are super tough!",
+             "The Gym Leader here is super nice! But his Grass Pokemon are super tough!",
              rx=1, ry=0)
     city.npc('OBJ_EVENT_GFX_CYCLING_TRIATHLETE_M', 37, 28, 'Cyclist',
              "I got my bike from the shop over there.\n\n"
@@ -204,7 +204,7 @@ def build_gym(gym):
                        [('Turtwig', 16)])
     t3 = R.add_trainer('TRAINER_SG_ETERNA_GYM_3', 'ELLIE', 'Picnicker', 'Picnicker', 'Female',
                        [('Roselia', 16)])
-    leader = R.add_trainer('TRAINER_SG_ETERNA_LEADER', 'LEADER', 'Leader', 'Leader Winona', 'Female',
+    leader = R.add_trainer('TRAINER_SG_ETERNA_LEADER', 'HEERABOO', 'Leader', 'Leader Winona', 'Male',
                            [('Cherubi', 19), ('Turtwig', 19), ('Roserade', 22)])
     gym.trainer('OBJ_EVENT_GFX_PICNICKER', 5, 17, 'Trainer1', t3,
                 "Welcome to the garden! The Leader planted every leaf in here.",
@@ -228,7 +228,7 @@ def build_gym(gym):
             movement='MOVEMENT_TYPE_FACE_DOWN', rx=0, ry=0)
     lbl = 'EternaCity_Gym_EventScript_Leader'
     gym.add_script(
-        '@ PLACEHOLDER GYM LEADER: name, sprite, dialogue and team are all temporary.\n'
+        '@ GYM LEADER HEERABOO: overworld sprite is final; battle pic, dialogue and team are placeholders.\n'
         '%s::\n'
         '\ttrainerbattle_single %s, EternaCity_Gym_Text_LeaderIntro, EternaCity_Gym_Text_LeaderDefeat, '
         'EternaCity_Gym_EventScript_LeaderDefeated, NO_MUSIC\n'
@@ -263,7 +263,7 @@ def build_gym(gym):
         'EternaCity_Gym_Text_LeaderAfter:\n'
         '\t.string "Take care of your Pokemon like a\\n"\n'
         '\t.string "garden, and they\'ll grow strong!$"\n' % (lbl, leader))
-    gym.obj('OBJ_EVENT_GFX_WOMAN_5', 15, 2, lbl, 'MOVEMENT_TYPE_FACE_DOWN')
+    gym.obj('OBJ_EVENT_GFX_HEERABOO', 15, 2, lbl, 'MOVEMENT_TYPE_FACE_DOWN')
 
 
 if __name__ == '__main__':

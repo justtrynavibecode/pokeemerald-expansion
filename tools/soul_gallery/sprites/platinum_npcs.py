@@ -139,7 +139,9 @@ REPLACE = [
     ('UnionRoomReceptionist', 65), ('Policeman', 47), ('GBAKid', 51),
     ('MomFrlg', 58), ('TeachyTVHost', 24), ('SittingBoy', 36),
 ]
-BOW = {'Nurse', 'NurseFrlg'}  # sAnimTable_Nurse uses a 10th "bow" frame
+BOW = {'Nurse', 'NurseFrlg'}
+# built by custom_npcs/*.py, used by their own OBJ_EVENT_GFX_ ids
+CUSTOM_COMPILED = ['heeraboo']  # sAnimTable_Nurse uses a 10th "bow" frame
 
 
 def to_engine_order(fr):
@@ -326,6 +328,12 @@ def main():
     report['characters']['dank'] = {'name': 'prof_dank', 'category': 'custom', 'colours': 15,
                                     'source': 'custom (npc043 adapted)'}
     REPLACE.append(('ProfBirch', 'dank'))
+    # custom characters with their own OBJ_EVENT_GFX_ ids (graphics info written by hand)
+    for cname in CUSTOM_COMPILED:
+        CHARS[cname] = (cname, 'custom')
+        used[cname] = {False}
+        report['characters'][cname] = {'name': cname, 'category': 'custom', 'colours': 15,
+                                       'source': 'custom'}
     # 4: engine data for the characters in use
     gfx, pals, consts = [], [], []
     ids = sorted(used, key=str)

@@ -223,3 +223,6 @@ const u16 gObjectEventPal_Plat_OliveHairBoy[] = INCGFX_U16("graphics/object_even
 const u32 gObjectEventPic_Plat_ProfDank[] = INCGFX_U32("graphics/object_events/pics/people/platinum/custom/prof_dank.png", ".4bpp", "-mwidth 4 -mheight 4");
 static const struct SpriteFrameImage sPicTable_Plat_ProfDank[] = { overworld_ascending_frames(gObjectEventPic_Plat_ProfDank, 4, 4), };
 const u16 gObjectEventPal_Plat_ProfDank[] = INCGFX_U16("graphics/object_events/palettes/platinum/prof_dank.pal", ".gbapal");
+const u32 gObjectEventPic_Plat_Heeraboo[] = INCGFX_U32("graphics/object_events/pics/people/platinum/custom/heeraboo.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPicTable_Plat_Heeraboo[] = { overworld_ascending_frames(gObjectEventPic_Plat_Heeraboo, 4, 4), };
+const u16 gObjectEventPal_Plat_Heeraboo[] = INCGFX_U16("graphics/object_events/palettes/platinum/heeraboo.pal", ".gbapal");

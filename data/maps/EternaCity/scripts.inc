@@ -18,8 +18,8 @@ EternaCity_EventScript_GymSign::
 
 EternaCity_Text_GymSign:
 	.string "ETERNA CITY POKEMON GYM\p"
-	.string "LEADER: ??? The lovely, blooming\n"
-	.string "Trainer!$"
+	.string "LEADER: HEERABOO The lovely,\n"
+	.string "blooming Trainer!$"
 
 EternaCity_EventScript_StatueSign::
 	msgbox EternaCity_Text_StatueSign, MSGBOX_SIGN
@@ -59,7 +59,7 @@ EternaCity_EventScript_Kid::
 
 EternaCity_Text_Kid:
 	.string "The Gym Leader here is super nice!\n"
-	.string "But her Grass Pokémon are super\l"
+	.string "But his Grass Pokémon are super\l"
 	.string "tough!$"
 
 EternaCity_EventScript_Cyclist::
