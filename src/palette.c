@@ -254,7 +254,7 @@ static u8 UpdateTimeOfDayPaletteFade(void)
 
     src = gPlttBufferUnfaded;
     dst = gPlttBufferFaded;
-    TimeMixPalettes(timePalettes, src, dst, gPaletteFade.bld0, gPaletteFade.bld1, gPaletteFade.weight);
+    TimeMixPalettesWithSprites(timePalettes, src, dst, gPaletteFade.bld0, gPaletteFade.bld1, gPaletteFade.weight);
 
     // palettes that were not blended above must be copied through
     if ((copyPalettes = ~timePalettes))
@@ -1049,6 +1049,58 @@ void TimeMixPalettes(u32 palettes, u16 *src, u16 *dst, struct BlendSettings *ble
         }
         palettes >>= 1;
     } while (palettes);
+}
+
+// Soul Gallery: overworld sprites get a lighter time-of-day tint than the map.
+// With the full night tint, light skin and hair highlights land on the same
+// dull brown as the dirt path, so parts of faces and heads seemed to vanish.
+// SPRITE_TIME_BLEND_STRENGTH is out of 256: how much of the map's darkening sprites get.
+#define SPRITE_TIME_BLEND_STRENGTH 140
+
+static void GetSpriteTimeBlend(const struct BlendSettings *in, struct BlendSettings *out)
+{
+    *out = *in;
+    if (in->isTint)
+    {
+        u32 i, color = 0;
+        for (i = 0; i < 24; i += 8)
+        {
+            u32 channel = (in->blendColor >> i) & 0xFF;
+            // Pull each multiplier toward 1.0 (256), then cap at 255 to fit the byte
+            channel = 256 - (((256 - channel) * SPRITE_TIME_BLEND_STRENGTH) >> 8);
+            if (channel > 255)
+                channel = 255;
+            color |= channel << i;
+        }
+        out->blendColor = color;
+    }
+    else
+    {
+        out->coeff = (in->coeff * SPRITE_TIME_BLEND_STRENGTH) >> 8;
+    }
+}
+
+// Like TimeMixPalettes, but object palettes (bits 16-31) use the lighter sprite blend
+void TimeMixPalettesWithSprites(u32 palettes, u16 *src, u16 *dst, struct BlendSettings *blend0, struct BlendSettings *blend1, u16 weight0)
+{
+    struct BlendSettings spriteBlend0, spriteBlend1;
+
+    TimeMixPalettes(palettes & PALETTES_BG, src, dst, blend0, blend1, weight0);
+    if (!(palettes & PALETTES_OBJECTS))
+        return;
+    GetSpriteTimeBlend(blend0, &spriteBlend0);
+    GetSpriteTimeBlend(blend1, &spriteBlend1);
+    TimeMixPalettes(palettes & PALETTES_OBJECTS, src, dst, &spriteBlend0, &spriteBlend1, weight0);
+}
+
+// Tints one object palette (already offset into src/dst) with the sprite blend
+void TimeMixSpritePalette(u16 *src, u16 *dst, struct BlendSettings *blend0, struct BlendSettings *blend1, u16 weight0)
+{
+    struct BlendSettings spriteBlend0, spriteBlend1;
+
+    GetSpriteTimeBlend(blend0, &spriteBlend0);
+    GetSpriteTimeBlend(blend1, &spriteBlend1);
+    TimeMixPalettes(1, src, dst, &spriteBlend0, &spriteBlend1, weight0);
 }
 
 // Apply weighted average to palettes, preserving high bits of dst throughout

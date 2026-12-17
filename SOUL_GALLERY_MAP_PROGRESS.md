@@ -131,3 +131,6 @@ All generic human NPCs on every map now use the Platinum NPC sheet. No map, scri
 - Do not rerun `make_all.py` for the girl: it rebuilds walk/run from the old packs. Run `girl_ow_v2.py` after it.
 - Tested in mGBA (test ROM forced to the girl, Twinleaf Town): standing, walking and running in all 4 directions. Bike, surf and fishing were not tested.
 - New games start at 10 PM (night lighting outdoors). `RtcInitLocalTimeOffset(22, 0)` in `NewGameInitData` (`src/new_game.c`); the clock runs normally from there and the bedroom wall clock can still change it. Tested: a new game showed Twinleaf with the night tint.
+
+## Night tint on sprites (Dec 17)
+At night the overworld tint darkened sprites as much as the ground, so light skin and hair turned the same dull brown as the dirt path and parts of heads seemed to vanish. Overworld sprites now get a lighter tint than the map (`SPRITE_TIME_BLEND_STRENGTH` in `src/palette.c`, 140 of 256). Daytime is unchanged.
