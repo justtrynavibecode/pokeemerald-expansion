@@ -117,3 +117,9 @@ All generic human NPCs on every map now use the Platinum NPC sheet. No map, scri
 - 126 graphics infos were replaced, using 74 different characters.
 - Professor Dank has a matching Gen 4 overworld.
 - Checked in the emulator: Sandgem Lab and Pokémon Center, Jubilife, Hearthome, and the Hearthome Gym.
+
+### Session: Gen 4 trainer sprite study (study only)
+- Studied all 210 files in Bulbagarden's Generation IV Trainer sprites category (no subcategories; none unreachable). Captured pixel-exact through the cloud browser and measured with Python.
+- New: `TRAINER_SPRITE_GUIDE.md`, and section 10 in `SPRITE_STYLE_GUIDE.md`. Scripts and data are in `tools/soul_gallery/sprites/trainer_reference/`.
+- No sprites, maps or gameplay code changed. The ripped images are not committed.
+- Limitation: 49 animated APNGs were measured from one captured frame each.

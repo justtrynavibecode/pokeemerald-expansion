@@ -322,3 +322,15 @@ The full NPC details are in `NPC_SPRITE_GUIDE.md`. What the NPCs add to this gui
 **Custom characters**
 - Build them from the closest library body and recolour by region.
 - Professor Dank is the worked example: `make_dank()` in `platinum_npcs.py`.
+
+## 10. Gen 4 trainer battle sprite study (added Dec 2026)
+
+The full study of all 210 files in Bulbagarden's `Generation_IV_Trainer_sprites` category is in
+**`TRAINER_SPRITE_GUIDE.md`**. The points that change how we draw:
+
+- Gen 4 trainer pics are 80×80. The median figure is 72 px tall, its feet are on row 78, and it is centred (x ≈ 40). It uses 15 colours.
+- Figure height grows with rank, from players at 66 px to champions and brains at 79–80.
+- The outline is selective: about 60 % of the silhouette is near-black, and the rest is a dark shade of the local hue.
+- Emerald's trainer pics are 64×64 with 15 colours, and our existing fronts have their feet on row 62 and a median figure of 59 px.
+  New trainers are **drawn natively at 64×64** using the same ratios. Never shrink 80-px art.
+- Opponent fronts are a single still frame in Emerald. Gen 4 Platinum/HGSS idle animations would need new code.

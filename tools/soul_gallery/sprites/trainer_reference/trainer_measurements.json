@@ -1,0 +1,9857 @@
+[
+ {
+  "idx": 0,
+  "title": "DP Barry Back",
+  "game": "DP",
+  "role": "back",
+  "beta": false,
+  "name": "Barry",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   16,
+   9,
+   62,
+   79
+  ],
+  "fig_w": 47,
+  "fig_h": 71,
+  "top": 9,
+  "feet": 79,
+  "left": 16,
+  "right": 17,
+  "cx": 37.7,
+  "occupancy": 0.292,
+  "opaque_px": 1872,
+  "colours": 13,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.576,
+  "inner_dark_share": 0.063,
+  "hue_families": 5,
+  "max_steps_per_family": 5,
+  "top_colour_share": 0.19
+ },
+ {
+  "idx": 1,
+  "title": "DP Dawn Back",
+  "game": "DP",
+  "role": "back",
+  "beta": false,
+  "name": "Dawn",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   14,
+   9,
+   69,
+   79
+  ],
+  "fig_w": 56,
+  "fig_h": 71,
+  "top": 9,
+  "feet": 79,
+  "left": 14,
+  "right": 10,
+  "cx": 35.3,
+  "occupancy": 0.337,
+  "opaque_px": 2158,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.565,
+  "inner_dark_share": 0.103,
+  "hue_families": 6,
+  "max_steps_per_family": 3,
+  "top_colour_share": 0.181
+ },
+ {
+  "idx": 2,
+  "title": "DP Lucas Back",
+  "game": "DP",
+  "role": "back",
+  "beta": false,
+  "name": "Lucas",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   16,
+   13,
+   62,
+   79
+  ],
+  "fig_w": 47,
+  "fig_h": 67,
+  "top": 13,
+  "feet": 79,
+  "left": 16,
+  "right": 17,
+  "cx": 36.3,
+  "occupancy": 0.313,
+  "opaque_px": 2005,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.544,
+  "inner_dark_share": 0.053,
+  "hue_families": 5,
+  "max_steps_per_family": 4,
+  "top_colour_share": 0.132
+ },
+ {
+  "idx": 3,
+  "title": "Spr DP Barry",
+  "game": "DP",
+  "role": "rival",
+  "beta": false,
+  "name": "Barry",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   23,
+   11,
+   64,
+   78
+  ],
+  "fig_w": 42,
+  "fig_h": 68,
+  "top": 11,
+  "feet": 78,
+  "left": 23,
+  "right": 15,
+  "cx": 43.2,
+  "occupancy": 0.192,
+  "opaque_px": 1229,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.555,
+  "inner_dark_share": 0.026,
+  "hue_families": 6,
+  "max_steps_per_family": 5,
+  "top_colour_share": 0.144
+ },
+ {
+  "idx": 4,
+  "title": "Spr DP Bertha",
+  "game": "DP",
+  "role": "elite4",
+  "beta": false,
+  "name": "Bertha",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   19,
+   14,
+   58,
+   77
+  ],
+  "fig_w": 40,
+  "fig_h": 64,
+  "top": 14,
+  "feet": 77,
+  "left": 19,
+  "right": 21,
+  "cx": 40.3,
+  "occupancy": 0.192,
+  "opaque_px": 1227,
+  "colours": 14,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.554,
+  "inner_dark_share": 0.035,
+  "hue_families": 3,
+  "max_steps_per_family": 6,
+  "top_colour_share": 0.191
+ },
+ {
+  "idx": 5,
+  "title": "Spr DP Camper Beta",
+  "game": "DP",
+  "role": "class",
+  "beta": true,
+  "name": "Camper",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   22,
+   23,
+   56,
+   78
+  ],
+  "fig_w": 35,
+  "fig_h": 56,
+  "top": 23,
+  "feet": 78,
+  "left": 22,
+  "right": 23,
+  "cx": 38.9,
+  "occupancy": 0.128,
+  "opaque_px": 822,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.393,
+  "inner_dark_share": 0.026,
+  "hue_families": 6,
+  "max_steps_per_family": 3,
+  "top_colour_share": 0.129
+ },
+ {
+  "idx": 6,
+  "title": "Spr DP Cynthia",
+  "game": "DP",
+  "role": "champion",
+  "beta": false,
+  "name": "Cynthia",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   18,
+   1,
+   58,
+   79
+  ],
+  "fig_w": 41,
+  "fig_h": 79,
+  "top": 1,
+  "feet": 79,
+  "left": 18,
+  "right": 21,
+  "cx": 39.8,
+  "occupancy": 0.285,
+  "opaque_px": 1824,
+  "colours": 13,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.648,
+  "inner_dark_share": 0.352,
+  "hue_families": 2,
+  "max_steps_per_family": 6,
+  "top_colour_share": 0.399
+ },
+ {
+  "idx": 7,
+  "title": "Spr DP Cyrus",
+  "game": "DP",
+  "role": "villain",
+  "beta": false,
+  "name": "Cyrus",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   15,
+   0,
+   62,
+   79
+  ],
+  "fig_w": 48,
+  "fig_h": 80,
+  "top": 0,
+  "feet": 79,
+  "left": 15,
+  "right": 17,
+  "cx": 42.0,
+  "occupancy": 0.268,
+  "opaque_px": 1718,
+  "colours": 14,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.637,
+  "inner_dark_share": 0.018,
+  "hue_families": 3,
+  "max_steps_per_family": 4,
+  "top_colour_share": 0.229
+ },
+ {
+  "idx": 8,
+  "title": "Spr DP Flint",
+  "game": "DP",
+  "role": "elite4",
+  "beta": false,
+  "name": "Flint",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   25,
+   3,
+   57,
+   78
+  ],
+  "fig_w": 33,
+  "fig_h": 76,
+  "top": 3,
+  "feet": 78,
+  "left": 25,
+  "right": 22,
+  "cx": 41.7,
+  "occupancy": 0.243,
+  "opaque_px": 1558,
+  "colours": 14,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.462,
+  "inner_dark_share": 0.036,
+  "hue_families": 4,
+  "max_steps_per_family": 4,
+  "top_colour_share": 0.236
+ },
+ {
+  "idx": 9,
+  "title": "Spr DP Gardenia",
+  "game": "DP",
+  "role": "leader",
+  "beta": false,
+  "name": "Gardenia",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   17,
+   6,
+   59,
+   78
+  ],
+  "fig_w": 43,
+  "fig_h": 73,
+  "top": 6,
+  "feet": 78,
+  "left": 17,
+  "right": 20,
+  "cx": 41.2,
+  "occupancy": 0.222,
+  "opaque_px": 1421,
+  "colours": 13,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.577,
+  "inner_dark_share": 0.092,
+  "hue_families": 3,
+  "max_steps_per_family": 6,
+  "top_colour_share": 0.181
+ },
+ {
+  "idx": 10,
+  "title": "Spr DP Lucian",
+  "game": "DP",
+  "role": "elite4",
+  "beta": false,
+  "name": "Lucian",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   27,
+   2,
+   56,
+   78
+  ],
+  "fig_w": 30,
+  "fig_h": 77,
+  "top": 2,
+  "feet": 78,
+  "left": 27,
+  "right": 23,
+  "cx": 44.0,
+  "occupancy": 0.165,
+  "opaque_px": 1057,
+  "colours": 13,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.714,
+  "inner_dark_share": 0.064,
+  "hue_families": 3,
+  "max_steps_per_family": 4,
+  "top_colour_share": 0.202
+ },
+ {
+  "idx": 11,
+  "title": "Spr DP Palmer",
+  "game": "DP",
+  "role": "frontier",
+  "beta": false,
+  "name": "Palmer",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   18,
+   0,
+   71,
+   79
+  ],
+  "fig_w": 54,
+  "fig_h": 80,
+  "top": 0,
+  "feet": 79,
+  "left": 18,
+  "right": 8,
+  "cx": 43.8,
+  "occupancy": 0.32,
+  "opaque_px": 2048,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.851,
+  "inner_dark_share": 0.076,
+  "hue_families": 5,
+  "max_steps_per_family": 5,
+  "top_colour_share": 0.203
+ },
+ {
+  "idx": 12,
+  "title": "Spr DP Picnicker Beta",
+  "game": "DP",
+  "role": "class",
+  "beta": true,
+  "name": "Picnicker",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   21,
+   25,
+   58,
+   78
+  ],
+  "fig_w": 38,
+  "fig_h": 54,
+  "top": 25,
+  "feet": 78,
+  "left": 21,
+  "right": 21,
+  "cx": 36.0,
+  "occupancy": 0.125,
+  "opaque_px": 800,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.388,
+  "inner_dark_share": 0.048,
+  "hue_families": 6,
+  "max_steps_per_family": 3,
+  "top_colour_share": 0.131
+ },
+ {
+  "idx": 13,
+  "title": "Spr DP Pok\u00e9 Kid Beta",
+  "game": "DP",
+  "role": "class",
+  "beta": true,
+  "name": "Pok\u00e9 Kid",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   17,
+   29,
+   62,
+   78
+  ],
+  "fig_w": 46,
+  "fig_h": 50,
+  "top": 29,
+  "feet": 78,
+  "left": 17,
+  "right": 17,
+  "cx": 40.6,
+  "occupancy": 0.133,
+  "opaque_px": 854,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.614,
+  "inner_dark_share": 0.056,
+  "hue_families": 3,
+  "max_steps_per_family": 8,
+  "top_colour_share": 0.227
+ },
+ {
+  "idx": 14,
+  "title": "Spr DP Roark",
+  "game": "DP",
+  "role": "leader",
+  "beta": false,
+  "name": "Roark",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   20,
+   5,
+   61,
+   78
+  ],
+  "fig_w": 42,
+  "fig_h": 74,
+  "top": 5,
+  "feet": 78,
+  "left": 20,
+  "right": 18,
+  "cx": 40.1,
+  "occupancy": 0.24,
+  "opaque_px": 1535,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.778,
+  "inner_dark_share": 0.075,
+  "hue_families": 3,
+  "max_steps_per_family": 6,
+  "top_colour_share": 0.228
+ },
+ {
+  "idx": 15,
+  "title": "Spr DP Sis and Bro Beta",
+  "game": "DP",
+  "role": "class",
+  "beta": true,
+  "name": "Sis and Bro",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   3,
+   17,
+   67,
+   78
+  ],
+  "fig_w": 65,
+  "fig_h": 62,
+  "top": 17,
+  "feet": 78,
+  "left": 3,
+  "right": 12,
+  "cx": 31.9,
+  "occupancy": 0.291,
+  "opaque_px": 1864,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   16,
+   16
+  ],
+  "outline_share": 0.63,
+  "inner_dark_share": 0.071,
+  "hue_families": 4,
+  "max_steps_per_family": 7,
+  "top_colour_share": 0.173
+ },
+ {
+  "idx": 16,
+  "title": "DP Buck Back",
+  "game": "DP",
+  "role": "back",
+  "beta": false,
+  "name": "Buck",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   12,
+   8,
+   62,
+   79
+  ],
+  "fig_w": 51,
+  "fig_h": 72,
+  "top": 8,
+  "feet": 79,
+  "left": 12,
+  "right": 17,
+  "cx": 37.1,
+  "occupancy": 0.263,
+  "opaque_px": 1683,
+  "colours": 11,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.508,
+  "inner_dark_share": 0.038,
+  "hue_families": 4,
+  "max_steps_per_family": 3,
+  "top_colour_share": 0.28
+ },
+ {
+  "idx": 17,
+  "title": "DP Cheryl Back",
+  "game": "DP",
+  "role": "back",
+  "beta": false,
+  "name": "Cheryl",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   13,
+   2,
+   72,
+   79
+  ],
+  "fig_w": 60,
+  "fig_h": 78,
+  "top": 2,
+  "feet": 79,
+  "left": 13,
+  "right": 7,
+  "cx": 40.0,
+  "occupancy": 0.346,
+  "opaque_px": 2214,
+  "colours": 12,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.497,
+  "inner_dark_share": 0.041,
+  "hue_families": 5,
+  "max_steps_per_family": 2,
+  "top_colour_share": 0.178
+ },
+ {
+  "idx": 18,
+  "title": "DP Marley Back",
+  "game": "DP",
+  "role": "back",
+  "beta": false,
+  "name": "Marley",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   14,
+   10,
+   69,
+   79
+  ],
+  "fig_w": 56,
+  "fig_h": 70,
+  "top": 10,
+  "feet": 79,
+  "left": 14,
+  "right": 10,
+  "cx": 38.7,
+  "occupancy": 0.262,
+  "opaque_px": 1677,
+  "colours": 10,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.598,
+  "inner_dark_share": 0.065,
+  "hue_families": 3,
+  "max_steps_per_family": 2,
+  "top_colour_share": 0.213
+ },
+ {
+  "idx": 19,
+  "title": "DP Mira Back",
+  "game": "DP",
+  "role": "back",
+  "beta": false,
+  "name": "Mira",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   12,
+   20,
+   63,
+   79
+  ],
+  "fig_w": 52,
+  "fig_h": 60,
+  "top": 20,
+  "feet": 79,
+  "left": 12,
+  "right": 16,
+  "cx": 33.5,
+  "occupancy": 0.27,
+  "opaque_px": 1730,
+  "colours": 14,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.34,
+  "inner_dark_share": 0.055,
+  "hue_families": 6,
+  "max_steps_per_family": 3,
+  "top_colour_share": 0.156
+ },
+ {
+  "idx": 20,
+  "title": "DP Riley Back",
+  "game": "DP",
+  "role": "back",
+  "beta": false,
+  "name": "Riley",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   18,
+   2,
+   71,
+   79
+  ],
+  "fig_w": 54,
+  "fig_h": 78,
+  "top": 2,
+  "feet": 79,
+  "left": 18,
+  "right": 8,
+  "cx": 45.3,
+  "occupancy": 0.355,
+  "opaque_px": 2270,
+  "colours": 13,
+  "low3bits": [
+   0
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.633,
+  "inner_dark_share": 0.039,
+  "hue_families": 4,
+  "max_steps_per_family": 5,
+  "top_colour_share": 0.277
+ },
+ {
+  "idx": 21,
+  "title": "GoldHGSS beta back",
+  "game": "HGSS",
+  "role": "back",
+  "beta": true,
+  "name": "Goldbeta",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   13,
+   18,
+   66,
+   79
+  ],
+  "fig_w": 54,
+  "fig_h": 62,
+  "top": 18,
+  "feet": 79,
+  "left": 13,
+  "right": 13,
+  "cx": 36.2,
+  "occupancy": 0.275,
+  "opaque_px": 1757,
+  "colours": 374,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.519,
+  "inner_dark_share": 0.122,
+  "hue_families": 6,
+  "max_steps_per_family": 111,
+  "top_colour_share": 0.042
+ },
+ {
+  "idx": 22,
+  "title": "HGSS Ethan Back",
+  "game": "HGSS",
+  "role": "back",
+  "beta": false,
+  "name": "Ethan",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   9,
+   10,
+   62,
+   79
+  ],
+  "fig_w": 54,
+  "fig_h": 70,
+  "top": 10,
+  "feet": 79,
+  "left": 9,
+  "right": 17,
+  "cx": 32.7,
+  "occupancy": 0.328,
+  "opaque_px": 2099,
+  "colours": 13,
+  "low3bits": [
+   0
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.654,
+  "inner_dark_share": 0.137,
+  "hue_families": 5,
+  "max_steps_per_family": 3,
+  "top_colour_share": 0.194
+ },
+ {
+  "idx": 23,
+  "title": "HGSS Lance Back",
+  "game": "HGSS",
+  "role": "back",
+  "beta": false,
+  "name": "Lance",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   4,
+   0,
+   53,
+   79
+  ],
+  "fig_w": 50,
+  "fig_h": 80,
+  "top": 0,
+  "feet": 79,
+  "left": 4,
+  "right": 26,
+  "cx": 27.5,
+  "occupancy": 0.378,
+  "opaque_px": 2419,
+  "colours": 14,
+  "low3bits": [
+   0
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.565,
+  "inner_dark_share": 0.274,
+  "hue_families": 5,
+  "max_steps_per_family": 3,
+  "top_colour_share": 0.243
+ },
+ {
+  "idx": 24,
+  "title": "HGSS Lyra Back",
+  "game": "HGSS",
+  "role": "back",
+  "beta": false,
+  "name": "Lyra",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   11,
+   9,
+   60,
+   79
+  ],
+  "fig_w": 50,
+  "fig_h": 71,
+  "top": 9,
+  "feet": 79,
+  "left": 11,
+  "right": 19,
+  "cx": 32.7,
+  "occupancy": 0.306,
+  "opaque_px": 1961,
+  "colours": 15,
+  "low3bits": [
+   0
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.503,
+  "inner_dark_share": 0.077,
+  "hue_families": 5,
+  "max_steps_per_family": 5,
+  "top_colour_share": 0.157
+ },
+ {
+  "idx": 25,
+  "title": "HGSS Silver Back",
+  "game": "HGSS",
+  "role": "back",
+  "beta": false,
+  "name": "Silver",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   13,
+   5,
+   62,
+   79
+  ],
+  "fig_w": 50,
+  "fig_h": 75,
+  "top": 5,
+  "feet": 79,
+  "left": 13,
+  "right": 17,
+  "cx": 37.6,
+  "occupancy": 0.299,
+  "opaque_px": 1913,
+  "colours": 12,
+  "low3bits": [
+   0
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.614,
+  "inner_dark_share": 0.055,
+  "hue_families": 3,
+  "max_steps_per_family": 3,
+  "top_colour_share": 0.218
+ },
+ {
+  "idx": 26,
+  "title": "Spr DP Ace Trainer F 2",
+  "game": "DP",
+  "role": "class",
+  "beta": false,
+  "name": "Ace Trainer F 2",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   17,
+   9,
+   62,
+   78
+  ],
+  "fig_w": 46,
+  "fig_h": 70,
+  "top": 9,
+  "feet": 78,
+  "left": 17,
+  "right": 17,
+  "cx": 37.9,
+  "occupancy": 0.218,
+  "opaque_px": 1394,
+  "colours": 16,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.716,
+  "inner_dark_share": 0.061,
+  "hue_families": 7,
+  "max_steps_per_family": 6,
+  "top_colour_share": 0.195
+ },
+ {
+  "idx": 27,
+  "title": "Spr DP Ace Trainer M 2",
+  "game": "DP",
+  "role": "class",
+  "beta": false,
+  "name": "Ace Trainer M 2",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   18,
+   7,
+   63,
+   78
+  ],
+  "fig_w": 46,
+  "fig_h": 72,
+  "top": 7,
+  "feet": 78,
+  "left": 18,
+  "right": 16,
+  "cx": 39.2,
+  "occupancy": 0.205,
+  "opaque_px": 1312,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.807,
+  "inner_dark_share": 0.041,
+  "hue_families": 6,
+  "max_steps_per_family": 6,
+  "top_colour_share": 0.198
+ },
+ {
+  "idx": 28,
+  "title": "Spr DP Aroma Lady",
+  "game": "DP",
+  "role": "class",
+  "beta": false,
+  "name": "Aroma Lady",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   15,
+   8,
+   62,
+   78
+  ],
+  "fig_w": 48,
+  "fig_h": 71,
+  "top": 8,
+  "feet": 78,
+  "left": 15,
+  "right": 17,
+  "cx": 38.8,
+  "occupancy": 0.182,
+  "opaque_px": 1166,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.325,
+  "inner_dark_share": 0.027,
+  "hue_families": 4,
+  "max_steps_per_family": 5,
+  "top_colour_share": 0.154
+ },
+ {
+  "idx": 29,
+  "title": "Spr DP Artist",
+  "game": "DP",
+  "role": "class",
+  "beta": false,
+  "name": "Artist",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   20,
+   4,
+   59,
+   77
+  ],
+  "fig_w": 40,
+  "fig_h": 74,
+  "top": 4,
+  "feet": 77,
+  "left": 20,
+  "right": 20,
+  "cx": 39.1,
+  "occupancy": 0.265,
+  "opaque_px": 1695,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.44,
+  "inner_dark_share": 0.039,
+  "hue_families": 4,
+  "max_steps_per_family": 5,
+  "top_colour_share": 0.147
+ },
+ {
+  "idx": 30,
+  "title": "Spr DP Battle Girl",
+  "game": "DP",
+  "role": "class",
+  "beta": false,
+  "name": "Battle Girl",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   17,
+   10,
+   63,
+   78
+  ],
+  "fig_w": 47,
+  "fig_h": 69,
+  "top": 10,
+  "feet": 78,
+  "left": 17,
+  "right": 16,
+  "cx": 40.9,
+  "occupancy": 0.172,
+  "opaque_px": 1103,
+  "colours": 14,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.421,
+  "inner_dark_share": 0.031,
+  "hue_families": 5,
+  "max_steps_per_family": 5,
+  "top_colour_share": 0.151
+ },
+ {
+  "idx": 31,
+  "title": "Spr DP Bird Keeper",
+  "game": "DP",
+  "role": "class",
+  "beta": false,
+  "name": "Bird Keeper",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   19,
+   6,
+   59,
+   78
+  ],
+  "fig_w": 41,
+  "fig_h": 73,
+  "top": 6,
+  "feet": 78,
+  "left": 19,
+  "right": 20,
+  "cx": 38.7,
+  "occupancy": 0.201,
+  "opaque_px": 1289,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.592,
+  "inner_dark_share": 0.059,
+  "hue_families": 5,
+  "max_steps_per_family": 4,
+  "top_colour_share": 0.206
+ },
+ {
+  "idx": 32,
+  "title": "Spr DP Cameraman",
+  "game": "DP",
+  "role": "class",
+  "beta": false,
+  "name": "Cameraman",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   19,
+   8,
+   60,
+   77
+  ],
+  "fig_w": 42,
+  "fig_h": 70,
+  "top": 8,
+  "feet": 77,
+  "left": 19,
+  "right": 19,
+  "cx": 41.6,
+  "occupancy": 0.241,
+  "opaque_px": 1544,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.616,
+  "inner_dark_share": 0.108,
+  "hue_families": 5,
+  "max_steps_per_family": 3,
+  "top_colour_share": 0.197
+ },
+ {
+  "idx": 33,
+  "title": "Spr DP Camper",
+  "game": "DP",
+  "role": "class",
+  "beta": false,
+  "name": "Camper",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   15,
+   23,
+   61,
+   78
+  ],
+  "fig_w": 47,
+  "fig_h": 56,
+  "top": 23,
+  "feet": 78,
+  "left": 15,
+  "right": 18,
+  "cx": 38.7,
+  "occupancy": 0.133,
+  "opaque_px": 849,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.354,
+  "inner_dark_share": 0.024,
+  "hue_families": 6,
+  "max_steps_per_family": 3,
+  "top_colour_share": 0.134
+ },
+ {
+  "idx": 34,
+  "title": "Spr DP Clown",
+  "game": "DP",
+  "role": "class",
+  "beta": false,
+  "name": "Clown",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   12,
+   2,
+   69,
+   78
+  ],
+  "fig_w": 58,
+  "fig_h": 77,
+  "top": 2,
+  "feet": 78,
+  "left": 12,
+  "right": 10,
+  "cx": 38.9,
+  "occupancy": 0.307,
+  "opaque_px": 1967,
+  "colours": 13,
+  "low3bits": [
+   0,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.745,
+  "inner_dark_share": 0.029,
+  "hue_families": 4,
+  "max_steps_per_family": 5,
+  "top_colour_share": 0.211
+ },
+ {
+  "idx": 35,
+  "title": "Spr DP Collector",
+  "game": "DP",
+  "role": "class",
+  "beta": false,
+  "name": "Collector",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   15,
+   28,
+   66,
+   79
+  ],
+  "fig_w": 52,
+  "fig_h": 52,
+  "top": 28,
+  "feet": 79,
+  "left": 15,
+  "right": 13,
+  "cx": 39.3,
+  "occupancy": 0.252,
+  "opaque_px": 1611,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.604,
+  "inner_dark_share": 0.093,
+  "hue_families": 5,
+  "max_steps_per_family": 3,
+  "top_colour_share": 0.164
+ },
+ {
+  "idx": 36,
+  "title": "Spr DP Cowgirl",
+  "game": "DP",
+  "role": "class",
+  "beta": false,
+  "name": "Cowgirl",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   20,
+   13,
+   60,
+   78
+  ],
+  "fig_w": 41,
+  "fig_h": 66,
+  "top": 13,
+  "feet": 78,
+  "left": 20,
+  "right": 19,
+  "cx": 37.9,
+  "occupancy": 0.188,
+  "opaque_px": 1202,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.543,
+  "inner_dark_share": 0.075,
+  "hue_families": 5,
+  "max_steps_per_family": 7,
+  "top_colour_share": 0.2
+ },
+ {
+  "idx": 37,
+  "title": "Spr DP Cyclist F",
+  "game": "DP",
+  "role": "class",
+  "beta": false,
+  "name": "Cyclist F",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   17,
+   6,
+   62,
+   78
+  ],
+  "fig_w": 46,
+  "fig_h": 73,
+  "top": 6,
+  "feet": 78,
+  "left": 17,
+  "right": 17,
+  "cx": 38.2,
+  "occupancy": 0.247,
+  "opaque_px": 1579,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.45,
+  "inner_dark_share": 0.119,
+  "hue_families": 4,
+  "max_steps_per_family": 5,
+  "top_colour_share": 0.202
+ },
+ {
+  "idx": 38,
+  "title": "Spr DP Cyclist M",
+  "game": "DP",
+  "role": "class",
+  "beta": false,
+  "name": "Cyclist M",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   15,
+   8,
+   64,
+   78
+  ],
+  "fig_w": 50,
+  "fig_h": 71,
+  "top": 8,
+  "feet": 78,
+  "left": 15,
+  "right": 15,
+  "cx": 42.3,
+  "occupancy": 0.242,
+  "opaque_px": 1552,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.489,
+  "inner_dark_share": 0.132,
+  "hue_families": 5,
+  "max_steps_per_family": 3,
+  "top_colour_share": 0.216
+ },
+ {
+  "idx": 39,
+  "title": "Spr DP Dawn",
+  "game": "DP",
+  "role": "protagonist",
+  "beta": false,
+  "name": "Dawn",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   23,
+   14,
+   61,
+   78
+  ],
+  "fig_w": 39,
+  "fig_h": 65,
+  "top": 14,
+  "feet": 78,
+  "left": 23,
+  "right": 18,
+  "cx": 39.1,
+  "occupancy": 0.174,
+  "opaque_px": 1116,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.396,
+  "inner_dark_share": 0.062,
+  "hue_families": 6,
+  "max_steps_per_family": 3,
+  "top_colour_share": 0.133
+ },
+ {
+  "idx": 40,
+  "title": "Spr DP Dragon Tamer",
+  "game": "DP",
+  "role": "class",
+  "beta": false,
+  "name": "Dragon Tamer",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   19,
+   1,
+   62,
+   78
+  ],
+  "fig_w": 44,
+  "fig_h": 78,
+  "top": 1,
+  "feet": 78,
+  "left": 19,
+  "right": 17,
+  "cx": 43.4,
+  "occupancy": 0.285,
+  "opaque_px": 1826,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.485,
+  "inner_dark_share": 0.086,
+  "hue_families": 5,
+  "max_steps_per_family": 5,
+  "top_colour_share": 0.335
+ },
+ {
+  "idx": 41,
+  "title": "Spr DP Fisherman",
+  "game": "DP",
+  "role": "class",
+  "beta": false,
+  "name": "Fisherman",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   11,
+   2,
+   73,
+   78
+  ],
+  "fig_w": 63,
+  "fig_h": 77,
+  "top": 2,
+  "feet": 78,
+  "left": 11,
+  "right": 6,
+  "cx": 36.0,
+  "occupancy": 0.322,
+  "opaque_px": 2059,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.175,
+  "inner_dark_share": 0.029,
+  "hue_families": 3,
+  "max_steps_per_family": 8,
+  "top_colour_share": 0.112
+ },
+ {
+  "idx": 42,
+  "title": "Spr DP Guitarist",
+  "game": "DP",
+  "role": "class",
+  "beta": false,
+  "name": "Guitarist",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   17,
+   5,
+   63,
+   78
+  ],
+  "fig_w": 47,
+  "fig_h": 74,
+  "top": 5,
+  "feet": 78,
+  "left": 17,
+  "right": 16,
+  "cx": 35.2,
+  "occupancy": 0.269,
+  "opaque_px": 1720,
+  "colours": 14,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.457,
+  "inner_dark_share": 0.1,
+  "hue_families": 4,
+  "max_steps_per_family": 6,
+  "top_colour_share": 0.185
+ },
+ {
+  "idx": 43,
+  "title": "Spr DP Hiker",
+  "game": "DP",
+  "role": "class",
+  "beta": false,
+  "name": "Hiker",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   14,
+   4,
+   64,
+   79
+  ],
+  "fig_w": 51,
+  "fig_h": 76,
+  "top": 4,
+  "feet": 79,
+  "left": 14,
+  "right": 15,
+  "cx": 39.3,
+  "occupancy": 0.39,
+  "opaque_px": 2499,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.572,
+  "inner_dark_share": 0.047,
+  "hue_families": 6,
+  "max_steps_per_family": 6,
+  "top_colour_share": 0.235
+ },
+ {
+  "idx": 44,
+  "title": "Spr DP Idol",
+  "game": "DP",
+  "role": "class",
+  "beta": false,
+  "name": "Idol",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   20,
+   11,
+   60,
+   78
+  ],
+  "fig_w": 41,
+  "fig_h": 68,
+  "top": 11,
+  "feet": 78,
+  "left": 20,
+  "right": 19,
+  "cx": 43.4,
+  "occupancy": 0.212,
+  "opaque_px": 1355,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.304,
+  "inner_dark_share": 0.045,
+  "hue_families": 4,
+  "max_steps_per_family": 5,
+  "top_colour_share": 0.161
+ },
+ {
+  "idx": 45,
+  "title": "Spr DP Jogger",
+  "game": "DP",
+  "role": "class",
+  "beta": false,
+  "name": "Jogger",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   25,
+   6,
+   63,
+   78
+  ],
+  "fig_w": 39,
+  "fig_h": 73,
+  "top": 6,
+  "feet": 78,
+  "left": 25,
+  "right": 16,
+  "cx": 40.9,
+  "occupancy": 0.168,
+  "opaque_px": 1077,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.608,
+  "inner_dark_share": 0.049,
+  "hue_families": 4,
+  "max_steps_per_family": 6,
+  "top_colour_share": 0.186
+ },
+ {
+  "idx": 46,
+  "title": "Spr DP Lady",
+  "game": "DP",
+  "role": "class",
+  "beta": false,
+  "name": "Lady",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   19,
+   3,
+   60,
+   78
+  ],
+  "fig_w": 42,
+  "fig_h": 76,
+  "top": 3,
+  "feet": 78,
+  "left": 19,
+  "right": 19,
+  "cx": 40.0,
+  "occupancy": 0.284,
+  "opaque_px": 1815,
+  "colours": 14,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.269,
+  "inner_dark_share": 0.052,
+  "hue_families": 3,
+  "max_steps_per_family": 4,
+  "top_colour_share": 0.218
+ },
+ {
+  "idx": 47,
+  "title": "Spr DP Lucas",
+  "game": "DP",
+  "role": "protagonist",
+  "beta": false,
+  "name": "Lucas",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   15,
+   13,
+   50,
+   78
+  ],
+  "fig_w": 36,
+  "fig_h": 66,
+  "top": 13,
+  "feet": 78,
+  "left": 15,
+  "right": 29,
+  "cx": 36.3,
+  "occupancy": 0.175,
+  "opaque_px": 1117,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.554,
+  "inner_dark_share": 0.023,
+  "hue_families": 5,
+  "max_steps_per_family": 4,
+  "top_colour_share": 0.137
+ },
+ {
+  "idx": 48,
+  "title": "Spr DP Ninja Boy",
+  "game": "DP",
+  "role": "class",
+  "beta": false,
+  "name": "Ninja Boy",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   14,
+   35,
+   65,
+   78
+  ],
+  "fig_w": 52,
+  "fig_h": 44,
+  "top": 35,
+  "feet": 78,
+  "left": 14,
+  "right": 14,
+  "cx": 33.3,
+  "occupancy": 0.141,
+  "opaque_px": 900,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.365,
+  "inner_dark_share": 0.06,
+  "hue_families": 6,
+  "max_steps_per_family": 3,
+  "top_colour_share": 0.186
+ },
+ {
+  "idx": 49,
+  "title": "Spr DP Officer",
+  "game": "DP",
+  "role": "class",
+  "beta": false,
+  "name": "Officer",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   16,
+   5,
+   62,
+   78
+  ],
+  "fig_w": 47,
+  "fig_h": 74,
+  "top": 5,
+  "feet": 78,
+  "left": 16,
+  "right": 17,
+  "cx": 42.9,
+  "occupancy": 0.19,
+  "opaque_px": 1219,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.703,
+  "inner_dark_share": 0.08,
+  "hue_families": 4,
+  "max_steps_per_family": 6,
+  "top_colour_share": 0.287
+ },
+ {
+  "idx": 50,
+  "title": "Spr DP Parasol Lady",
+  "game": "DP",
+  "role": "class",
+  "beta": false,
+  "name": "Parasol Lady",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   18,
+   3,
+   59,
+   78
+  ],
+  "fig_w": 42,
+  "fig_h": 76,
+  "top": 3,
+  "feet": 78,
+  "left": 18,
+  "right": 20,
+  "cx": 40.7,
+  "occupancy": 0.201,
+  "opaque_px": 1289,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.558,
+  "inner_dark_share": 0.043,
+  "hue_families": 3,
+  "max_steps_per_family": 6,
+  "top_colour_share": 0.143
+ },
+ {
+  "idx": 51,
+  "title": "Spr DP PI",
+  "game": "DP",
+  "role": "class",
+  "beta": false,
+  "name": "PI",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   16,
+   4,
+   63,
+   78
+  ],
+  "fig_w": 48,
+  "fig_h": 75,
+  "top": 4,
+  "feet": 78,
+  "left": 16,
+  "right": 16,
+  "cx": 39.4,
+  "occupancy": 0.236,
+  "opaque_px": 1512,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.444,
+  "inner_dark_share": 0.054,
+  "hue_families": 4,
+  "max_steps_per_family": 3,
+  "top_colour_share": 0.313
+ },
+ {
+  "idx": 52,
+  "title": "Spr DP Picnicker",
+  "game": "DP",
+  "role": "class",
+  "beta": false,
+  "name": "Picnicker",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   22,
+   25,
+   56,
+   78
+  ],
+  "fig_w": 35,
+  "fig_h": 54,
+  "top": 25,
+  "feet": 78,
+  "left": 22,
+  "right": 23,
+  "cx": 36.0,
+  "occupancy": 0.121,
+  "opaque_px": 773,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.372,
+  "inner_dark_share": 0.044,
+  "hue_families": 6,
+  "max_steps_per_family": 3,
+  "top_colour_share": 0.131
+ },
+ {
+  "idx": 53,
+  "title": "Spr DP Pok\u00e9 Kid",
+  "game": "DP",
+  "role": "class",
+  "beta": false,
+  "name": "Pok\u00e9 Kid",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   17,
+   30,
+   62,
+   78
+  ],
+  "fig_w": 46,
+  "fig_h": 49,
+  "top": 30,
+  "feet": 78,
+  "left": 17,
+  "right": 17,
+  "cx": 40.6,
+  "occupancy": 0.131,
+  "opaque_px": 839,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.599,
+  "inner_dark_share": 0.046,
+  "hue_families": 3,
+  "max_steps_per_family": 8,
+  "top_colour_share": 0.206
+ },
+ {
+  "idx": 54,
+  "title": "Spr DP Pok\u00e9fan F",
+  "game": "DP",
+  "role": "class",
+  "beta": false,
+  "name": "Pok\u00e9fan F",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   15,
+   27,
+   64,
+   78
+  ],
+  "fig_w": 50,
+  "fig_h": 52,
+  "top": 27,
+  "feet": 78,
+  "left": 15,
+  "right": 15,
+  "cx": 38.1,
+  "occupancy": 0.227,
+  "opaque_px": 1452,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.564,
+  "inner_dark_share": 0.087,
+  "hue_families": 6,
+  "max_steps_per_family": 5,
+  "top_colour_share": 0.166
+ },
+ {
+  "idx": 55,
+  "title": "Spr DP Pok\u00e9fan M",
+  "game": "DP",
+  "role": "class",
+  "beta": false,
+  "name": "Pok\u00e9fan M",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   14,
+   28,
+   65,
+   78
+  ],
+  "fig_w": 52,
+  "fig_h": 51,
+  "top": 28,
+  "feet": 78,
+  "left": 14,
+  "right": 14,
+  "cx": 39.4,
+  "occupancy": 0.226,
+  "opaque_px": 1446,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.773,
+  "inner_dark_share": 0.097,
+  "hue_families": 5,
+  "max_steps_per_family": 4,
+  "top_colour_share": 0.214
+ },
+ {
+  "idx": 56,
+  "title": "Spr DP Pok\u00e9mon Breeder F",
+  "game": "DP",
+  "role": "class",
+  "beta": false,
+  "name": "Pok\u00e9mon Breeder F",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   27,
+   10,
+   53,
+   78
+  ],
+  "fig_w": 27,
+  "fig_h": 69,
+  "top": 10,
+  "feet": 78,
+  "left": 27,
+  "right": 26,
+  "cx": 39.2,
+  "occupancy": 0.182,
+  "opaque_px": 1164,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.721,
+  "inner_dark_share": 0.087,
+  "hue_families": 5,
+  "max_steps_per_family": 6,
+  "top_colour_share": 0.208
+ },
+ {
+  "idx": 57,
+  "title": "Spr DP Pok\u00e9mon Breeder M",
+  "game": "DP",
+  "role": "class",
+  "beta": false,
+  "name": "Pok\u00e9mon Breeder M",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   19,
+   7,
+   60,
+   78
+  ],
+  "fig_w": 42,
+  "fig_h": 72,
+  "top": 7,
+  "feet": 78,
+  "left": 19,
+  "right": 19,
+  "cx": 37.4,
+  "occupancy": 0.226,
+  "opaque_px": 1444,
+  "colours": 14,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.67,
+  "inner_dark_share": 0.054,
+  "hue_families": 5,
+  "max_steps_per_family": 5,
+  "top_colour_share": 0.177
+ },
+ {
+  "idx": 58,
+  "title": "Spr DP Pok\u00e9mon Ranger F",
+  "game": "DP",
+  "role": "class",
+  "beta": false,
+  "name": "Pok\u00e9mon Ranger F",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   21,
+   9,
+   59,
+   78
+  ],
+  "fig_w": 39,
+  "fig_h": 70,
+  "top": 9,
+  "feet": 78,
+  "left": 21,
+  "right": 20,
+  "cx": 37.1,
+  "occupancy": 0.172,
+  "opaque_px": 1098,
+  "colours": 14,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.621,
+  "inner_dark_share": 0.081,
+  "hue_families": 4,
+  "max_steps_per_family": 4,
+  "top_colour_share": 0.207
+ },
+ {
+  "idx": 59,
+  "title": "Spr DP Pok\u00e9mon Ranger M",
+  "game": "DP",
+  "role": "class",
+  "beta": false,
+  "name": "Pok\u00e9mon Ranger M",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   25,
+   4,
+   56,
+   78
+  ],
+  "fig_w": 32,
+  "fig_h": 75,
+  "top": 4,
+  "feet": 78,
+  "left": 25,
+  "right": 23,
+  "cx": 42.1,
+  "occupancy": 0.198,
+  "opaque_px": 1264,
+  "colours": 14,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.717,
+  "inner_dark_share": 0.087,
+  "hue_families": 4,
+  "max_steps_per_family": 4,
+  "top_colour_share": 0.222
+ },
+ {
+  "idx": 60,
+  "title": "Spr DP Psychic F",
+  "game": "DP",
+  "role": "class",
+  "beta": false,
+  "name": "Psychic F",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   17,
+   2,
+   61,
+   78
+  ],
+  "fig_w": 45,
+  "fig_h": 77,
+  "top": 2,
+  "feet": 78,
+  "left": 17,
+  "right": 18,
+  "cx": 41.2,
+  "occupancy": 0.23,
+  "opaque_px": 1474,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.397,
+  "inner_dark_share": 0.037,
+  "hue_families": 6,
+  "max_steps_per_family": 3,
+  "top_colour_share": 0.171
+ },
+ {
+  "idx": 61,
+  "title": "Spr DP Psychic M",
+  "game": "DP",
+  "role": "class",
+  "beta": false,
+  "name": "Psychic M",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   14,
+   3,
+   63,
+   78
+  ],
+  "fig_w": 50,
+  "fig_h": 76,
+  "top": 3,
+  "feet": 78,
+  "left": 14,
+  "right": 16,
+  "cx": 37.5,
+  "occupancy": 0.234,
+  "opaque_px": 1497,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.3,
+  "inner_dark_share": 0.028,
+  "hue_families": 6,
+  "max_steps_per_family": 3,
+  "top_colour_share": 0.161
+ },
+ {
+  "idx": 62,
+  "title": "Spr DP Rancher",
+  "game": "DP",
+  "role": "class",
+  "beta": false,
+  "name": "Rancher",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   20,
+   3,
+   58,
+   78
+  ],
+  "fig_w": 39,
+  "fig_h": 76,
+  "top": 3,
+  "feet": 78,
+  "left": 20,
+  "right": 21,
+  "cx": 39.6,
+  "occupancy": 0.258,
+  "opaque_px": 1654,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.382,
+  "inner_dark_share": 0.065,
+  "hue_families": 5,
+  "max_steps_per_family": 7,
+  "top_colour_share": 0.177
+ },
+ {
+  "idx": 63,
+  "title": "Spr DP Reporter",
+  "game": "DP",
+  "role": "class",
+  "beta": false,
+  "name": "Reporter",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   21,
+   11,
+   59,
+   78
+  ],
+  "fig_w": 39,
+  "fig_h": 68,
+  "top": 11,
+  "feet": 78,
+  "left": 21,
+  "right": 20,
+  "cx": 43.2,
+  "occupancy": 0.154,
+  "opaque_px": 983,
+  "colours": 14,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.425,
+  "inner_dark_share": 0.018,
+  "hue_families": 5,
+  "max_steps_per_family": 3,
+  "top_colour_share": 0.132
+ },
+ {
+  "idx": 64,
+  "title": "Spr DP Rich Boy",
+  "game": "DP",
+  "role": "class",
+  "beta": false,
+  "name": "Rich Boy",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   24,
+   9,
+   54,
+   78
+  ],
+  "fig_w": 31,
+  "fig_h": 70,
+  "top": 9,
+  "feet": 78,
+  "left": 24,
+  "right": 25,
+  "cx": 35.7,
+  "occupancy": 0.146,
+  "opaque_px": 937,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.498,
+  "inner_dark_share": 0.052,
+  "hue_families": 5,
+  "max_steps_per_family": 3,
+  "top_colour_share": 0.162
+ },
+ {
+  "idx": 65,
+  "title": "Spr DP Roughneck",
+  "game": "DP",
+  "role": "class",
+  "beta": false,
+  "name": "Roughneck",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   11,
+   8,
+   66,
+   78
+  ],
+  "fig_w": 56,
+  "fig_h": 71,
+  "top": 8,
+  "feet": 78,
+  "left": 11,
+  "right": 13,
+  "cx": 36.7,
+  "occupancy": 0.319,
+  "opaque_px": 2043,
+  "colours": 14,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.656,
+  "inner_dark_share": 0.054,
+  "hue_families": 4,
+  "max_steps_per_family": 4,
+  "top_colour_share": 0.166
+ },
+ {
+  "idx": 66,
+  "title": "Spr DP Ruin Maniac",
+  "game": "DP",
+  "role": "class",
+  "beta": false,
+  "name": "Ruin Maniac",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   12,
+   25,
+   64,
+   77
+  ],
+  "fig_w": 53,
+  "fig_h": 53,
+  "top": 25,
+  "feet": 77,
+  "left": 12,
+  "right": 15,
+  "cx": 40.7,
+  "occupancy": 0.264,
+  "opaque_px": 1687,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.338,
+  "inner_dark_share": 0.075,
+  "hue_families": 3,
+  "max_steps_per_family": 7,
+  "top_colour_share": 0.165
+ },
+ {
+  "idx": 67,
+  "title": "Spr DP Sailor",
+  "game": "DP",
+  "role": "class",
+  "beta": false,
+  "name": "Sailor",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   20,
+   6,
+   58,
+   78
+  ],
+  "fig_w": 39,
+  "fig_h": 73,
+  "top": 6,
+  "feet": 78,
+  "left": 20,
+  "right": 21,
+  "cx": 41.1,
+  "occupancy": 0.28,
+  "opaque_px": 1790,
+  "colours": 12,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.654,
+  "inner_dark_share": 0.04,
+  "hue_families": 5,
+  "max_steps_per_family": 3,
+  "top_colour_share": 0.281
+ },
+ {
+  "idx": 68,
+  "title": "Spr DP Scientist",
+  "game": "DP",
+  "role": "class",
+  "beta": false,
+  "name": "Scientist",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   17,
+   12,
+   61,
+   78
+  ],
+  "fig_w": 45,
+  "fig_h": 67,
+  "top": 12,
+  "feet": 78,
+  "left": 17,
+  "right": 18,
+  "cx": 41.1,
+  "occupancy": 0.271,
+  "opaque_px": 1734,
+  "colours": 14,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.529,
+  "inner_dark_share": 0.059,
+  "hue_families": 6,
+  "max_steps_per_family": 3,
+  "top_colour_share": 0.223
+ },
+ {
+  "idx": 69,
+  "title": "Spr DP Socialite",
+  "game": "DP",
+  "role": "class",
+  "beta": false,
+  "name": "Socialite",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   27,
+   9,
+   51,
+   78
+  ],
+  "fig_w": 25,
+  "fig_h": 70,
+  "top": 9,
+  "feet": 78,
+  "left": 27,
+  "right": 28,
+  "cx": 39.3,
+  "occupancy": 0.155,
+  "opaque_px": 992,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.566,
+  "inner_dark_share": 0.067,
+  "hue_families": 3,
+  "max_steps_per_family": 6,
+  "top_colour_share": 0.18
+ },
+ {
+  "idx": 70,
+  "title": "Spr DP Tuber F",
+  "game": "DP",
+  "role": "class",
+  "beta": false,
+  "name": "Tuber F",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   20,
+   38,
+   59,
+   78
+  ],
+  "fig_w": 40,
+  "fig_h": 41,
+  "top": 38,
+  "feet": 78,
+  "left": 20,
+  "right": 20,
+  "cx": 39.3,
+  "occupancy": 0.138,
+  "opaque_px": 885,
+  "colours": 14,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   16,
+   16
+  ],
+  "outline_share": 0.538,
+  "inner_dark_share": 0.088,
+  "hue_families": 4,
+  "max_steps_per_family": 7,
+  "top_colour_share": 0.169
+ },
+ {
+  "idx": 71,
+  "title": "Spr DP Tuber M",
+  "game": "DP",
+  "role": "class",
+  "beta": false,
+  "name": "Tuber M",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   23,
+   24,
+   56,
+   78
+  ],
+  "fig_w": 34,
+  "fig_h": 55,
+  "top": 24,
+  "feet": 78,
+  "left": 23,
+  "right": 23,
+  "cx": 40.4,
+  "occupancy": 0.138,
+  "opaque_px": 885,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   16,
+   16
+  ],
+  "outline_share": 0.514,
+  "inner_dark_share": 0.058,
+  "hue_families": 4,
+  "max_steps_per_family": 5,
+  "top_colour_share": 0.19
+ },
+ {
+  "idx": 72,
+  "title": "Spr DP Veteran",
+  "game": "DP",
+  "role": "class",
+  "beta": false,
+  "name": "Veteran",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   18,
+   6,
+   62,
+   78
+  ],
+  "fig_w": 45,
+  "fig_h": 73,
+  "top": 6,
+  "feet": 78,
+  "left": 18,
+  "right": 17,
+  "cx": 34.8,
+  "occupancy": 0.275,
+  "opaque_px": 1759,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.468,
+  "inner_dark_share": 0.028,
+  "hue_families": 4,
+  "max_steps_per_family": 3,
+  "top_colour_share": 0.229
+ },
+ {
+  "idx": 73,
+  "title": "Spr DP Waiter",
+  "game": "DP",
+  "role": "class",
+  "beta": false,
+  "name": "Waiter",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   18,
+   8,
+   53,
+   78
+  ],
+  "fig_w": 36,
+  "fig_h": 71,
+  "top": 8,
+  "feet": 78,
+  "left": 18,
+  "right": 26,
+  "cx": 40.0,
+  "occupancy": 0.194,
+  "opaque_px": 1239,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.702,
+  "inner_dark_share": 0.067,
+  "hue_families": 4,
+  "max_steps_per_family": 4,
+  "top_colour_share": 0.178
+ },
+ {
+  "idx": 74,
+  "title": "Spr DP Waitress",
+  "game": "DP",
+  "role": "class",
+  "beta": false,
+  "name": "Waitress",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   20,
+   12,
+   60,
+   78
+  ],
+  "fig_w": 41,
+  "fig_h": 67,
+  "top": 12,
+  "feet": 78,
+  "left": 20,
+  "right": 19,
+  "cx": 43.8,
+  "occupancy": 0.184,
+  "opaque_px": 1177,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.52,
+  "inner_dark_share": 0.03,
+  "hue_families": 5,
+  "max_steps_per_family": 4,
+  "top_colour_share": 0.153
+ },
+ {
+  "idx": 75,
+  "title": "Spr DP Worker",
+  "game": "DP",
+  "role": "class",
+  "beta": false,
+  "name": "Worker",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   15,
+   26,
+   65,
+   78
+  ],
+  "fig_w": 51,
+  "fig_h": 53,
+  "top": 26,
+  "feet": 78,
+  "left": 15,
+  "right": 14,
+  "cx": 37.0,
+  "occupancy": 0.21,
+  "opaque_px": 1345,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.721,
+  "inner_dark_share": 0.065,
+  "hue_families": 6,
+  "max_steps_per_family": 8,
+  "top_colour_share": 0.216
+ },
+ {
+  "idx": 76,
+  "title": "Spr HGSS Ace Trainer F",
+  "game": "HGSS",
+  "role": "class",
+  "beta": false,
+  "name": "Ace Trainer F",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   18,
+   5,
+   61,
+   79
+  ],
+  "fig_w": 44,
+  "fig_h": 75,
+  "top": 5,
+  "feet": 79,
+  "left": 18,
+  "right": 18,
+  "cx": 38.9,
+  "occupancy": 0.17,
+  "opaque_px": 1091,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.658,
+  "inner_dark_share": 0.117,
+  "hue_families": 4,
+  "max_steps_per_family": 4,
+  "top_colour_share": 0.197
+ },
+ {
+  "idx": 77,
+  "title": "Spr HGSS Ace Trainer M",
+  "game": "HGSS",
+  "role": "class",
+  "beta": false,
+  "name": "Ace Trainer M",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   21,
+   3,
+   59,
+   78
+  ],
+  "fig_w": 39,
+  "fig_h": 76,
+  "top": 3,
+  "feet": 78,
+  "left": 21,
+  "right": 20,
+  "cx": 42.0,
+  "occupancy": 0.208,
+  "opaque_px": 1330,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.653,
+  "inner_dark_share": 0.076,
+  "hue_families": 4,
+  "max_steps_per_family": 4,
+  "top_colour_share": 0.171
+ },
+ {
+  "idx": 78,
+  "title": "Spr HGSS Beauty",
+  "game": "HGSS",
+  "role": "class",
+  "beta": false,
+  "name": "Beauty",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   18,
+   5,
+   61,
+   78
+  ],
+  "fig_w": 44,
+  "fig_h": 74,
+  "top": 5,
+  "feet": 78,
+  "left": 18,
+  "right": 18,
+  "cx": 37.7,
+  "occupancy": 0.223,
+  "opaque_px": 1425,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.478,
+  "inner_dark_share": 0.06,
+  "hue_families": 3,
+  "max_steps_per_family": 6,
+  "top_colour_share": 0.135
+ },
+ {
+  "idx": 79,
+  "title": "Spr HGSS Biker",
+  "game": "HGSS",
+  "role": "class",
+  "beta": false,
+  "name": "Biker",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   4,
+   0,
+   78,
+   78
+  ],
+  "fig_w": 75,
+  "fig_h": 79,
+  "top": 0,
+  "feet": 78,
+  "left": 4,
+  "right": 1,
+  "cx": 42.0,
+  "occupancy": 0.554,
+  "opaque_px": 3548,
+  "colours": 17,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.721,
+  "inner_dark_share": 0.185,
+  "hue_families": 3,
+  "max_steps_per_family": 4,
+  "top_colour_share": 0.238
+ },
+ {
+  "idx": 80,
+  "title": "Spr HGSS Bird Keeper",
+  "game": "HGSS",
+  "role": "class",
+  "beta": false,
+  "name": "Bird Keeper",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   15,
+   10,
+   71,
+   78
+  ],
+  "fig_w": 57,
+  "fig_h": 69,
+  "top": 10,
+  "feet": 78,
+  "left": 15,
+  "right": 8,
+  "cx": 36.9,
+  "occupancy": 0.212,
+  "opaque_px": 1359,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.49,
+  "inner_dark_share": 0.045,
+  "hue_families": 5,
+  "max_steps_per_family": 4,
+  "top_colour_share": 0.171
+ },
+ {
+  "idx": 81,
+  "title": "Spr HGSS Black Belt",
+  "game": "HGSS",
+  "role": "class",
+  "beta": false,
+  "name": "Black Belt",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   15,
+   2,
+   64,
+   78
+  ],
+  "fig_w": 50,
+  "fig_h": 77,
+  "top": 2,
+  "feet": 78,
+  "left": 15,
+  "right": 15,
+  "cx": 38.2,
+  "occupancy": 0.301,
+  "opaque_px": 1925,
+  "colours": 13,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.611,
+  "inner_dark_share": 0.05,
+  "hue_families": 4,
+  "max_steps_per_family": 4,
+  "top_colour_share": 0.254
+ },
+ {
+  "idx": 82,
+  "title": "Spr HGSS Blaine",
+  "game": "HGSS",
+  "role": "leader",
+  "beta": false,
+  "name": "Blaine",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": true,
+  "bbox": [
+   24,
+   0,
+   56,
+   79
+  ],
+  "fig_w": 33,
+  "fig_h": 80,
+  "top": 0,
+  "feet": 79,
+  "left": 24,
+  "right": 23,
+  "cx": 42.6,
+  "occupancy": 0.246,
+  "opaque_px": 1574,
+  "colours": 15,
+  "low3bits": [
+   0
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.478,
+  "inner_dark_share": 0.087,
+  "hue_families": 3,
+  "max_steps_per_family": 6,
+  "top_colour_share": 0.196
+ },
+ {
+  "idx": 83,
+  "title": "Spr HGSS Blue",
+  "game": "HGSS",
+  "role": "leader",
+  "beta": false,
+  "name": "Blue",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": true,
+  "bbox": [
+   35,
+   2,
+   68,
+   78
+  ],
+  "fig_w": 34,
+  "fig_h": 77,
+  "top": 2,
+  "feet": 78,
+  "left": 35,
+  "right": 11,
+  "cx": 48.5,
+  "occupancy": 0.197,
+  "opaque_px": 1262,
+  "colours": 15,
+  "low3bits": [
+   0
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.603,
+  "inner_dark_share": 0.073,
+  "hue_families": 3,
+  "max_steps_per_family": 8,
+  "top_colour_share": 0.187
+ },
+ {
+  "idx": 84,
+  "title": "Spr HGSS Boarder",
+  "game": "HGSS",
+  "role": "class",
+  "beta": false,
+  "name": "Boarder",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   5,
+   1,
+   78,
+   62
+  ],
+  "fig_w": 74,
+  "fig_h": 62,
+  "top": 1,
+  "feet": 62,
+  "left": 5,
+  "right": 1,
+  "cx": 40.9,
+  "occupancy": 0.287,
+  "opaque_px": 1838,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.483,
+  "inner_dark_share": 0.053,
+  "hue_families": 6,
+  "max_steps_per_family": 6,
+  "top_colour_share": 0.155
+ },
+ {
+  "idx": 85,
+  "title": "Spr HGSS Brock",
+  "game": "HGSS",
+  "role": "leader",
+  "beta": false,
+  "name": "Brock",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": true,
+  "bbox": [
+   33,
+   20,
+   60,
+   78
+  ],
+  "fig_w": 28,
+  "fig_h": 59,
+  "top": 20,
+  "feet": 78,
+  "left": 33,
+  "right": 19,
+  "cx": 48.1,
+  "occupancy": 0.157,
+  "opaque_px": 1007,
+  "colours": 14,
+  "low3bits": [
+   0
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.42,
+  "inner_dark_share": 0.037,
+  "hue_families": 4,
+  "max_steps_per_family": 9,
+  "top_colour_share": 0.154
+ },
+ {
+  "idx": 86,
+  "title": "Spr HGSS Bug Catcher",
+  "game": "HGSS",
+  "role": "class",
+  "beta": false,
+  "name": "Bug Catcher",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   12,
+   9,
+   65,
+   79
+  ],
+  "fig_w": 54,
+  "fig_h": 71,
+  "top": 9,
+  "feet": 79,
+  "left": 12,
+  "right": 14,
+  "cx": 38.3,
+  "occupancy": 0.232,
+  "opaque_px": 1486,
+  "colours": 14,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.472,
+  "inner_dark_share": 0.064,
+  "hue_families": 5,
+  "max_steps_per_family": 3,
+  "top_colour_share": 0.199
+ },
+ {
+  "idx": 87,
+  "title": "Spr HGSS Bugsy",
+  "game": "HGSS",
+  "role": "leader",
+  "beta": false,
+  "name": "Bugsy",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": true,
+  "bbox": [
+   14,
+   11,
+   49,
+   79
+  ],
+  "fig_w": 36,
+  "fig_h": 69,
+  "top": 11,
+  "feet": 79,
+  "left": 14,
+  "right": 30,
+  "cx": 32.4,
+  "occupancy": 0.215,
+  "opaque_px": 1377,
+  "colours": 18,
+  "low3bits": [
+   0,
+   3,
+   4,
+   5
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.535,
+  "inner_dark_share": 0.101,
+  "hue_families": 6,
+  "max_steps_per_family": 4,
+  "top_colour_share": 0.195
+ },
+ {
+  "idx": 88,
+  "title": "Spr HGSS Burglar",
+  "game": "HGSS",
+  "role": "class",
+  "beta": false,
+  "name": "Burglar",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   14,
+   7,
+   57,
+   79
+  ],
+  "fig_w": 44,
+  "fig_h": 73,
+  "top": 7,
+  "feet": 79,
+  "left": 14,
+  "right": 22,
+  "cx": 38.8,
+  "occupancy": 0.249,
+  "opaque_px": 1595,
+  "colours": 14,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.466,
+  "inner_dark_share": 0.047,
+  "hue_families": 5,
+  "max_steps_per_family": 3,
+  "top_colour_share": 0.248
+ },
+ {
+  "idx": 89,
+  "title": "Spr HGSS Chuck",
+  "game": "HGSS",
+  "role": "leader",
+  "beta": false,
+  "name": "Chuck",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": true,
+  "bbox": [
+   15,
+   3,
+   72,
+   76
+  ],
+  "fig_w": 58,
+  "fig_h": 74,
+  "top": 3,
+  "feet": 76,
+  "left": 15,
+  "right": 7,
+  "cx": 44.2,
+  "occupancy": 0.357,
+  "opaque_px": 2284,
+  "colours": 13,
+  "low3bits": [
+   0
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.637,
+  "inner_dark_share": 0.07,
+  "hue_families": 2,
+  "max_steps_per_family": 5,
+  "top_colour_share": 0.229
+ },
+ {
+  "idx": 90,
+  "title": "Spr HGSS Clair",
+  "game": "HGSS",
+  "role": "leader",
+  "beta": false,
+  "name": "Clair",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": true,
+  "bbox": [
+   24,
+   5,
+   75,
+   78
+  ],
+  "fig_w": 52,
+  "fig_h": 74,
+  "top": 5,
+  "feet": 78,
+  "left": 24,
+  "right": 4,
+  "cx": 55.6,
+  "occupancy": 0.247,
+  "opaque_px": 1579,
+  "colours": 14,
+  "low3bits": [
+   0
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.48,
+  "inner_dark_share": 0.086,
+  "hue_families": 5,
+  "max_steps_per_family": 5,
+  "top_colour_share": 0.254
+ },
+ {
+  "idx": 91,
+  "title": "Spr HGSS Double Team",
+  "game": "HGSS",
+  "role": "class",
+  "beta": false,
+  "name": "Double Team",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   2,
+   1,
+   76,
+   79
+  ],
+  "fig_w": 75,
+  "fig_h": 79,
+  "top": 1,
+  "feet": 79,
+  "left": 2,
+  "right": 3,
+  "cx": 42.7,
+  "occupancy": 0.38,
+  "opaque_px": 2432,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.635,
+  "inner_dark_share": 0.095,
+  "hue_families": 4,
+  "max_steps_per_family": 4,
+  "top_colour_share": 0.173
+ },
+ {
+  "idx": 92,
+  "title": "Spr HGSS Erika",
+  "game": "HGSS",
+  "role": "leader",
+  "beta": false,
+  "name": "Erika",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": true,
+  "bbox": [
+   15,
+   7,
+   57,
+   79
+  ],
+  "fig_w": 43,
+  "fig_h": 73,
+  "top": 7,
+  "feet": 79,
+  "left": 15,
+  "right": 22,
+  "cx": 39.4,
+  "occupancy": 0.266,
+  "opaque_px": 1705,
+  "colours": 15,
+  "low3bits": [
+   0
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.513,
+  "inner_dark_share": 0.041,
+  "hue_families": 4,
+  "max_steps_per_family": 4,
+  "top_colour_share": 0.357
+ },
+ {
+  "idx": 93,
+  "title": "Spr HGSS Ethan 2",
+  "game": "HGSS",
+  "role": "protagonist",
+  "beta": false,
+  "name": "Ethan 2",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   20,
+   11,
+   59,
+   67
+  ],
+  "fig_w": 40,
+  "fig_h": 57,
+  "top": 11,
+  "feet": 67,
+  "left": 20,
+  "right": 20,
+  "cx": 39.8,
+  "occupancy": 0.159,
+  "opaque_px": 1015,
+  "colours": 14,
+  "low3bits": [
+   0
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.627,
+  "inner_dark_share": 0.046,
+  "hue_families": 4,
+  "max_steps_per_family": 3,
+  "top_colour_share": 0.157
+ },
+ {
+  "idx": 94,
+  "title": "Spr HGSS Ethan",
+  "game": "HGSS",
+  "role": "protagonist",
+  "beta": false,
+  "name": "Ethan",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   22,
+   13,
+   57,
+   78
+  ],
+  "fig_w": 36,
+  "fig_h": 66,
+  "top": 13,
+  "feet": 78,
+  "left": 22,
+  "right": 22,
+  "cx": 38.4,
+  "occupancy": 0.17,
+  "opaque_px": 1086,
+  "colours": 14,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.518,
+  "inner_dark_share": 0.072,
+  "hue_families": 4,
+  "max_steps_per_family": 4,
+  "top_colour_share": 0.176
+ },
+ {
+  "idx": 95,
+  "title": "Spr HGSS Eusine",
+  "game": "HGSS",
+  "role": "special",
+  "beta": false,
+  "name": "Eusine",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   18,
+   1,
+   61,
+   79
+  ],
+  "fig_w": 44,
+  "fig_h": 79,
+  "top": 1,
+  "feet": 79,
+  "left": 18,
+  "right": 18,
+  "cx": 43.2,
+  "occupancy": 0.271,
+  "opaque_px": 1732,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.628,
+  "inner_dark_share": 0.084,
+  "hue_families": 5,
+  "max_steps_per_family": 5,
+  "top_colour_share": 0.175
+ },
+ {
+  "idx": 96,
+  "title": "Spr HGSS Falkner",
+  "game": "HGSS",
+  "role": "leader",
+  "beta": false,
+  "name": "Falkner",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": true,
+  "bbox": [
+   19,
+   24,
+   73,
+   78
+  ],
+  "fig_w": 55,
+  "fig_h": 55,
+  "top": 24,
+  "feet": 78,
+  "left": 19,
+  "right": 6,
+  "cx": 42.0,
+  "occupancy": 0.203,
+  "opaque_px": 1296,
+  "colours": 15,
+  "low3bits": [
+   0
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.544,
+  "inner_dark_share": 0.067,
+  "hue_families": 5,
+  "max_steps_per_family": 5,
+  "top_colour_share": 0.177
+ },
+ {
+  "idx": 97,
+  "title": "Spr HGSS Firebreather",
+  "game": "HGSS",
+  "role": "class",
+  "beta": false,
+  "name": "Firebreather",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   0,
+   4,
+   79,
+   75
+  ],
+  "fig_w": 80,
+  "fig_h": 72,
+  "top": 4,
+  "feet": 75,
+  "left": 0,
+  "right": 0,
+  "cx": 43.2,
+  "occupancy": 0.445,
+  "opaque_px": 2846,
+  "colours": 16,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.432,
+  "inner_dark_share": 0.033,
+  "hue_families": 4,
+  "max_steps_per_family": 5,
+  "top_colour_share": 0.248
+ },
+ {
+  "idx": 98,
+  "title": "Spr HGSS Gentleman",
+  "game": "HGSS",
+  "role": "class",
+  "beta": false,
+  "name": "Gentleman",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   22,
+   3,
+   57,
+   78
+  ],
+  "fig_w": 36,
+  "fig_h": 76,
+  "top": 3,
+  "feet": 78,
+  "left": 22,
+  "right": 22,
+  "cx": 39.9,
+  "occupancy": 0.271,
+  "opaque_px": 1733,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.673,
+  "inner_dark_share": 0.176,
+  "hue_families": 3,
+  "max_steps_per_family": 5,
+  "top_colour_share": 0.276
+ },
+ {
+  "idx": 99,
+  "title": "Spr HGSS Giovanni",
+  "game": "HGSS",
+  "role": "villain",
+  "beta": false,
+  "name": "Giovanni",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": true,
+  "bbox": [
+   20,
+   0,
+   58,
+   79
+  ],
+  "fig_w": 39,
+  "fig_h": 80,
+  "top": 0,
+  "feet": 79,
+  "left": 20,
+  "right": 21,
+  "cx": 38.6,
+  "occupancy": 0.284,
+  "opaque_px": 1817,
+  "colours": 15,
+  "low3bits": [
+   0,
+   3
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.887,
+  "inner_dark_share": 0.144,
+  "hue_families": 4,
+  "max_steps_per_family": 3,
+  "top_colour_share": 0.371
+ },
+ {
+  "idx": 100,
+  "title": "Spr HGSS Janine",
+  "game": "HGSS",
+  "role": "leader",
+  "beta": false,
+  "name": "Janine",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": true,
+  "bbox": [
+   4,
+   10,
+   69,
+   77
+  ],
+  "fig_w": 66,
+  "fig_h": 68,
+  "top": 10,
+  "feet": 77,
+  "left": 4,
+  "right": 10,
+  "cx": 34.5,
+  "occupancy": 0.258,
+  "opaque_px": 1654,
+  "colours": 15,
+  "low3bits": [
+   0
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.57,
+  "inner_dark_share": 0.048,
+  "hue_families": 4,
+  "max_steps_per_family": 3,
+  "top_colour_share": 0.268
+ },
+ {
+  "idx": 101,
+  "title": "Spr HGSS Jasmine",
+  "game": "HGSS",
+  "role": "leader",
+  "beta": false,
+  "name": "Jasmine",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": true,
+  "bbox": [
+   31,
+   3,
+   55,
+   78
+  ],
+  "fig_w": 25,
+  "fig_h": 76,
+  "top": 3,
+  "feet": 78,
+  "left": 31,
+  "right": 24,
+  "cx": 42.3,
+  "occupancy": 0.185,
+  "opaque_px": 1186,
+  "colours": 15,
+  "low3bits": [
+   0
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.319,
+  "inner_dark_share": 0.036,
+  "hue_families": 4,
+  "max_steps_per_family": 7,
+  "top_colour_share": 0.155
+ },
+ {
+  "idx": 102,
+  "title": "Spr HGSS Juggler",
+  "game": "HGSS",
+  "role": "class",
+  "beta": false,
+  "name": "Juggler",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   11,
+   5,
+   68,
+   78
+  ],
+  "fig_w": 58,
+  "fig_h": 74,
+  "top": 5,
+  "feet": 78,
+  "left": 11,
+  "right": 11,
+  "cx": 39.3,
+  "occupancy": 0.332,
+  "opaque_px": 2124,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.682,
+  "inner_dark_share": 0.067,
+  "hue_families": 4,
+  "max_steps_per_family": 4,
+  "top_colour_share": 0.188
+ },
+ {
+  "idx": 103,
+  "title": "Spr HGSS Kimono Girl",
+  "game": "HGSS",
+  "role": "special",
+  "beta": false,
+  "name": "Kimono Girl",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   20,
+   5,
+   59,
+   78
+  ],
+  "fig_w": 40,
+  "fig_h": 74,
+  "top": 5,
+  "feet": 78,
+  "left": 20,
+  "right": 20,
+  "cx": 41.7,
+  "occupancy": 0.28,
+  "opaque_px": 1789,
+  "colours": 16,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   16,
+   16,
+   16
+  ],
+  "outline_share": 0.643,
+  "inner_dark_share": 0.095,
+  "hue_families": 6,
+  "max_steps_per_family": 4,
+  "top_colour_share": 0.189
+ },
+ {
+  "idx": 104,
+  "title": "Spr HGSS Koga",
+  "game": "HGSS",
+  "role": "elite4",
+  "beta": false,
+  "name": "Koga",
+  "canvas": [
+   86,
+   80
+  ],
+  "animated": true,
+  "bbox": [
+   2,
+   14,
+   77,
+   79
+  ],
+  "fig_w": 76,
+  "fig_h": 66,
+  "top": 14,
+  "feet": 79,
+  "left": 2,
+  "right": 8,
+  "cx": 36.2,
+  "occupancy": 0.243,
+  "opaque_px": 1669,
+  "colours": 15,
+  "low3bits": [
+   0
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.681,
+  "inner_dark_share": 0.381,
+  "hue_families": 5,
+  "max_steps_per_family": 3,
+  "top_colour_share": 0.248
+ },
+ {
+  "idx": 105,
+  "title": "Spr HGSS Lance",
+  "game": "HGSS",
+  "role": "champion",
+  "beta": false,
+  "name": "Lance",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": true,
+  "bbox": [
+   37,
+   1,
+   70,
+   78
+  ],
+  "fig_w": 34,
+  "fig_h": 78,
+  "top": 1,
+  "feet": 78,
+  "left": 37,
+  "right": 9,
+  "cx": 53.4,
+  "occupancy": 0.31,
+  "opaque_px": 1985,
+  "colours": 14,
+  "low3bits": [
+   0
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.799,
+  "inner_dark_share": 0.41,
+  "hue_families": 4,
+  "max_steps_per_family": 5,
+  "top_colour_share": 0.308
+ },
+ {
+  "idx": 106,
+  "title": "Spr HGSS Lass",
+  "game": "HGSS",
+  "role": "class",
+  "beta": false,
+  "name": "Lass",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   14,
+   12,
+   59,
+   78
+  ],
+  "fig_w": 46,
+  "fig_h": 67,
+  "top": 12,
+  "feet": 78,
+  "left": 14,
+  "right": 20,
+  "cx": 38.4,
+  "occupancy": 0.152,
+  "opaque_px": 975,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.483,
+  "inner_dark_share": 0.081,
+  "hue_families": 3,
+  "max_steps_per_family": 5,
+  "top_colour_share": 0.165
+ },
+ {
+  "idx": 107,
+  "title": "Spr HGSS Li",
+  "game": "HGSS",
+  "role": "special",
+  "beta": false,
+  "name": "Li",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   19,
+   5,
+   59,
+   79
+  ],
+  "fig_w": 41,
+  "fig_h": 75,
+  "top": 5,
+  "feet": 79,
+  "left": 19,
+  "right": 20,
+  "cx": 39.6,
+  "occupancy": 0.317,
+  "opaque_px": 2026,
+  "colours": 16,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.672,
+  "inner_dark_share": 0.116,
+  "hue_families": 8,
+  "max_steps_per_family": 3,
+  "top_colour_share": 0.138
+ },
+ {
+  "idx": 108,
+  "title": "Spr HGSS Lt Surge",
+  "game": "HGSS",
+  "role": "leader",
+  "beta": false,
+  "name": "Lt Surge",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": true,
+  "bbox": [
+   9,
+   0,
+   73,
+   79
+  ],
+  "fig_w": 65,
+  "fig_h": 80,
+  "top": 0,
+  "feet": 79,
+  "left": 9,
+  "right": 6,
+  "cx": 38.5,
+  "occupancy": 0.301,
+  "opaque_px": 1927,
+  "colours": 15,
+  "low3bits": [
+   0
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.661,
+  "inner_dark_share": 0.045,
+  "hue_families": 6,
+  "max_steps_per_family": 4,
+  "top_colour_share": 0.164
+ },
+ {
+  "idx": 109,
+  "title": "Spr HGSS Lyra 2",
+  "game": "HGSS",
+  "role": "protagonist",
+  "beta": false,
+  "name": "Lyra 2",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   26,
+   9,
+   53,
+   70
+  ],
+  "fig_w": 28,
+  "fig_h": 62,
+  "top": 9,
+  "feet": 70,
+  "left": 26,
+  "right": 26,
+  "cx": 39.0,
+  "occupancy": 0.144,
+  "opaque_px": 922,
+  "colours": 15,
+  "low3bits": [
+   0
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.319,
+  "inner_dark_share": 0.053,
+  "hue_families": 3,
+  "max_steps_per_family": 4,
+  "top_colour_share": 0.136
+ },
+ {
+  "idx": 110,
+  "title": "Spr HGSS Lyra",
+  "game": "HGSS",
+  "role": "protagonist",
+  "beta": false,
+  "name": "Lyra",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   23,
+   14,
+   57,
+   78
+  ],
+  "fig_w": 35,
+  "fig_h": 65,
+  "top": 14,
+  "feet": 78,
+  "left": 23,
+  "right": 22,
+  "cx": 41.3,
+  "occupancy": 0.147,
+  "opaque_px": 944,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.273,
+  "inner_dark_share": 0.086,
+  "hue_families": 4,
+  "max_steps_per_family": 6,
+  "top_colour_share": 0.139
+ },
+ {
+  "idx": 111,
+  "title": "Spr HGSS Medium",
+  "game": "HGSS",
+  "role": "class",
+  "beta": false,
+  "name": "Medium",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   17,
+   10,
+   61,
+   78
+  ],
+  "fig_w": 45,
+  "fig_h": 69,
+  "top": 10,
+  "feet": 78,
+  "left": 17,
+  "right": 18,
+  "cx": 37.3,
+  "occupancy": 0.274,
+  "opaque_px": 1755,
+  "colours": 16,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.462,
+  "inner_dark_share": 0.063,
+  "hue_families": 5,
+  "max_steps_per_family": 3,
+  "top_colour_share": 0.215
+ },
+ {
+  "idx": 112,
+  "title": "Spr HGSS Misty",
+  "game": "HGSS",
+  "role": "leader",
+  "beta": false,
+  "name": "Misty",
+  "canvas": [
+   80,
+   88
+  ],
+  "animated": true,
+  "bbox": [
+   19,
+   16,
+   69,
+   87
+  ],
+  "fig_w": 51,
+  "fig_h": 72,
+  "top": 16,
+  "feet": 87,
+  "left": 19,
+  "right": 10,
+  "cx": 40.6,
+  "occupancy": 0.188,
+  "opaque_px": 1321,
+  "colours": 16,
+  "low3bits": [
+   0,
+   1
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.399,
+  "inner_dark_share": 0.012,
+  "hue_families": 5,
+  "max_steps_per_family": 6,
+  "top_colour_share": 0.142
+ },
+ {
+  "idx": 113,
+  "title": "Spr HGSS Morty",
+  "game": "HGSS",
+  "role": "leader",
+  "beta": false,
+  "name": "Morty",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": true,
+  "bbox": [
+   32,
+   1,
+   56,
+   78
+  ],
+  "fig_w": 25,
+  "fig_h": 78,
+  "top": 1,
+  "feet": 78,
+  "left": 32,
+  "right": 23,
+  "cx": 46.1,
+  "occupancy": 0.175,
+  "opaque_px": 1121,
+  "colours": 15,
+  "low3bits": [
+   0
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.354,
+  "inner_dark_share": 0.157,
+  "hue_families": 6,
+  "max_steps_per_family": 3,
+  "top_colour_share": 0.175
+ },
+ {
+  "idx": 114,
+  "title": "Spr HGSS Oak",
+  "game": "HGSS",
+  "role": "special",
+  "beta": false,
+  "name": "Oak",
+  "canvas": [
+   69,
+   130
+  ],
+  "animated": false,
+  "bbox": [
+   3,
+   5,
+   68,
+   126
+  ],
+  "fig_w": 66,
+  "fig_h": 122,
+  "top": 5,
+  "feet": 126,
+  "left": 3,
+  "right": 0,
+  "cx": 39.4,
+  "occupancy": 0.416,
+  "opaque_px": 3732,
+  "colours": 60,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.413,
+  "inner_dark_share": 0.043,
+  "hue_families": 4,
+  "max_steps_per_family": 17,
+  "top_colour_share": 0.161
+ },
+ {
+  "idx": 115,
+  "title": "Spr HGSS Petrel",
+  "game": "HGSS",
+  "role": "villain",
+  "beta": false,
+  "name": "Petrel",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   23,
+   2,
+   57,
+   77
+  ],
+  "fig_w": 35,
+  "fig_h": 76,
+  "top": 2,
+  "feet": 77,
+  "left": 23,
+  "right": 22,
+  "cx": 38.8,
+  "occupancy": 0.219,
+  "opaque_px": 1402,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.598,
+  "inner_dark_share": 0.091,
+  "hue_families": 5,
+  "max_steps_per_family": 5,
+  "top_colour_share": 0.264
+ },
+ {
+  "idx": 116,
+  "title": "Spr HGSS Pok\u00e9 Maniac",
+  "game": "HGSS",
+  "role": "class",
+  "beta": false,
+  "name": "Pok\u00e9 Maniac",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   8,
+   8,
+   72,
+   78
+  ],
+  "fig_w": 65,
+  "fig_h": 71,
+  "top": 8,
+  "feet": 78,
+  "left": 8,
+  "right": 7,
+  "cx": 37.7,
+  "occupancy": 0.353,
+  "opaque_px": 2262,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.372,
+  "inner_dark_share": 0.019,
+  "hue_families": 5,
+  "max_steps_per_family": 3,
+  "top_colour_share": 0.291
+ },
+ {
+  "idx": 117,
+  "title": "Spr HGSS Pryce",
+  "game": "HGSS",
+  "role": "leader",
+  "beta": false,
+  "name": "Pryce",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": true,
+  "bbox": [
+   23,
+   4,
+   57,
+   78
+  ],
+  "fig_w": 35,
+  "fig_h": 75,
+  "top": 4,
+  "feet": 78,
+  "left": 23,
+  "right": 22,
+  "cx": 37.2,
+  "occupancy": 0.233,
+  "opaque_px": 1490,
+  "colours": 14,
+  "low3bits": [
+   0
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.543,
+  "inner_dark_share": 0.055,
+  "hue_families": 4,
+  "max_steps_per_family": 4,
+  "top_colour_share": 0.183
+ },
+ {
+  "idx": 118,
+  "title": "Spr HGSS Red",
+  "game": "HGSS",
+  "role": "special",
+  "beta": false,
+  "name": "Red",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": true,
+  "bbox": [
+   22,
+   11,
+   58,
+   79
+  ],
+  "fig_w": 37,
+  "fig_h": 69,
+  "top": 11,
+  "feet": 79,
+  "left": 22,
+  "right": 21,
+  "cx": 37.8,
+  "occupancy": 0.195,
+  "opaque_px": 1248,
+  "colours": 15,
+  "low3bits": [
+   0
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.539,
+  "inner_dark_share": 0.048,
+  "hue_families": 5,
+  "max_steps_per_family": 3,
+  "top_colour_share": 0.149
+ },
+ {
+  "idx": 119,
+  "title": "Spr HGSS Rocket Grunt F",
+  "game": "HGSS",
+  "role": "villain",
+  "beta": false,
+  "name": "Rocket Grunt F",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   14,
+   12,
+   63,
+   78
+  ],
+  "fig_w": 50,
+  "fig_h": 67,
+  "top": 12,
+  "feet": 78,
+  "left": 14,
+  "right": 16,
+  "cx": 34.4,
+  "occupancy": 0.17,
+  "opaque_px": 1086,
+  "colours": 14,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.424,
+  "inner_dark_share": 0.048,
+  "hue_families": 4,
+  "max_steps_per_family": 4,
+  "top_colour_share": 0.217
+ },
+ {
+  "idx": 120,
+  "title": "Spr HGSS Rocket Grunt M",
+  "game": "HGSS",
+  "role": "villain",
+  "beta": false,
+  "name": "Rocket Grunt M",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   19,
+   14,
+   60,
+   78
+  ],
+  "fig_w": 42,
+  "fig_h": 65,
+  "top": 14,
+  "feet": 78,
+  "left": 19,
+  "right": 19,
+  "cx": 43.5,
+  "occupancy": 0.184,
+  "opaque_px": 1180,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.522,
+  "inner_dark_share": 0.1,
+  "hue_families": 4,
+  "max_steps_per_family": 4,
+  "top_colour_share": 0.274
+ },
+ {
+  "idx": 121,
+  "title": "Spr HGSS Sabrina",
+  "game": "HGSS",
+  "role": "leader",
+  "beta": false,
+  "name": "Sabrina",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": true,
+  "bbox": [
+   16,
+   9,
+   68,
+   78
+  ],
+  "fig_w": 53,
+  "fig_h": 70,
+  "top": 9,
+  "feet": 78,
+  "left": 16,
+  "right": 11,
+  "cx": 41.4,
+  "occupancy": 0.224,
+  "opaque_px": 1435,
+  "colours": 15,
+  "low3bits": [
+   0
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.319,
+  "inner_dark_share": 0.101,
+  "hue_families": 4,
+  "max_steps_per_family": 4,
+  "top_colour_share": 0.156
+ },
+ {
+  "idx": 122,
+  "title": "Spr HGSS Sage KO",
+  "game": "HGSS",
+  "role": "special",
+  "beta": false,
+  "name": "Sage KO",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   16,
+   2,
+   62,
+   77
+  ],
+  "fig_w": 47,
+  "fig_h": 76,
+  "top": 2,
+  "feet": 77,
+  "left": 16,
+  "right": 17,
+  "cx": 42.5,
+  "occupancy": 0.316,
+  "opaque_px": 2023,
+  "colours": 15,
+  "low3bits": [
+   0
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.774,
+  "inner_dark_share": 0.059,
+  "hue_families": 4,
+  "max_steps_per_family": 3,
+  "top_colour_share": 0.273
+ },
+ {
+  "idx": 123,
+  "title": "Spr HGSS Sage",
+  "game": "HGSS",
+  "role": "class",
+  "beta": false,
+  "name": "Sage",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   14,
+   1,
+   68,
+   79
+  ],
+  "fig_w": 55,
+  "fig_h": 79,
+  "top": 1,
+  "feet": 79,
+  "left": 14,
+  "right": 11,
+  "cx": 46.8,
+  "occupancy": 0.344,
+  "opaque_px": 2202,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.644,
+  "inner_dark_share": 0.154,
+  "hue_families": 4,
+  "max_steps_per_family": 3,
+  "top_colour_share": 0.263
+ },
+ {
+  "idx": 124,
+  "title": "Spr HGSS School Kid",
+  "game": "HGSS",
+  "role": "class",
+  "beta": false,
+  "name": "School Kid",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   20,
+   23,
+   60,
+   78
+  ],
+  "fig_w": 41,
+  "fig_h": 56,
+  "top": 23,
+  "feet": 78,
+  "left": 20,
+  "right": 19,
+  "cx": 35.1,
+  "occupancy": 0.164,
+  "opaque_px": 1047,
+  "colours": 15,
+  "low3bits": [
+   0
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.709,
+  "inner_dark_share": 0.125,
+  "hue_families": 7,
+  "max_steps_per_family": 3,
+  "top_colour_share": 0.175
+ },
+ {
+  "idx": 125,
+  "title": "Spr HGSS Scientist",
+  "game": "HGSS",
+  "role": "class",
+  "beta": false,
+  "name": "Scientist",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   17,
+   5,
+   60,
+   78
+  ],
+  "fig_w": 44,
+  "fig_h": 74,
+  "top": 5,
+  "feet": 78,
+  "left": 17,
+  "right": 19,
+  "cx": 40.0,
+  "occupancy": 0.273,
+  "opaque_px": 1744,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.502,
+  "inner_dark_share": 0.084,
+  "hue_families": 5,
+  "max_steps_per_family": 3,
+  "top_colour_share": 0.196
+ },
+ {
+  "idx": 126,
+  "title": "Spr HGSS Silver Beta",
+  "game": "HGSS",
+  "role": "rival",
+  "beta": true,
+  "name": "Silver",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   17,
+   7,
+   61,
+   71
+  ],
+  "fig_w": 45,
+  "fig_h": 65,
+  "top": 7,
+  "feet": 71,
+  "left": 17,
+  "right": 18,
+  "cx": 42.3,
+  "occupancy": 0.167,
+  "opaque_px": 1066,
+  "colours": 253,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.649,
+  "inner_dark_share": 0.067,
+  "hue_families": 4,
+  "max_steps_per_family": 94,
+  "top_colour_share": 0.064
+ },
+ {
+  "idx": 127,
+  "title": "Spr HGSS Silver",
+  "game": "HGSS",
+  "role": "rival",
+  "beta": false,
+  "name": "Silver",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": true,
+  "bbox": [
+   27,
+   8,
+   53,
+   78
+  ],
+  "fig_w": 27,
+  "fig_h": 71,
+  "top": 8,
+  "feet": 78,
+  "left": 27,
+  "right": 26,
+  "cx": 39.1,
+  "occupancy": 0.186,
+  "opaque_px": 1190,
+  "colours": 15,
+  "low3bits": [
+   0
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.582,
+  "inner_dark_share": 0.224,
+  "hue_families": 5,
+  "max_steps_per_family": 4,
+  "top_colour_share": 0.155
+ },
+ {
+  "idx": 128,
+  "title": "Spr HGSS Skier",
+  "game": "HGSS",
+  "role": "class",
+  "beta": false,
+  "name": "Skier",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   1,
+   9,
+   78,
+   79
+  ],
+  "fig_w": 78,
+  "fig_h": 71,
+  "top": 9,
+  "feet": 79,
+  "left": 1,
+  "right": 1,
+  "cx": 38.4,
+  "occupancy": 0.321,
+  "opaque_px": 2054,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.378,
+  "inner_dark_share": 0.081,
+  "hue_families": 4,
+  "max_steps_per_family": 5,
+  "top_colour_share": 0.162
+ },
+ {
+  "idx": 129,
+  "title": "Spr HGSS Super Nerd",
+  "game": "HGSS",
+  "role": "class",
+  "beta": false,
+  "name": "Super Nerd",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   10,
+   23,
+   67,
+   78
+  ],
+  "fig_w": 58,
+  "fig_h": 56,
+  "top": 23,
+  "feet": 78,
+  "left": 10,
+  "right": 12,
+  "cx": 42.2,
+  "occupancy": 0.238,
+  "opaque_px": 1526,
+  "colours": 14,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.635,
+  "inner_dark_share": 0.082,
+  "hue_families": 5,
+  "max_steps_per_family": 3,
+  "top_colour_share": 0.2
+ },
+ {
+  "idx": 130,
+  "title": "Spr HGSS Swimmer F",
+  "game": "HGSS",
+  "role": "class",
+  "beta": false,
+  "name": "Swimmer F",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   26,
+   4,
+   57,
+   79
+  ],
+  "fig_w": 32,
+  "fig_h": 76,
+  "top": 4,
+  "feet": 79,
+  "left": 26,
+  "right": 22,
+  "cx": 41.9,
+  "occupancy": 0.163,
+  "opaque_px": 1042,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.424,
+  "inner_dark_share": 0.076,
+  "hue_families": 4,
+  "max_steps_per_family": 6,
+  "top_colour_share": 0.236
+ },
+ {
+  "idx": 131,
+  "title": "Spr HGSS Swimmer M JP",
+  "game": "HGSS",
+  "role": "class",
+  "beta": false,
+  "name": "Swimmer M JP",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   16,
+   19,
+   64,
+   79
+  ],
+  "fig_w": 49,
+  "fig_h": 61,
+  "top": 19,
+  "feet": 79,
+  "left": 16,
+  "right": 15,
+  "cx": 40.2,
+  "occupancy": 0.159,
+  "opaque_px": 1016,
+  "colours": 12,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   16,
+   16
+  ],
+  "outline_share": 0.525,
+  "inner_dark_share": 0.087,
+  "hue_families": 3,
+  "max_steps_per_family": 3,
+  "top_colour_share": 0.26
+ },
+ {
+  "idx": 132,
+  "title": "Spr HGSS Swimmer M",
+  "game": "HGSS",
+  "role": "class",
+  "beta": false,
+  "name": "Swimmer M",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   16,
+   19,
+   64,
+   79
+  ],
+  "fig_w": 49,
+  "fig_h": 61,
+  "top": 19,
+  "feet": 79,
+  "left": 16,
+  "right": 15,
+  "cx": 40.2,
+  "occupancy": 0.16,
+  "opaque_px": 1023,
+  "colours": 18,
+  "low3bits": [
+   0,
+   2,
+   4
+  ],
+  "darkest_rgb": [
+   0,
+   16,
+   16
+  ],
+  "outline_share": 0.562,
+  "inner_dark_share": 0.083,
+  "hue_families": 3,
+  "max_steps_per_family": 7,
+  "top_colour_share": 0.217
+ },
+ {
+  "idx": 133,
+  "title": "Spr HGSS Teacher",
+  "game": "HGSS",
+  "role": "class",
+  "beta": false,
+  "name": "Teacher",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   20,
+   9,
+   58,
+   78
+  ],
+  "fig_w": 39,
+  "fig_h": 70,
+  "top": 9,
+  "feet": 78,
+  "left": 20,
+  "right": 21,
+  "cx": 40.8,
+  "occupancy": 0.203,
+  "opaque_px": 1298,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.45,
+  "inner_dark_share": 0.085,
+  "hue_families": 6,
+  "max_steps_per_family": 6,
+  "top_colour_share": 0.156
+ },
+ {
+  "idx": 134,
+  "title": "Spr HGSS Twins",
+  "game": "HGSS",
+  "role": "class",
+  "beta": false,
+  "name": "Twins",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   19,
+   32,
+   62,
+   78
+  ],
+  "fig_w": 44,
+  "fig_h": 47,
+  "top": 32,
+  "feet": 78,
+  "left": 19,
+  "right": 17,
+  "cx": 40.0,
+  "occupancy": 0.179,
+  "opaque_px": 1145,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.49,
+  "inner_dark_share": 0.035,
+  "hue_families": 5,
+  "max_steps_per_family": 7,
+  "top_colour_share": 0.135
+ },
+ {
+  "idx": 135,
+  "title": "Spr HGSS Whitney",
+  "game": "HGSS",
+  "role": "leader",
+  "beta": false,
+  "name": "Whitney",
+  "canvas": [
+   80,
+   88
+  ],
+  "animated": true,
+  "bbox": [
+   24,
+   18,
+   65,
+   87
+  ],
+  "fig_w": 42,
+  "fig_h": 70,
+  "top": 18,
+  "feet": 87,
+  "left": 24,
+  "right": 14,
+  "cx": 42.8,
+  "occupancy": 0.149,
+  "opaque_px": 1047,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.48,
+  "inner_dark_share": 0.098,
+  "hue_families": 4,
+  "max_steps_per_family": 4,
+  "top_colour_share": 0.2
+ },
+ {
+  "idx": 136,
+  "title": "Spr HGSS Will",
+  "game": "HGSS",
+  "role": "elite4",
+  "beta": false,
+  "name": "Will",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": true,
+  "bbox": [
+   11,
+   2,
+   67,
+   78
+  ],
+  "fig_w": 57,
+  "fig_h": 77,
+  "top": 2,
+  "feet": 78,
+  "left": 11,
+  "right": 12,
+  "cx": 38.9,
+  "occupancy": 0.198,
+  "opaque_px": 1268,
+  "colours": 14,
+  "low3bits": [
+   0
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.567,
+  "inner_dark_share": 0.082,
+  "hue_families": 5,
+  "max_steps_per_family": 3,
+  "top_colour_share": 0.191
+ },
+ {
+  "idx": 137,
+  "title": "Spr HGSS Young Couple",
+  "game": "HGSS",
+  "role": "class",
+  "beta": false,
+  "name": "Young Couple",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   13,
+   6,
+   66,
+   78
+  ],
+  "fig_w": 54,
+  "fig_h": 73,
+  "top": 6,
+  "feet": 78,
+  "left": 13,
+  "right": 13,
+  "cx": 35.4,
+  "occupancy": 0.277,
+  "opaque_px": 1773,
+  "colours": 13,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.459,
+  "inner_dark_share": 0.089,
+  "hue_families": 5,
+  "max_steps_per_family": 6,
+  "top_colour_share": 0.153
+ },
+ {
+  "idx": 138,
+  "title": "Spr HGSS Youngster",
+  "game": "HGSS",
+  "role": "class",
+  "beta": false,
+  "name": "Youngster",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   22,
+   22,
+   56,
+   79
+  ],
+  "fig_w": 35,
+  "fig_h": 58,
+  "top": 22,
+  "feet": 79,
+  "left": 22,
+  "right": 23,
+  "cx": 38.4,
+  "occupancy": 0.134,
+  "opaque_px": 855,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.588,
+  "inner_dark_share": 0.045,
+  "hue_families": 5,
+  "max_steps_per_family": 5,
+  "top_colour_share": 0.182
+ },
+ {
+  "idx": 139,
+  "title": "Spr Pt Argenta",
+  "game": "Pt",
+  "role": "frontier",
+  "beta": false,
+  "name": "Argenta",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": true,
+  "bbox": [
+   22,
+   0,
+   46,
+   79
+  ],
+  "fig_w": 25,
+  "fig_h": 80,
+  "top": 0,
+  "feet": 79,
+  "left": 22,
+  "right": 33,
+  "cx": 35.2,
+  "occupancy": 0.172,
+  "opaque_px": 1104,
+  "colours": 16,
+  "low3bits": [
+   0,
+   1
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.778,
+  "inner_dark_share": 0.106,
+  "hue_families": 6,
+  "max_steps_per_family": 4,
+  "top_colour_share": 0.237
+ },
+ {
+  "idx": 140,
+  "title": "Spr Pt Dahlia",
+  "game": "Pt",
+  "role": "frontier",
+  "beta": false,
+  "name": "Dahlia",
+  "canvas": [
+   80,
+   81
+  ],
+  "animated": true,
+  "bbox": [
+   28,
+   1,
+   63,
+   80
+  ],
+  "fig_w": 36,
+  "fig_h": 80,
+  "top": 1,
+  "feet": 80,
+  "left": 28,
+  "right": 16,
+  "cx": 44.2,
+  "occupancy": 0.206,
+  "opaque_px": 1336,
+  "colours": 13,
+  "low3bits": [
+   0,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.803,
+  "inner_dark_share": 0.159,
+  "hue_families": 3,
+  "max_steps_per_family": 3,
+  "top_colour_share": 0.343
+ },
+ {
+  "idx": 141,
+  "title": "Spr Pt Darach Caitlin",
+  "game": "Pt",
+  "role": "frontier",
+  "beta": false,
+  "name": "Darach Caitlin",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": true,
+  "bbox": [
+   17,
+   0,
+   65,
+   79
+  ],
+  "fig_w": 49,
+  "fig_h": 80,
+  "top": 0,
+  "feet": 79,
+  "left": 17,
+  "right": 14,
+  "cx": 41.0,
+  "occupancy": 0.374,
+  "opaque_px": 2392,
+  "colours": 23,
+  "low3bits": [
+   0,
+   2,
+   3,
+   4,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.673,
+  "inner_dark_share": 0.042,
+  "hue_families": 6,
+  "max_steps_per_family": 7,
+  "top_colour_share": 0.121
+ },
+ {
+  "idx": 142,
+  "title": "Spr Pt Palmer",
+  "game": "Pt",
+  "role": "frontier",
+  "beta": false,
+  "name": "Palmer",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": true,
+  "bbox": [
+   25,
+   0,
+   73,
+   79
+  ],
+  "fig_w": 49,
+  "fig_h": 80,
+  "top": 0,
+  "feet": 79,
+  "left": 25,
+  "right": 6,
+  "cx": 46.4,
+  "occupancy": 0.264,
+  "opaque_px": 1690,
+  "colours": 16,
+  "low3bits": [
+   0,
+   3,
+   6
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.736,
+  "inner_dark_share": 0.08,
+  "hue_families": 6,
+  "max_steps_per_family": 5,
+  "top_colour_share": 0.184
+ },
+ {
+  "idx": 143,
+  "title": "Spr Pt Thorton",
+  "game": "Pt",
+  "role": "frontier",
+  "beta": false,
+  "name": "Thorton",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": true,
+  "bbox": [
+   25,
+   8,
+   57,
+   77
+  ],
+  "fig_w": 33,
+  "fig_h": 70,
+  "top": 8,
+  "feet": 77,
+  "left": 25,
+  "right": 22,
+  "cx": 40.0,
+  "occupancy": 0.158,
+  "opaque_px": 1013,
+  "colours": 13,
+  "low3bits": [
+   0
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.69,
+  "inner_dark_share": 0.032,
+  "hue_families": 7,
+  "max_steps_per_family": 2,
+  "top_colour_share": 0.199
+ },
+ {
+  "idx": 144,
+  "title": "Pt Barry Back",
+  "game": "Pt",
+  "role": "back",
+  "beta": false,
+  "name": "Barry",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   16,
+   9,
+   62,
+   79
+  ],
+  "fig_w": 47,
+  "fig_h": 71,
+  "top": 9,
+  "feet": 79,
+  "left": 16,
+  "right": 17,
+  "cx": 37.8,
+  "occupancy": 0.294,
+  "opaque_px": 1883,
+  "colours": 13,
+  "low3bits": [
+   0
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.584,
+  "inner_dark_share": 0.06,
+  "hue_families": 5,
+  "max_steps_per_family": 5,
+  "top_colour_share": 0.189
+ },
+ {
+  "idx": 145,
+  "title": "Pt Dawn Back",
+  "game": "Pt",
+  "role": "back",
+  "beta": false,
+  "name": "Dawn",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   14,
+   9,
+   69,
+   79
+  ],
+  "fig_w": 56,
+  "fig_h": 71,
+  "top": 9,
+  "feet": 79,
+  "left": 14,
+  "right": 10,
+  "cx": 36.2,
+  "occupancy": 0.338,
+  "opaque_px": 2160,
+  "colours": 13,
+  "low3bits": [
+   0
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.492,
+  "inner_dark_share": 0.086,
+  "hue_families": 5,
+  "max_steps_per_family": 3,
+  "top_colour_share": 0.178
+ },
+ {
+  "idx": 146,
+  "title": "Pt Lucas Back",
+  "game": "Pt",
+  "role": "back",
+  "beta": false,
+  "name": "Lucas",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   16,
+   13,
+   63,
+   79
+  ],
+  "fig_w": 48,
+  "fig_h": 67,
+  "top": 13,
+  "feet": 79,
+  "left": 16,
+  "right": 16,
+  "cx": 36.5,
+  "occupancy": 0.322,
+  "opaque_px": 2060,
+  "colours": 13,
+  "low3bits": [
+   0
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.524,
+  "inner_dark_share": 0.058,
+  "hue_families": 4,
+  "max_steps_per_family": 4,
+  "top_colour_share": 0.143
+ },
+ {
+  "idx": 147,
+  "title": "Spr DP Aaron",
+  "game": "DP",
+  "role": "elite4",
+  "beta": false,
+  "name": "Aaron",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   14,
+   0,
+   69,
+   78
+  ],
+  "fig_w": 56,
+  "fig_h": 79,
+  "top": 0,
+  "feet": 78,
+  "left": 14,
+  "right": 10,
+  "cx": 40.4,
+  "occupancy": 0.189,
+  "opaque_px": 1208,
+  "colours": 14,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.752,
+  "inner_dark_share": 0.022,
+  "hue_families": 3,
+  "max_steps_per_family": 6,
+  "top_colour_share": 0.214
+ },
+ {
+  "idx": 148,
+  "title": "Spr DP Ace Trainer F 1",
+  "game": "DP",
+  "role": "class",
+  "beta": false,
+  "name": "Ace Trainer F 1",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   22,
+   6,
+   60,
+   78
+  ],
+  "fig_w": 39,
+  "fig_h": 73,
+  "top": 6,
+  "feet": 78,
+  "left": 22,
+  "right": 19,
+  "cx": 40.9,
+  "occupancy": 0.192,
+  "opaque_px": 1230,
+  "colours": 14,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.74,
+  "inner_dark_share": 0.04,
+  "hue_families": 6,
+  "max_steps_per_family": 5,
+  "top_colour_share": 0.221
+ },
+ {
+  "idx": 149,
+  "title": "Spr DP Ace Trainer M 1",
+  "game": "DP",
+  "role": "class",
+  "beta": false,
+  "name": "Ace Trainer M 1",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   24,
+   4,
+   55,
+   78
+  ],
+  "fig_w": 32,
+  "fig_h": 75,
+  "top": 4,
+  "feet": 78,
+  "left": 24,
+  "right": 24,
+  "cx": 39.3,
+  "occupancy": 0.188,
+  "opaque_px": 1205,
+  "colours": 14,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.77,
+  "inner_dark_share": 0.058,
+  "hue_families": 6,
+  "max_steps_per_family": 5,
+  "top_colour_share": 0.222
+ },
+ {
+  "idx": 150,
+  "title": "Spr DP Beauty",
+  "game": "DP",
+  "role": "class",
+  "beta": false,
+  "name": "Beauty",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   19,
+   7,
+   59,
+   78
+  ],
+  "fig_w": 41,
+  "fig_h": 72,
+  "top": 7,
+  "feet": 78,
+  "left": 19,
+  "right": 20,
+  "cx": 38.3,
+  "occupancy": 0.208,
+  "opaque_px": 1333,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.401,
+  "inner_dark_share": 0.033,
+  "hue_families": 6,
+  "max_steps_per_family": 6,
+  "top_colour_share": 0.131
+ },
+ {
+  "idx": 151,
+  "title": "Spr DP Belle and Pa",
+  "game": "DP",
+  "role": "class",
+  "beta": false,
+  "name": "Belle and Pa",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   8,
+   3,
+   73,
+   78
+  ],
+  "fig_w": 66,
+  "fig_h": 76,
+  "top": 3,
+  "feet": 78,
+  "left": 8,
+  "right": 6,
+  "cx": 37.2,
+  "occupancy": 0.416,
+  "opaque_px": 2662,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.466,
+  "inner_dark_share": 0.078,
+  "hue_families": 5,
+  "max_steps_per_family": 7,
+  "top_colour_share": 0.151
+ },
+ {
+  "idx": 152,
+  "title": "Spr DP Black Belt",
+  "game": "DP",
+  "role": "class",
+  "beta": false,
+  "name": "Black Belt",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   13,
+   11,
+   69,
+   78
+  ],
+  "fig_w": 57,
+  "fig_h": 68,
+  "top": 11,
+  "feet": 78,
+  "left": 13,
+  "right": 10,
+  "cx": 39.6,
+  "occupancy": 0.294,
+  "opaque_px": 1879,
+  "colours": 13,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.495,
+  "inner_dark_share": 0.052,
+  "hue_families": 4,
+  "max_steps_per_family": 4,
+  "top_colour_share": 0.219
+ },
+ {
+  "idx": 153,
+  "title": "Spr DP Bug Catcher",
+  "game": "DP",
+  "role": "class",
+  "beta": false,
+  "name": "Bug Catcher",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   14,
+   12,
+   66,
+   77
+  ],
+  "fig_w": 53,
+  "fig_h": 66,
+  "top": 12,
+  "feet": 77,
+  "left": 14,
+  "right": 13,
+  "cx": 39.8,
+  "occupancy": 0.217,
+  "opaque_px": 1391,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.54,
+  "inner_dark_share": 0.037,
+  "hue_families": 6,
+  "max_steps_per_family": 4,
+  "top_colour_share": 0.188
+ },
+ {
+  "idx": 154,
+  "title": "Spr DP Byron",
+  "game": "DP",
+  "role": "leader",
+  "beta": false,
+  "name": "Byron",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   22,
+   1,
+   61,
+   79
+  ],
+  "fig_w": 40,
+  "fig_h": 79,
+  "top": 1,
+  "feet": 79,
+  "left": 22,
+  "right": 18,
+  "cx": 41.3,
+  "occupancy": 0.325,
+  "opaque_px": 2081,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.721,
+  "inner_dark_share": 0.11,
+  "hue_families": 4,
+  "max_steps_per_family": 5,
+  "top_colour_share": 0.177
+ },
+ {
+  "idx": 155,
+  "title": "Spr DP Candice",
+  "game": "DP",
+  "role": "leader",
+  "beta": false,
+  "name": "Candice",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   21,
+   1,
+   64,
+   78
+  ],
+  "fig_w": 44,
+  "fig_h": 78,
+  "top": 1,
+  "feet": 78,
+  "left": 21,
+  "right": 15,
+  "cx": 41.6,
+  "occupancy": 0.233,
+  "opaque_px": 1490,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.494,
+  "inner_dark_share": 0.058,
+  "hue_families": 4,
+  "max_steps_per_family": 5,
+  "top_colour_share": 0.161
+ },
+ {
+  "idx": 156,
+  "title": "Spr DP Crasher Wake",
+  "game": "DP",
+  "role": "leader",
+  "beta": false,
+  "name": "Crasher Wake",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   4,
+   1,
+   76,
+   79
+  ],
+  "fig_w": 73,
+  "fig_h": 79,
+  "top": 1,
+  "feet": 79,
+  "left": 4,
+  "right": 3,
+  "cx": 39.8,
+  "occupancy": 0.368,
+  "opaque_px": 2355,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.734,
+  "inner_dark_share": 0.003,
+  "hue_families": 5,
+  "max_steps_per_family": 6,
+  "top_colour_share": 0.194
+ },
+ {
+  "idx": 157,
+  "title": "Spr DP Double Team",
+  "game": "DP",
+  "role": "class",
+  "beta": false,
+  "name": "Double Team",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   11,
+   4,
+   74,
+   78
+  ],
+  "fig_w": 64,
+  "fig_h": 75,
+  "top": 4,
+  "feet": 78,
+  "left": 11,
+  "right": 5,
+  "cx": 40.6,
+  "occupancy": 0.384,
+  "opaque_px": 2455,
+  "colours": 14,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.71,
+  "inner_dark_share": 0.067,
+  "hue_families": 6,
+  "max_steps_per_family": 5,
+  "top_colour_share": 0.229
+ },
+ {
+  "idx": 158,
+  "title": "Spr DP Fantina",
+  "game": "DP",
+  "role": "leader",
+  "beta": false,
+  "name": "Fantina",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   7,
+   0,
+   71,
+   79
+  ],
+  "fig_w": 65,
+  "fig_h": 80,
+  "top": 0,
+  "feet": 79,
+  "left": 7,
+  "right": 8,
+  "cx": 41.4,
+  "occupancy": 0.41,
+  "opaque_px": 2623,
+  "colours": 14,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.48,
+  "inner_dark_share": 0.012,
+  "hue_families": 5,
+  "max_steps_per_family": 4,
+  "top_colour_share": 0.419
+ },
+ {
+  "idx": 159,
+  "title": "Spr DP Galactic Grunt F",
+  "game": "DP",
+  "role": "villain",
+  "beta": false,
+  "name": "Galactic Grunt F",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   10,
+   11,
+   66,
+   78
+  ],
+  "fig_w": 57,
+  "fig_h": 68,
+  "top": 11,
+  "feet": 78,
+  "left": 10,
+  "right": 13,
+  "cx": 36.9,
+  "occupancy": 0.184,
+  "opaque_px": 1176,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.641,
+  "inner_dark_share": 0.021,
+  "hue_families": 5,
+  "max_steps_per_family": 4,
+  "top_colour_share": 0.193
+ },
+ {
+  "idx": 160,
+  "title": "Spr DP Galactic Grunt M",
+  "game": "DP",
+  "role": "villain",
+  "beta": false,
+  "name": "Galactic Grunt M",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   20,
+   6,
+   56,
+   78
+  ],
+  "fig_w": 37,
+  "fig_h": 73,
+  "top": 6,
+  "feet": 78,
+  "left": 20,
+  "right": 23,
+  "cx": 36.2,
+  "occupancy": 0.189,
+  "opaque_px": 1212,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.642,
+  "inner_dark_share": 0.035,
+  "hue_families": 5,
+  "max_steps_per_family": 4,
+  "top_colour_share": 0.177
+ },
+ {
+  "idx": 161,
+  "title": "Spr DP Gentleman",
+  "game": "DP",
+  "role": "class",
+  "beta": false,
+  "name": "Gentleman",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   11,
+   4,
+   69,
+   78
+  ],
+  "fig_w": 59,
+  "fig_h": 75,
+  "top": 4,
+  "feet": 78,
+  "left": 11,
+  "right": 10,
+  "cx": 40.7,
+  "occupancy": 0.295,
+  "opaque_px": 1889,
+  "colours": 14,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.646,
+  "inner_dark_share": 0.045,
+  "hue_families": 3,
+  "max_steps_per_family": 7,
+  "top_colour_share": 0.141
+ },
+ {
+  "idx": 162,
+  "title": "Spr DP Interviewers",
+  "game": "DP",
+  "role": "class",
+  "beta": false,
+  "name": "Interviewers",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   6,
+   8,
+   76,
+   78
+  ],
+  "fig_w": 71,
+  "fig_h": 71,
+  "top": 8,
+  "feet": 78,
+  "left": 6,
+  "right": 3,
+  "cx": 46.2,
+  "occupancy": 0.393,
+  "opaque_px": 2514,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.525,
+  "inner_dark_share": 0.076,
+  "hue_families": 5,
+  "max_steps_per_family": 4,
+  "top_colour_share": 0.17
+ },
+ {
+  "idx": 163,
+  "title": "Spr DP Jupiter",
+  "game": "DP",
+  "role": "villain",
+  "beta": false,
+  "name": "Jupiter",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   22,
+   1,
+   59,
+   78
+  ],
+  "fig_w": 38,
+  "fig_h": 78,
+  "top": 1,
+  "feet": 78,
+  "left": 22,
+  "right": 20,
+  "cx": 42.4,
+  "occupancy": 0.185,
+  "opaque_px": 1186,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.631,
+  "inner_dark_share": 0.099,
+  "hue_families": 4,
+  "max_steps_per_family": 4,
+  "top_colour_share": 0.217
+ },
+ {
+  "idx": 164,
+  "title": "Spr DP Lass",
+  "game": "DP",
+  "role": "class",
+  "beta": false,
+  "name": "Lass",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   18,
+   14,
+   55,
+   78
+  ],
+  "fig_w": 38,
+  "fig_h": 65,
+  "top": 14,
+  "feet": 78,
+  "left": 18,
+  "right": 24,
+  "cx": 39.2,
+  "occupancy": 0.156,
+  "opaque_px": 998,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.507,
+  "inner_dark_share": 0.05,
+  "hue_families": 5,
+  "max_steps_per_family": 6,
+  "top_colour_share": 0.161
+ },
+ {
+  "idx": 165,
+  "title": "Spr DP Mars",
+  "game": "DP",
+  "role": "villain",
+  "beta": false,
+  "name": "Mars",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   19,
+   1,
+   59,
+   78
+  ],
+  "fig_w": 41,
+  "fig_h": 78,
+  "top": 1,
+  "feet": 78,
+  "left": 19,
+  "right": 20,
+  "cx": 43.5,
+  "occupancy": 0.182,
+  "opaque_px": 1164,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.713,
+  "inner_dark_share": 0.102,
+  "hue_families": 3,
+  "max_steps_per_family": 5,
+  "top_colour_share": 0.253
+ },
+ {
+  "idx": 166,
+  "title": "Spr DP Maylene",
+  "game": "DP",
+  "role": "leader",
+  "beta": false,
+  "name": "Maylene",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   19,
+   19,
+   66,
+   78
+  ],
+  "fig_w": 48,
+  "fig_h": 60,
+  "top": 19,
+  "feet": 78,
+  "left": 19,
+  "right": 13,
+  "cx": 41.2,
+  "occupancy": 0.162,
+  "opaque_px": 1037,
+  "colours": 14,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.627,
+  "inner_dark_share": 0.016,
+  "hue_families": 4,
+  "max_steps_per_family": 4,
+  "top_colour_share": 0.176
+ },
+ {
+  "idx": 167,
+  "title": "Spr DP Rowan",
+  "game": "DP",
+  "role": "special",
+  "beta": false,
+  "name": "Rowan",
+  "canvas": [
+   64,
+   123
+  ],
+  "animated": false,
+  "bbox": [
+   0,
+   0,
+   63,
+   122
+  ],
+  "fig_w": 64,
+  "fig_h": 123,
+  "top": 0,
+  "feet": 122,
+  "left": 0,
+  "right": 0,
+  "cx": 33.6,
+  "occupancy": 0.61,
+  "opaque_px": 4801,
+  "colours": 16,
+  "low3bits": [
+   0,
+   4,
+   6
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.826,
+  "inner_dark_share": 0.024,
+  "hue_families": 5,
+  "max_steps_per_family": 4,
+  "top_colour_share": 0.173
+ },
+ {
+  "idx": 168,
+  "title": "Spr DP Saturn",
+  "game": "DP",
+  "role": "villain",
+  "beta": false,
+  "name": "Saturn",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   19,
+   1,
+   61,
+   78
+  ],
+  "fig_w": 43,
+  "fig_h": 78,
+  "top": 1,
+  "feet": 78,
+  "left": 19,
+  "right": 18,
+  "cx": 40.6,
+  "occupancy": 0.217,
+  "opaque_px": 1386,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.729,
+  "inner_dark_share": 0.024,
+  "hue_families": 4,
+  "max_steps_per_family": 4,
+  "top_colour_share": 0.208
+ },
+ {
+  "idx": 169,
+  "title": "Spr DP School Kid F",
+  "game": "DP",
+  "role": "class",
+  "beta": false,
+  "name": "School Kid F",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   28,
+   25,
+   54,
+   78
+  ],
+  "fig_w": 27,
+  "fig_h": 54,
+  "top": 25,
+  "feet": 78,
+  "left": 28,
+  "right": 25,
+  "cx": 39.8,
+  "occupancy": 0.127,
+  "opaque_px": 811,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.717,
+  "inner_dark_share": 0.079,
+  "hue_families": 6,
+  "max_steps_per_family": 5,
+  "top_colour_share": 0.229
+ },
+ {
+  "idx": 170,
+  "title": "Spr DP School Kid M",
+  "game": "DP",
+  "role": "class",
+  "beta": false,
+  "name": "School Kid M",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   25,
+   24,
+   54,
+   78
+  ],
+  "fig_w": 30,
+  "fig_h": 55,
+  "top": 24,
+  "feet": 78,
+  "left": 25,
+  "right": 25,
+  "cx": 39.4,
+  "occupancy": 0.125,
+  "opaque_px": 799,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.723,
+  "inner_dark_share": 0.077,
+  "hue_families": 4,
+  "max_steps_per_family": 7,
+  "top_colour_share": 0.232
+ },
+ {
+  "idx": 171,
+  "title": "Spr DP Skier F",
+  "game": "DP",
+  "role": "class",
+  "beta": false,
+  "name": "Skier F",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   7,
+   7,
+   77,
+   78
+  ],
+  "fig_w": 71,
+  "fig_h": 72,
+  "top": 7,
+  "feet": 78,
+  "left": 7,
+  "right": 2,
+  "cx": 40.6,
+  "occupancy": 0.262,
+  "opaque_px": 1675,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.56,
+  "inner_dark_share": 0.109,
+  "hue_families": 5,
+  "max_steps_per_family": 4,
+  "top_colour_share": 0.21
+ },
+ {
+  "idx": 172,
+  "title": "Spr DP Skier M",
+  "game": "DP",
+  "role": "class",
+  "beta": false,
+  "name": "Skier M",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   5,
+   12,
+   78,
+   78
+  ],
+  "fig_w": 74,
+  "fig_h": 67,
+  "top": 12,
+  "feet": 78,
+  "left": 5,
+  "right": 1,
+  "cx": 38.1,
+  "occupancy": 0.28,
+  "opaque_px": 1793,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.684,
+  "inner_dark_share": 0.114,
+  "hue_families": 3,
+  "max_steps_per_family": 6,
+  "top_colour_share": 0.239
+ },
+ {
+  "idx": 173,
+  "title": "Spr DP Swimmer F",
+  "game": "DP",
+  "role": "class",
+  "beta": false,
+  "name": "Swimmer F",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   24,
+   10,
+   55,
+   78
+  ],
+  "fig_w": 32,
+  "fig_h": 69,
+  "top": 10,
+  "feet": 78,
+  "left": 24,
+  "right": 24,
+  "cx": 38.6,
+  "occupancy": 0.159,
+  "opaque_px": 1018,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.308,
+  "inner_dark_share": 0.037,
+  "hue_families": 5,
+  "max_steps_per_family": 6,
+  "top_colour_share": 0.204
+ },
+ {
+  "idx": 174,
+  "title": "Spr DP Swimmer M JP",
+  "game": "DP",
+  "role": "class",
+  "beta": false,
+  "name": "Swimmer M JP",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   27,
+   18,
+   59,
+   78
+  ],
+  "fig_w": 33,
+  "fig_h": 61,
+  "top": 18,
+  "feet": 78,
+  "left": 27,
+  "right": 20,
+  "cx": 42.4,
+  "occupancy": 0.158,
+  "opaque_px": 1008,
+  "colours": 12,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   16,
+   16
+  ],
+  "outline_share": 0.632,
+  "inner_dark_share": 0.064,
+  "hue_families": 4,
+  "max_steps_per_family": 4,
+  "top_colour_share": 0.238
+ },
+ {
+  "idx": 175,
+  "title": "Spr DP Swimmer M",
+  "game": "DP",
+  "role": "class",
+  "beta": false,
+  "name": "Swimmer M",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   27,
+   18,
+   59,
+   78
+  ],
+  "fig_w": 33,
+  "fig_h": 61,
+  "top": 18,
+  "feet": 78,
+  "left": 27,
+  "right": 20,
+  "cx": 42.4,
+  "occupancy": 0.158,
+  "opaque_px": 1008,
+  "colours": 21,
+  "low3bits": [
+   0
+  ],
+  "darkest_rgb": [
+   0,
+   8,
+   8
+  ],
+  "outline_share": 0.632,
+  "inner_dark_share": 0.066,
+  "hue_families": 4,
+  "max_steps_per_family": 7,
+  "top_colour_share": 0.21
+ },
+ {
+  "idx": 176,
+  "title": "Spr DP Twins",
+  "game": "DP",
+  "role": "class",
+  "beta": false,
+  "name": "Twins",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   12,
+   31,
+   66,
+   78
+  ],
+  "fig_w": 55,
+  "fig_h": 48,
+  "top": 31,
+  "feet": 78,
+  "left": 12,
+  "right": 13,
+  "cx": 39.5,
+  "occupancy": 0.206,
+  "opaque_px": 1320,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.509,
+  "inner_dark_share": 0.038,
+  "hue_families": 6,
+  "max_steps_per_family": 7,
+  "top_colour_share": 0.175
+ },
+ {
+  "idx": 177,
+  "title": "Spr DP Volkner",
+  "game": "DP",
+  "role": "leader",
+  "beta": false,
+  "name": "Volkner",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   14,
+   1,
+   51,
+   78
+  ],
+  "fig_w": 38,
+  "fig_h": 78,
+  "top": 1,
+  "feet": 78,
+  "left": 14,
+  "right": 28,
+  "cx": 37.7,
+  "occupancy": 0.203,
+  "opaque_px": 1301,
+  "colours": 14,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.727,
+  "inner_dark_share": 0.061,
+  "hue_families": 4,
+  "max_steps_per_family": 6,
+  "top_colour_share": 0.203
+ },
+ {
+  "idx": 178,
+  "title": "Spr DP Young Couple",
+  "game": "DP",
+  "role": "class",
+  "beta": false,
+  "name": "Young Couple",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   13,
+   6,
+   66,
+   78
+  ],
+  "fig_w": 54,
+  "fig_h": 73,
+  "top": 6,
+  "feet": 78,
+  "left": 13,
+  "right": 13,
+  "cx": 35.4,
+  "occupancy": 0.276,
+  "opaque_px": 1767,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.455,
+  "inner_dark_share": 0.087,
+  "hue_families": 5,
+  "max_steps_per_family": 6,
+  "top_colour_share": 0.15
+ },
+ {
+  "idx": 179,
+  "title": "Spr DP Youngster",
+  "game": "DP",
+  "role": "class",
+  "beta": false,
+  "name": "Youngster",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   20,
+   25,
+   60,
+   79
+  ],
+  "fig_w": 41,
+  "fig_h": 55,
+  "top": 25,
+  "feet": 79,
+  "left": 20,
+  "right": 19,
+  "cx": 37.6,
+  "occupancy": 0.132,
+  "opaque_px": 843,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.675,
+  "inner_dark_share": 0.033,
+  "hue_families": 5,
+  "max_steps_per_family": 4,
+  "top_colour_share": 0.206
+ },
+ {
+  "idx": 180,
+  "title": "Spr Pt Aaron",
+  "game": "Pt",
+  "role": "elite4",
+  "beta": false,
+  "name": "Aaron",
+  "canvas": [
+   80,
+   88
+  ],
+  "animated": true,
+  "bbox": [
+   13,
+   1,
+   67,
+   51
+  ],
+  "fig_w": 55,
+  "fig_h": 51,
+  "top": 1,
+  "feet": 51,
+  "left": 13,
+  "right": 12,
+  "cx": 39.1,
+  "occupancy": 0.118,
+  "opaque_px": 834,
+  "colours": 14,
+  "low3bits": [
+   0
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.576,
+  "inner_dark_share": 0.041,
+  "hue_families": 3,
+  "max_steps_per_family": 6,
+  "top_colour_share": 0.173
+ },
+ {
+  "idx": 181,
+  "title": "Spr Pt Barry",
+  "game": "Pt",
+  "role": "rival",
+  "beta": false,
+  "name": "Barry",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": true,
+  "bbox": [
+   23,
+   12,
+   63,
+   78
+  ],
+  "fig_w": 41,
+  "fig_h": 67,
+  "top": 12,
+  "feet": 78,
+  "left": 23,
+  "right": 16,
+  "cx": 42.9,
+  "occupancy": 0.196,
+  "opaque_px": 1254,
+  "colours": 15,
+  "low3bits": [
+   0
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.692,
+  "inner_dark_share": 0.021,
+  "hue_families": 6,
+  "max_steps_per_family": 5,
+  "top_colour_share": 0.163
+ },
+ {
+  "idx": 182,
+  "title": "Spr Pt Bertha",
+  "game": "Pt",
+  "role": "elite4",
+  "beta": false,
+  "name": "Bertha",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": true,
+  "bbox": [
+   18,
+   14,
+   58,
+   77
+  ],
+  "fig_w": 41,
+  "fig_h": 64,
+  "top": 14,
+  "feet": 77,
+  "left": 18,
+  "right": 21,
+  "cx": 40.2,
+  "occupancy": 0.191,
+  "opaque_px": 1224,
+  "colours": 14,
+  "low3bits": [
+   0
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.502,
+  "inner_dark_share": 0.038,
+  "hue_families": 3,
+  "max_steps_per_family": 6,
+  "top_colour_share": 0.195
+ },
+ {
+  "idx": 183,
+  "title": "Spr Pt Buck",
+  "game": "Pt",
+  "role": "special",
+  "beta": false,
+  "name": "Buck",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": true,
+  "bbox": [
+   35,
+   6,
+   67,
+   79
+  ],
+  "fig_w": 33,
+  "fig_h": 74,
+  "top": 6,
+  "feet": 79,
+  "left": 35,
+  "right": 12,
+  "cx": 47.9,
+  "occupancy": 0.17,
+  "opaque_px": 1089,
+  "colours": 12,
+  "low3bits": [
+   0
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.569,
+  "inner_dark_share": 0.05,
+  "hue_families": 5,
+  "max_steps_per_family": 3,
+  "top_colour_share": 0.234
+ },
+ {
+  "idx": 184,
+  "title": "Spr Pt Byron",
+  "game": "Pt",
+  "role": "leader",
+  "beta": false,
+  "name": "Byron",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": true,
+  "bbox": [
+   22,
+   1,
+   61,
+   79
+  ],
+  "fig_w": 40,
+  "fig_h": 79,
+  "top": 1,
+  "feet": 79,
+  "left": 22,
+  "right": 18,
+  "cx": 41.5,
+  "occupancy": 0.325,
+  "opaque_px": 2082,
+  "colours": 15,
+  "low3bits": [
+   0
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.715,
+  "inner_dark_share": 0.111,
+  "hue_families": 3,
+  "max_steps_per_family": 5,
+  "top_colour_share": 0.177
+ },
+ {
+  "idx": 185,
+  "title": "Spr Pt Candice",
+  "game": "Pt",
+  "role": "leader",
+  "beta": false,
+  "name": "Candice",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": true,
+  "bbox": [
+   14,
+   20,
+   55,
+   79
+  ],
+  "fig_w": 42,
+  "fig_h": 60,
+  "top": 20,
+  "feet": 79,
+  "left": 14,
+  "right": 24,
+  "cx": 36.3,
+  "occupancy": 0.17,
+  "opaque_px": 1085,
+  "colours": 15,
+  "low3bits": [
+   0
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.691,
+  "inner_dark_share": 0.075,
+  "hue_families": 4,
+  "max_steps_per_family": 5,
+  "top_colour_share": 0.206
+ },
+ {
+  "idx": 186,
+  "title": "Spr Pt Charon",
+  "game": "Pt",
+  "role": "villain",
+  "beta": false,
+  "name": "Charon",
+  "canvas": [
+   128,
+   128
+  ],
+  "animated": false,
+  "bbox": [
+   32,
+   15,
+   95,
+   111
+  ],
+  "fig_w": 64,
+  "fig_h": 97,
+  "top": 15,
+  "feet": 111,
+  "left": 32,
+  "right": 32,
+  "cx": 65.3,
+  "occupancy": 0.183,
+  "opaque_px": 2998,
+  "colours": 14,
+  "low3bits": [
+   0,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.779,
+  "inner_dark_share": 0.111,
+  "hue_families": 6,
+  "max_steps_per_family": 3,
+  "top_colour_share": 0.393
+ },
+ {
+  "idx": 187,
+  "title": "Spr Pt Cheryl",
+  "game": "Pt",
+  "role": "special",
+  "beta": false,
+  "name": "Cheryl",
+  "canvas": [
+   80,
+   81
+  ],
+  "animated": true,
+  "bbox": [
+   21,
+   1,
+   49,
+   80
+  ],
+  "fig_w": 29,
+  "fig_h": 80,
+  "top": 1,
+  "feet": 80,
+  "left": 21,
+  "right": 30,
+  "cx": 34.4,
+  "occupancy": 0.231,
+  "opaque_px": 1498,
+  "colours": 13,
+  "low3bits": [
+   0
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.531,
+  "inner_dark_share": 0.008,
+  "hue_families": 6,
+  "max_steps_per_family": 3,
+  "top_colour_share": 0.312
+ },
+ {
+  "idx": 188,
+  "title": "Spr Pt Crasher Wake",
+  "game": "Pt",
+  "role": "leader",
+  "beta": false,
+  "name": "Crasher Wake",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": true,
+  "bbox": [
+   13,
+   5,
+   63,
+   79
+  ],
+  "fig_w": 51,
+  "fig_h": 75,
+  "top": 5,
+  "feet": 79,
+  "left": 13,
+  "right": 16,
+  "cx": 38.4,
+  "occupancy": 0.355,
+  "opaque_px": 2274,
+  "colours": 13,
+  "low3bits": [
+   0
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.662,
+  "inner_dark_share": 0.013,
+  "hue_families": 5,
+  "max_steps_per_family": 5,
+  "top_colour_share": 0.236
+ },
+ {
+  "idx": 189,
+  "title": "Spr Pt Cynthia",
+  "game": "Pt",
+  "role": "champion",
+  "beta": false,
+  "name": "Cynthia",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": true,
+  "bbox": [
+   21,
+   0,
+   71,
+   79
+  ],
+  "fig_w": 51,
+  "fig_h": 80,
+  "top": 0,
+  "feet": 79,
+  "left": 21,
+  "right": 8,
+  "cx": 43.8,
+  "occupancy": 0.301,
+  "opaque_px": 1924,
+  "colours": 13,
+  "low3bits": [
+   0
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.678,
+  "inner_dark_share": 0.291,
+  "hue_families": 2,
+  "max_steps_per_family": 6,
+  "top_colour_share": 0.348
+ },
+ {
+  "idx": 190,
+  "title": "Spr Pt Cyrus",
+  "game": "Pt",
+  "role": "villain",
+  "beta": false,
+  "name": "Cyrus",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": true,
+  "bbox": [
+   22,
+   0,
+   52,
+   79
+  ],
+  "fig_w": 31,
+  "fig_h": 80,
+  "top": 0,
+  "feet": 79,
+  "left": 22,
+  "right": 27,
+  "cx": 36.7,
+  "occupancy": 0.228,
+  "opaque_px": 1458,
+  "colours": 14,
+  "low3bits": [
+   0
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.766,
+  "inner_dark_share": 0.038,
+  "hue_families": 3,
+  "max_steps_per_family": 4,
+  "top_colour_share": 0.335
+ },
+ {
+  "idx": 191,
+  "title": "Spr Pt Dawn",
+  "game": "Pt",
+  "role": "protagonist",
+  "beta": false,
+  "name": "Dawn",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   24,
+   13,
+   51,
+   78
+  ],
+  "fig_w": 28,
+  "fig_h": 66,
+  "top": 13,
+  "feet": 78,
+  "left": 24,
+  "right": 28,
+  "cx": 37.8,
+  "occupancy": 0.163,
+  "opaque_px": 1043,
+  "colours": 14,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.464,
+  "inner_dark_share": 0.046,
+  "hue_families": 4,
+  "max_steps_per_family": 3,
+  "top_colour_share": 0.17
+ },
+ {
+  "idx": 192,
+  "title": "Spr Pt Fantina",
+  "game": "Pt",
+  "role": "leader",
+  "beta": false,
+  "name": "Fantina",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": true,
+  "bbox": [
+   2,
+   4,
+   64,
+   78
+  ],
+  "fig_w": 63,
+  "fig_h": 75,
+  "top": 4,
+  "feet": 78,
+  "left": 2,
+  "right": 15,
+  "cx": 30.6,
+  "occupancy": 0.385,
+  "opaque_px": 2461,
+  "colours": 14,
+  "low3bits": [
+   0
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.5,
+  "inner_dark_share": 0.009,
+  "hue_families": 5,
+  "max_steps_per_family": 4,
+  "top_colour_share": 0.432
+ },
+ {
+  "idx": 193,
+  "title": "Spr Pt Flint",
+  "game": "Pt",
+  "role": "elite4",
+  "beta": false,
+  "name": "Flint",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": true,
+  "bbox": [
+   18,
+   13,
+   51,
+   78
+  ],
+  "fig_w": 34,
+  "fig_h": 66,
+  "top": 13,
+  "feet": 78,
+  "left": 18,
+  "right": 28,
+  "cx": 33.9,
+  "occupancy": 0.218,
+  "opaque_px": 1395,
+  "colours": 14,
+  "low3bits": [
+   0
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.615,
+  "inner_dark_share": 0.029,
+  "hue_families": 5,
+  "max_steps_per_family": 4,
+  "top_colour_share": 0.219
+ },
+ {
+  "idx": 194,
+  "title": "Spr Pt Gardenia",
+  "game": "Pt",
+  "role": "leader",
+  "beta": false,
+  "name": "Gardenia",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": true,
+  "bbox": [
+   27,
+   5,
+   56,
+   78
+  ],
+  "fig_w": 30,
+  "fig_h": 74,
+  "top": 5,
+  "feet": 78,
+  "left": 27,
+  "right": 23,
+  "cx": 39.8,
+  "occupancy": 0.205,
+  "opaque_px": 1311,
+  "colours": 13,
+  "low3bits": [
+   0
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.58,
+  "inner_dark_share": 0.096,
+  "hue_families": 3,
+  "max_steps_per_family": 6,
+  "top_colour_share": 0.198
+ },
+ {
+  "idx": 195,
+  "title": "Spr Pt Looker",
+  "game": "Pt",
+  "role": "special",
+  "beta": false,
+  "name": "Looker",
+  "canvas": [
+   128,
+   128
+  ],
+  "animated": false,
+  "bbox": [
+   32,
+   1,
+   95,
+   126
+  ],
+  "fig_w": 64,
+  "fig_h": 126,
+  "top": 1,
+  "feet": 126,
+  "left": 32,
+  "right": 32,
+  "cx": 62.1,
+  "occupancy": 0.257,
+  "opaque_px": 4210,
+  "colours": 15,
+  "low3bits": [
+   0
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.911,
+  "inner_dark_share": 0.079,
+  "hue_families": 7,
+  "max_steps_per_family": 4,
+  "top_colour_share": 0.204
+ },
+ {
+  "idx": 196,
+  "title": "Spr Pt Lucas",
+  "game": "Pt",
+  "role": "protagonist",
+  "beta": false,
+  "name": "Lucas",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   25,
+   13,
+   60,
+   78
+  ],
+  "fig_w": 36,
+  "fig_h": 66,
+  "top": 13,
+  "feet": 78,
+  "left": 25,
+  "right": 19,
+  "cx": 40.2,
+  "occupancy": 0.175,
+  "opaque_px": 1117,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.771,
+  "inner_dark_share": 0.066,
+  "hue_families": 4,
+  "max_steps_per_family": 4,
+  "top_colour_share": 0.259
+ },
+ {
+  "idx": 197,
+  "title": "Spr Pt Lucian",
+  "game": "Pt",
+  "role": "elite4",
+  "beta": false,
+  "name": "Lucian",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": true,
+  "bbox": [
+   31,
+   0,
+   51,
+   78
+  ],
+  "fig_w": 21,
+  "fig_h": 79,
+  "top": 0,
+  "feet": 78,
+  "left": 31,
+  "right": 28,
+  "cx": 39.6,
+  "occupancy": 0.165,
+  "opaque_px": 1053,
+  "colours": 13,
+  "low3bits": [
+   0
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.771,
+  "inner_dark_share": 0.054,
+  "hue_families": 3,
+  "max_steps_per_family": 4,
+  "top_colour_share": 0.236
+ },
+ {
+  "idx": 198,
+  "title": "Spr Pt Maid",
+  "game": "Pt",
+  "role": "class",
+  "beta": false,
+  "name": "Maid",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   27,
+   6,
+   56,
+   72
+  ],
+  "fig_w": 30,
+  "fig_h": 67,
+  "top": 6,
+  "feet": 72,
+  "left": 27,
+  "right": 23,
+  "cx": 39.7,
+  "occupancy": 0.168,
+  "opaque_px": 1072,
+  "colours": 14,
+  "low3bits": [
+   0
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.56,
+  "inner_dark_share": 0.081,
+  "hue_families": 5,
+  "max_steps_per_family": 3,
+  "top_colour_share": 0.152
+ },
+ {
+  "idx": 199,
+  "title": "Spr Pt Marley",
+  "game": "Pt",
+  "role": "special",
+  "beta": false,
+  "name": "Marley",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": true,
+  "bbox": [
+   26,
+   2,
+   56,
+   78
+  ],
+  "fig_w": 31,
+  "fig_h": 77,
+  "top": 2,
+  "feet": 78,
+  "left": 26,
+  "right": 23,
+  "cx": 40.9,
+  "occupancy": 0.165,
+  "opaque_px": 1054,
+  "colours": 11,
+  "low3bits": [
+   0
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.73,
+  "inner_dark_share": 0.034,
+  "hue_families": 4,
+  "max_steps_per_family": 2,
+  "top_colour_share": 0.213
+ },
+ {
+  "idx": 200,
+  "title": "Spr Pt Maylene",
+  "game": "Pt",
+  "role": "leader",
+  "beta": false,
+  "name": "Maylene",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": true,
+  "bbox": [
+   21,
+   6,
+   47,
+   78
+  ],
+  "fig_w": 27,
+  "fig_h": 73,
+  "top": 6,
+  "feet": 78,
+  "left": 21,
+  "right": 32,
+  "cx": 33.0,
+  "occupancy": 0.16,
+  "opaque_px": 1025,
+  "colours": 14,
+  "low3bits": [
+   0
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.751,
+  "inner_dark_share": 0.029,
+  "hue_families": 4,
+  "max_steps_per_family": 4,
+  "top_colour_share": 0.21
+ },
+ {
+  "idx": 201,
+  "title": "Spr Pt Mira",
+  "game": "Pt",
+  "role": "special",
+  "beta": false,
+  "name": "Mira",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": true,
+  "bbox": [
+   21,
+   11,
+   64,
+   76
+  ],
+  "fig_w": 44,
+  "fig_h": 66,
+  "top": 11,
+  "feet": 76,
+  "left": 21,
+  "right": 15,
+  "cx": 44.0,
+  "occupancy": 0.188,
+  "opaque_px": 1200,
+  "colours": 12,
+  "low3bits": [
+   0
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.361,
+  "inner_dark_share": 0.017,
+  "hue_families": 6,
+  "max_steps_per_family": 3,
+  "top_colour_share": 0.184
+ },
+ {
+  "idx": 202,
+  "title": "Spr Pt Riley",
+  "game": "Pt",
+  "role": "special",
+  "beta": false,
+  "name": "Riley",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": true,
+  "bbox": [
+   31,
+   0,
+   67,
+   79
+  ],
+  "fig_w": 37,
+  "fig_h": 80,
+  "top": 0,
+  "feet": 79,
+  "left": 31,
+  "right": 12,
+  "cx": 49.6,
+  "occupancy": 0.209,
+  "opaque_px": 1337,
+  "colours": 15,
+  "low3bits": [
+   0,
+   1,
+   2,
+   4,
+   5
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.694,
+  "inner_dark_share": 0.099,
+  "hue_families": 5,
+  "max_steps_per_family": 4,
+  "top_colour_share": 0.242
+ },
+ {
+  "idx": 203,
+  "title": "Spr Pt Roark",
+  "game": "Pt",
+  "role": "leader",
+  "beta": false,
+  "name": "Roark",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": true,
+  "bbox": [
+   19,
+   5,
+   60,
+   79
+  ],
+  "fig_w": 42,
+  "fig_h": 75,
+  "top": 5,
+  "feet": 79,
+  "left": 19,
+  "right": 19,
+  "cx": 41.8,
+  "occupancy": 0.241,
+  "opaque_px": 1541,
+  "colours": 15,
+  "low3bits": [
+   0,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.746,
+  "inner_dark_share": 0.065,
+  "hue_families": 3,
+  "max_steps_per_family": 6,
+  "top_colour_share": 0.217
+ },
+ {
+  "idx": 204,
+  "title": "Spr Pt Volkner",
+  "game": "Pt",
+  "role": "leader",
+  "beta": false,
+  "name": "Volkner",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": true,
+  "bbox": [
+   20,
+   24,
+   64,
+   79
+  ],
+  "fig_w": 45,
+  "fig_h": 56,
+  "top": 24,
+  "feet": 79,
+  "left": 20,
+  "right": 15,
+  "cx": 37.1,
+  "occupancy": 0.187,
+  "opaque_px": 1197,
+  "colours": 14,
+  "low3bits": [
+   0
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.562,
+  "inner_dark_share": 0.089,
+  "hue_families": 4,
+  "max_steps_per_family": 6,
+  "top_colour_share": 0.194
+ },
+ {
+  "idx": 205,
+  "title": "Spr HGSS Archer",
+  "game": "HGSS",
+  "role": "villain",
+  "beta": false,
+  "name": "Archer",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   26,
+   0,
+   54,
+   78
+  ],
+  "fig_w": 29,
+  "fig_h": 79,
+  "top": 0,
+  "feet": 78,
+  "left": 26,
+  "right": 25,
+  "cx": 40.1,
+  "occupancy": 0.207,
+  "opaque_px": 1325,
+  "colours": 16,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.519,
+  "inner_dark_share": 0.079,
+  "hue_families": 6,
+  "max_steps_per_family": 3,
+  "top_colour_share": 0.355
+ },
+ {
+  "idx": 206,
+  "title": "Spr HGSS Ariana",
+  "game": "HGSS",
+  "role": "villain",
+  "beta": false,
+  "name": "Ariana",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   17,
+   0,
+   62,
+   78
+  ],
+  "fig_w": 46,
+  "fig_h": 79,
+  "top": 0,
+  "feet": 78,
+  "left": 17,
+  "right": 17,
+  "cx": 45.0,
+  "occupancy": 0.242,
+  "opaque_px": 1546,
+  "colours": 17,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.403,
+  "inner_dark_share": 0.041,
+  "hue_families": 4,
+  "max_steps_per_family": 4,
+  "top_colour_share": 0.29
+ },
+ {
+  "idx": 207,
+  "title": "Spr HGSS Bruno",
+  "game": "HGSS",
+  "role": "elite4",
+  "beta": false,
+  "name": "Bruno",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": true,
+  "bbox": [
+   5,
+   12,
+   71,
+   79
+  ],
+  "fig_w": 67,
+  "fig_h": 68,
+  "top": 12,
+  "feet": 79,
+  "left": 5,
+  "right": 8,
+  "cx": 39.2,
+  "occupancy": 0.428,
+  "opaque_px": 2742,
+  "colours": 15,
+  "low3bits": [
+   0
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.382,
+  "inner_dark_share": 0.046,
+  "hue_families": 4,
+  "max_steps_per_family": 4,
+  "top_colour_share": 0.235
+ },
+ {
+  "idx": 208,
+  "title": "Spr HGSS Karen",
+  "game": "HGSS",
+  "role": "elite4",
+  "beta": false,
+  "name": "Karen",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": true,
+  "bbox": [
+   41,
+   0,
+   72,
+   78
+  ],
+  "fig_w": 32,
+  "fig_h": 79,
+  "top": 0,
+  "feet": 78,
+  "left": 41,
+  "right": 7,
+  "cx": 57.6,
+  "occupancy": 0.236,
+  "opaque_px": 1512,
+  "colours": 15,
+  "low3bits": [
+   0
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.531,
+  "inner_dark_share": 0.043,
+  "hue_families": 6,
+  "max_steps_per_family": 4,
+  "top_colour_share": 0.169
+ },
+ {
+  "idx": 209,
+  "title": "Spr HGSS Proton",
+  "game": "HGSS",
+  "role": "villain",
+  "beta": false,
+  "name": "Proton",
+  "canvas": [
+   80,
+   80
+  ],
+  "animated": false,
+  "bbox": [
+   19,
+   2,
+   61,
+   77
+  ],
+  "fig_w": 43,
+  "fig_h": 76,
+  "top": 2,
+  "feet": 77,
+  "left": 19,
+  "right": 18,
+  "cx": 37.4,
+  "occupancy": 0.22,
+  "opaque_px": 1408,
+  "colours": 19,
+  "low3bits": [
+   0,
+   1,
+   2,
+   3,
+   5,
+   6,
+   7
+  ],
+  "darkest_rgb": [
+   0,
+   0,
+   0
+  ],
+  "outline_share": 0.812,
+  "inner_dark_share": 0.067,
+  "hue_families": 5,
+  "max_steps_per_family": 4,
+  "top_colour_share": 0.271
+ }
+]
