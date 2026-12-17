@@ -111,3 +111,9 @@ What was walked in the emulator this session: Route 203 into Oreburgh Gate, thro
 - Later phases: remaining cities, gyms, dungeons, Battle Zone, Sinnoh region map.
 
 _Last updated: Phase 3 session._
+
+## NPC graphics overhaul (Dec 16)
+All generic human NPCs on every map now use the Platinum NPC sheet. No map, script, coordinate or flag changed. See `NPC_SPRITE_GUIDE.md` and `NPC_REPLACEMENT_LIST.md`.
+- 126 graphics infos were replaced, using 74 different characters.
+- Professor Dank has a matching Gen 4 overworld.
+- Checked in the emulator: Sandgem Lab and Pokémon Center, Jubilife, Hearthome, and the Hearthome Gym.
