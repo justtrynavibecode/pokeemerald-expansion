@@ -29,9 +29,10 @@ def paint():
     p.forest(0, 0, 44, 2)
     p.forest(0, 2, 2, 32)
     p.forest(42, 2, 2, 32)
-    # FUTURE CONNECTIONS: Route 211 (east, to Mt. Coronet), Route 206 (south-east, Cycling Road).
+    p.clear_trees(42, 20, 2, 2)     # east: Route 211 (rows 20..21)
+    # FUTURE CONNECTION: Route 206 (south-east, Cycling Road).
     p.sand_rect(20, 11, 2, 23)      # main avenue, forest entrance to the gym
-    p.sand_rect(3, 20, 38, 2)       # east-west street
+    p.sand_rect(3, 20, 41, 2)       # east-west street, out to Route 211
     p.sand_rect(5, 27, 32, 2)
     p.sand_rect(31, 22, 2, 6)
     p.sand_rect(9, 22, 2, 6)

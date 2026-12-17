@@ -20,7 +20,8 @@ Route210_EventScript_JunctionSign::
 Route210_Text_JunctionSign:
 	.string "ROUTE 210\p"
 	.string "East: Route 215, Veilstone City\n"
-	.string "North: closed by thick fog$"
+	.string "North: Celestic Town (watch out for\l"
+	.string "fog!)$"
 
 Route210_EventScript_NinjaBoy::
 	trainerbattle_single TRAINER_SG_ROUTE210_NINJA_BOY, Route210_Text_NinjaBoyIntro, Route210_Text_NinjaBoyDefeat
@@ -62,18 +63,17 @@ Route210_Text_BirdKeeperDefeat:
 	.string "My birds flew off...$"
 Route210_Text_BirdKeeperAfter:
 	.string "Past the fog up north is Celestic\n"
-	.string "Town. The fog is too thick to walk\l"
-	.string "through right now.$"
+	.string "Town. It's the oldest town in\l"
+	.string "Sinnoh.$"
 
-@ RESERVED: Route 210 north and the SecretPotion event.
 Route210_EventScript_Hiker::
 	msgbox Route210_Text_Hiker, MSGBOX_NPC
 	end
 
 Route210_Text_Hiker:
 	.string "The fog up north is thicker than pea\n"
-	.string "soup. Nobody can get through to\l"
-	.string "Celestic right now.$"
+	.string "soup. Stay on the path and you'll\l"
+	.string "reach Celestic Town.$"
 
 Route210_EventScript_ItemHyperPotion::
 	finditem ITEM_HYPER_POTION

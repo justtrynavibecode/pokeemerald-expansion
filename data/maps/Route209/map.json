@@ -20,6 +20,11 @@
       "direction": "left"
     },
     {
+      "map": "MAP_PASTORIA_CITY",
+      "offset": 36,
+      "direction": "right"
+    },
+    {
       "map": "MAP_SOLACEON_TOWN",
       "offset": -4,
       "direction": "up"

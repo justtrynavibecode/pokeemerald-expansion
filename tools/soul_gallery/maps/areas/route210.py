@@ -2,8 +2,8 @@
 
 Route 210 climbs north from Solaceon Town through deep tall grass and
 ledges to the Cafe Cabin. Past the cafe the road splits: Route 215 runs
-east through the rain to Veilstone City. The foggy north half of Route 210
-(toward Celestic Town) is RESERVED and blocked by trees for now.
+east through the rain to Veilstone City, and the road north leads into the
+fog of Route 210 north (built in areas/celestic.py) toward Celestic Town.
 Trainer teams are PLACEHOLDERS.
 """
 import os
@@ -41,8 +41,8 @@ def paint_210():
     p.forest(26, 2, 2, 52)
     p.clear_trees(16, 54, 4, 2)     # south: Solaceon Town (x 16..19)
     p.clear_trees(26, 8, 2, 4)      # east: Route 215 (rows 8..11)
-    # FUTURE CONNECTION: Route 210 north (fog) to Celestic Town. Kept as a tree wall.
-    for t in [(2, 2), (4, 2), (2, 4), (22, 2), (24, 2), (6, 26)]:
+    p.clear_trees(20, 0, 4, 2)      # north: Route 210 north, the foggy part (x 20..23)
+    for t in [(2, 2), (4, 2), (2, 4), (6, 26)]:
         p.tree(*t)
     # winding path north
     p.sand_rect(16, 40, 2, 16)
@@ -52,6 +52,7 @@ def paint_210():
     p.sand_rect(16, 8, 2, 14)
     p.sand_rect(10, 8, 18, 2)
     p.sand_rect(14, 6, 2, 2)        # to the cafe door
+    p.sand_rect(20, 0, 2, 9)        # north into the fog
     # deep grass: Route 210 is famous for it
     p.tall_rect(2, 42, 14, 11)
     p.tall_rect(19, 34, 7, 19)
@@ -109,7 +110,7 @@ def build():
     cafe = MapDef('Route210_CafeCabin', 'LAYOUT_HOUSE2', 'MAPSEC_ROUTE_210', music='MUS_ROUTE119', indoor=True)
     link_door(m, d['cafe'], cafe, [(3, 7), (4, 7)])
     m.sign(18, 51, 'SouthSign', 'ROUTE 210\n\nSouth: Solaceon Town\nNorth: Cafe Cabin')
-    m.sign(20, 9, 'JunctionSign', 'ROUTE 210\n\nEast: Route 215, Veilstone City\nNorth: closed by thick fog')
+    m.sign(20, 9, 'JunctionSign', 'ROUTE 210\n\nEast: Route 215, Veilstone City\nNorth: Celestic Town (watch out for fog!)')
     t1 = R.add_trainer('TRAINER_SG_ROUTE210_NINJA_BOY', 'KENJI', 'Ninja Boy', 'Ninja Boy', 'Male',
                        [('Croagunk', 21), ('Ninjask', 21)])
     t2 = R.add_trainer('TRAINER_SG_ROUTE210_AROMA_LADY', 'DAHLIA', 'Aroma Lady', 'Aroma Lady', 'Female',
@@ -129,11 +130,11 @@ def build():
     m.trainer('OBJ_EVENT_GFX_MAN_5', 20, 11, 'BirdKeeper', t3,
               "My birds and I watch the road. Nobody gets by without a battle!",
               'My birds flew off...',
-              "Past the fog up north is Celestic Town. The fog is too thick to walk through right now.",
+              "Past the fog up north is Celestic Town. It's the oldest town in Sinnoh.",
               movement='MOVEMENT_TYPE_FACE_DOWN', sight=2)
     m.npc('OBJ_EVENT_GFX_HIKER', 10, 10, 'Hiker',
-          "The fog up north is thicker than pea soup. Nobody can get through to Celestic right now.",
-          movement='MOVEMENT_TYPE_FACE_DOWN', rx=0, ry=0, comment='RESERVED: Route 210 north and the SecretPotion event.')
+          "The fog up north is thicker than pea soup. Stay on the path and you'll reach Celestic Town.",
+          movement='MOVEMENT_TYPE_FACE_DOWN', rx=0, ry=0)
     R.alloc_flag('FLAG_SG_ITEM_ROUTE210_HYPER_POTION')
     m.item_ball(24, 52, 'ITEM_HYPER_POTION', 'FLAG_SG_ITEM_ROUTE210_HYPER_POTION')
     R.alloc_flag('FLAG_SG_HIDDEN_ROUTE210_FULL_HEAL')

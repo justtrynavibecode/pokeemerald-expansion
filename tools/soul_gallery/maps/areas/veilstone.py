@@ -38,7 +38,7 @@ def paint():
     p.forest(0, 0, 2, 46)
     p.forest(54, 0, 2, 46)
     p.clear_trees(0, 28, 2, 4)      # west: Route 215 (rows 28..31)
-    # FUTURE CONNECTIONS: Route 214 (south), Route 216 / Mt. Coronet north (west cliffs).
+    p.clear_trees(30, 46, 4, 2)     # south: Route 214 (x 30..33)
     # West garden: only primary-tileset tiles (grass, trees, flowers) near the Route 215
     # connection, so the city looks right when seen from the route.
     for t in [(2, 8), (4, 8), (2, 12), (6, 14), (2, 18), (8, 24), (2, 34), (6, 38), (2, 42), (8, 42)]:
@@ -47,7 +47,7 @@ def paint():
     p.fill(10, 7, 44, 39, PAVE)
     # streets
     p.sand_rect(0, 28, 54, 2)       # main east-west street
-    p.sand_rect(30, 7, 2, 39)       # north-south street
+    p.sand_rect(30, 7, 2, 41)       # north-south street, out to Route 214
     p.sand_rect(4, 20, 26, 2)
     p.resolve()
     flowers(p, [(4, 24), (5, 25), (3, 31), (5, 32), (7, 35), (4, 40), (8, 11), (6, 17)])

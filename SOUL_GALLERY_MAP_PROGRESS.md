@@ -99,6 +99,41 @@ What was walked in the emulator this session (test build starting in Hearthome, 
 
 Fix this session: new games no longer run Emerald's moving-truck sequence in the bedroom (about 12 seconds of black screen with truck sounds, and truck tiles drawn on the bedroom floor). See `CB2_NewGame` in `src/overworld.c`.
 
+## Phase 6: Veilstone to Pastoria ✅
+
+| Map | Status | Notes |
+|---|---|---|
+| Route 214 | Done | South out of Veilstone. 3 trainers. Cave mouths for Maniac Tunnel and Spring Path are reserved. |
+| Valor Lakefront | Done (walked through) | Hotel Grand Lake, restaurant, 2 cabins, 1 trainer. Interiors built but not entered in the emulator. |
+| Lake Valor | Done | Lake with a grass island. The legendary spot is reserved. |
+| Route 213 | Done | Long beach with the sea below it, beach house, 4 trainers (2 swimmers in the water). |
+| Pastoria City | Done | Marsh gate (Great Marsh reserved), PC, Mart, Croagunk house, 2 homes. PC and Mart not entered this session. |
+| Pastoria Gym (Water) | Built + walked to the leader | Sootopolis gym with its ice slides turned into stairs so you can climb it. 3 trainers. **Placeholder leader**, Fen Badge = `FLAG_BADGE05_GET`. Leader battle not played yet. |
+| Route 212 | Done | Always raining. Marsh ponds, 4 trainers, Pokémon Mansion (front hall only, butler). |
+
+World connections added:
+- Veilstone ↔ Route 214 ↔ Valor Lakefront ↔ Lake Valor
+- Valor Lakefront ↔ Route 213 ↔ Pastoria ↔ Route 212 ↔ Hearthome
+
+## Phase 7: Route 210 north to Eterna ✅
+
+| Map | Status | Notes |
+|---|---|---|
+| Route 210 (north) | Done | Foggy. Opened from the south half (the tree wall is gone). 3 trainers. |
+| Celestic Town | Done | Under the cliffs. PC, Mart, elder's house, 2 homes, pond, shrine keeper. |
+| Celestic Ruins | Done (entrance room) | Guardian blocks the inner room. The time/space mural event is reserved. |
+| Route 211 (east) | Done | Celestic side of Mt. Coronet. 1 trainer. |
+| Mt. Coronet (north passage) | Done | Uses Emerald's Meteor Falls cave. Enter from Route 211 east, leave at the south-west to Route 211 west. Hiker, Max Ether. Summit and Spear Pillar reserved. |
+| Route 211 (west) | Done | Eterna side. 2 trainers, hidden Calcium. |
+| Eterna City | Done | East side opened to Route 211. |
+
+What was walked in the emulator this session (test builds with trainer sight and wild battles off in that build only): Veilstone south down Route 214, Lakefront, into Lake Valor and back, Route 213 into Pastoria, up the gym to the leader, Pastoria west along Route 212 into the Mansion and north into Hearthome; Route 210 north through the fog into Celestic, into the Ruins, the elder's house and the PC, west along Route 211, through Mt. Coronet and into Eterna.
+
+Fixes this session:
+- Celestic's elder house sat on the main street and blocked it. It moved south of the street.
+- Mt. Coronet's north passage first used Rusturf Tunnel, which drew its floor as grass with our tiles. It now uses Meteor Falls.
+- Pastoria Gym's ice slides only went one way, so the leader could not be reached. They are stairs now.
+
 ## Placeholders to replace (search the scripts for these tags)
 - `PLACEHOLDER STARTER PICK`: three balls in Dank's lab. The species list is `STARTERS` in `areas/sandgem.py`.
 - `PLACEHOLDER GATE`: the "you need a Pokémon" check at Sandgem's north exit.
@@ -128,7 +163,7 @@ Fix this session: new games no longer run Emerald's moving-truck sequence in the
   - The region map picture is still Hoenn's. A Sinnoh map art pass is planned.
   - Fly is not set up yet.
 - Jubilife uses Emerald's city tileset (Rustboro buildings) for now.
-- Jubilife's west exit is a tree wall until Route 218 exists. Oreburgh's east (Route 207) and Eterna's east/south-east (Routes 211/206) are tree walls too.
+- Jubilife's west exit is a tree wall until Route 218 exists. Eterna's south-east (Route 206) is still a tree wall.
 - Oreburgh uses Emerald's Fallarbor tileset (dirt). Eterna, Route 205 and the forest use the Rustboro tileset because they need its woods entrances.
 - Gym puzzles are simple mazes for now (Rustboro and Fortree gym layouts without their special gadgets). Real puzzles can be swapped in later.
 - Badges use Emerald's badge slots, so the trainer card still shows Hoenn badge art.
@@ -138,12 +173,13 @@ Fix this session: new games no longer run Emerald's moving-truck sequence in the
   - See `FLAG_SG_*` in `include/constants/flags.h`.
 
 ## Next
-- Route 214, Valor Lakefront, Pastoria City (Water gym), Route 213, Lake Valor, Route 212 (Hearthome south).
-- Route 206, Wayward Cave and Route 211 (Eterna to Mt. Coronet).
+- Route 206, Wayward Cave (Eterna south to Mt. Coronet).
+- Inside the reserved spots: Maniac Tunnel, Spring Path, Great Marsh, Lake Valor event, Celestic mural.
+- Routes 218 to 222, Canalave, Sunyshore and the north (Snowpoint) side.
 - Team Giggleswick tileset, Veilstone HQ, mini bases with tracking flags.
 - Later phases: remaining cities, gyms, dungeons, Battle Zone, Sinnoh region map.
 
-_Last updated: Phase 5 session._
+_Last updated: Phase 6/7 session._
 
 ## NPC graphics overhaul (Dec 16)
 All generic human NPCs on every map now use the Platinum NPC sheet. No map, script, coordinate or flag changed. See `NPC_SPRITE_GUIDE.md` and `NPC_REPLACEMENT_LIST.md`.

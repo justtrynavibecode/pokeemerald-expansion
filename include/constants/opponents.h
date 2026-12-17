@@ -904,11 +904,33 @@
 #define TRAINER_SG_VEILSTONE_GYM_2          896 // Soul Gallery
 #define TRAINER_SG_VEILSTONE_GYM_3          897 // Soul Gallery
 #define TRAINER_SG_VEILSTONE_LEADER         898 // Soul Gallery
+#define TRAINER_SG_ROUTE214_RUIN_MANIAC     899 // Soul Gallery
+#define TRAINER_SG_ROUTE214_POKEMANIAC      900 // Soul Gallery
+#define TRAINER_SG_ROUTE214_PSYCHIC         901 // Soul Gallery
+#define TRAINER_SG_LAKEFRONT_GENTLEMAN      902 // Soul Gallery
+#define TRAINER_SG_ROUTE213_SWIMMER_M       903 // Soul Gallery
+#define TRAINER_SG_ROUTE213_SWIMMER_F       904 // Soul Gallery
+#define TRAINER_SG_ROUTE213_FISHERMAN       905 // Soul Gallery
+#define TRAINER_SG_ROUTE213_TUBER           906 // Soul Gallery
+#define TRAINER_SG_PASTORIA_GYM_1           907 // Soul Gallery
+#define TRAINER_SG_PASTORIA_GYM_2           908 // Soul Gallery
+#define TRAINER_SG_PASTORIA_GYM_3           909 // Soul Gallery
+#define TRAINER_SG_PASTORIA_LEADER          910 // Soul Gallery
+#define TRAINER_SG_ROUTE212_POLICEMAN       911 // Soul Gallery
+#define TRAINER_SG_ROUTE212_PARASOL_LADY    912 // Soul Gallery
+#define TRAINER_SG_ROUTE212_BUG_MANIAC      913 // Soul Gallery
+#define TRAINER_SG_ROUTE212_COLLECTOR       914 // Soul Gallery
+#define TRAINER_SG_ROUTE210N_DRAGON_TAMER   915 // Soul Gallery
+#define TRAINER_SG_ROUTE210N_HIKER          916 // Soul Gallery
+#define TRAINER_SG_ROUTE210N_EXPERT         917 // Soul Gallery
+#define TRAINER_SG_ROUTE211_BLACK_BELT      918 // Soul Gallery
+#define TRAINER_SG_ROUTE211_HIKER           919 // Soul Gallery
+#define TRAINER_SG_ROUTE211_GUITARIST       920 // Soul Gallery
 // NOTE: Because each Trainer uses a flag to determine when they are defeated, there is only space for 9 additional trainers before trainer flag space overflows
 //       More space can be made by shifting flags around in constants/flags.h or changing how trainer flags are handled
 //       MAX_TRAINERS_COUNT can be increased but will take up additional saveblock space
 
-#define TRAINERS_COUNT_EMERALD     899
+#define TRAINERS_COUNT_EMERALD     921
 #define MAX_TRAINERS_COUNT_EMERALD 1000 // Soul Gallery: room for new trainers (was 864)
 
 #if IS_FRLG

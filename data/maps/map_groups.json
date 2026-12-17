@@ -85,7 +85,10 @@
     "gMapGroup_SoulGallery_Eterna",
     "gMapGroup_SoulGallery_Hearthome",
     "gMapGroup_SoulGallery_Solaceon",
-    "gMapGroup_SoulGallery_Veilstone"
+    "gMapGroup_SoulGallery_Veilstone",
+    "gMapGroup_SoulGallery_Valor",
+    "gMapGroup_SoulGallery_Pastoria",
+    "gMapGroup_SoulGallery_Celestic"
   ],
   "gMapGroup_TownsAndRoutes": [
     "PetalburgCity",
@@ -1203,7 +1206,20 @@
     "Route210",
     "Route210_CafeCabin",
     "Route215",
-    "VeilstoneCity"
+    "VeilstoneCity",
+    "Route214",
+    "ValorLakefront",
+    "LakeValor",
+    "Route213",
+    "Route213_BeachHouse",
+    "PastoriaCity",
+    "Route212",
+    "Route210North",
+    "CelesticTown",
+    "CelesticRuins",
+    "Route211East",
+    "Route211West",
+    "MtCoronet_North"
   ],
   "gMapGroup_SoulGallery_Twinleaf": [
     "TwinleafTown_PlayersHouse_1F",
@@ -1306,5 +1322,30 @@
     "VeilstoneCity_House3",
     "VeilstoneCity_PokemonCenter_1F",
     "VeilstoneCity_PokemonCenter_2F"
+  ],
+  "gMapGroup_SoulGallery_Valor": [
+    "ValorLakefront_Hotel",
+    "ValorLakefront_Restaurant",
+    "ValorLakefront_Cabin1",
+    "ValorLakefront_Cabin2"
+  ],
+  "gMapGroup_SoulGallery_Pastoria": [
+    "PastoriaCity_GreatMarshGate",
+    "PastoriaCity_Gym",
+    "PastoriaCity_CroagunkHouse",
+    "PastoriaCity_House1",
+    "PastoriaCity_House2",
+    "PastoriaCity_PokemonCenter_1F",
+    "PastoriaCity_PokemonCenter_2F",
+    "PastoriaCity_Mart",
+    "Route212_PokemonMansion"
+  ],
+  "gMapGroup_SoulGallery_Celestic": [
+    "CelesticTown_ElderHouse",
+    "CelesticTown_House1",
+    "CelesticTown_House2",
+    "CelesticTown_PokemonCenter_1F",
+    "CelesticTown_PokemonCenter_2F",
+    "CelesticTown_Mart"
   ]
 }

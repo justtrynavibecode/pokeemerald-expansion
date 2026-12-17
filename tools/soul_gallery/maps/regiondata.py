@@ -81,6 +81,18 @@ WORLD = {
     'Route210': (504, -176, 28, 56),
     'Route215': (532, -178, 56, 24),
     'VeilstoneCity': (588, -196, 56, 48),
+    # Phase 6: Veilstone south to Pastoria, and Route 212 back up to Hearthome
+    'Route214': (604, -148, 36, 60),
+    'ValorLakefront': (612, -88, 48, 40),
+    'LakeValor': (660, -88, 32, 30),
+    'Route213': (580, -48, 80, 28),
+    'PastoriaCity': (536, -44, 44, 44),
+    'Route212': (464, -20, 72, 40),
+    # Phase 7: Route 210 north, Celestic, Route 211 (Mt. Coronet links east and west by warps)
+    'Route210North': (504, -226, 28, 50),
+    'CelesticTown': (464, -232, 40, 32),
+    'Route211East': (424, -226, 40, 20),
+    'Route211West': (174, -190, 40, 20),
 }
 
 

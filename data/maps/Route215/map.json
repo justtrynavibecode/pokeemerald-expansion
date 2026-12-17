@@ -20,6 +20,11 @@
       "direction": "left"
     },
     {
+      "map": "MAP_ROUTE210NORTH",
+      "offset": -48,
+      "direction": "left"
+    },
+    {
       "map": "MAP_VEILSTONE_CITY",
       "offset": -18,
       "direction": "right"
