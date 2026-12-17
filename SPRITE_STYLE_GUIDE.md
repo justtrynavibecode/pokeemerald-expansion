@@ -290,3 +290,35 @@ Platinum's walk is stand, A, stand, B with mirrored right frames, and Emerald's 
 - The exact purpose of frames 23–26, 50–52, 99–133. The sheet has no labels.
 - Platinum's real frame timings. They aren't on the sheet. Emerald's own timings are used instead.
 - Whether carti wants the Platinum-style stepped silhouette intro, or to keep the current affine shrink.
+
+---
+
+## 9. NPC sheet study (Platinum NPCs, added with the NPC overhaul)
+
+The full NPC details are in `NPC_SPRITE_GUIDE.md`. What the NPCs add to this guide:
+
+**The same rules as the player hold for 96 more characters.**
+- 32×32 frames.
+- Feet on the ground row.
+- A 1 px step bounce (87 of 96 characters).
+- A black outer outline.
+- 2–3 tones per material.
+- About 15 colours each [V].
+
+**Height**
+- Adults are about 24 px tall, children about 23 px and toddlers 18 px [V].
+- The head stays about half the height at every age.
+- Age and job show through width, posture (elderly characters stoop) and headwear, not through head size [E].
+
+**Frame layout**
+- The NPCs use their own frame order: S, N, W, N1, N2, S1, S2, W1, W2. Named characters have 12 frames with separate east frames.
+- So never assume a sheet's layout. Measure it (`npc_reference/frame_order.py`).
+
+**Compression noise**
+- Uploaded sheets can be compressed.
+- Clean them with flood-fill background removal, outline-ringed hole checks, and re-quantising to the 5-bit grid.
+- Never scale or smooth them.
+
+**Custom characters**
+- Build them from the closest library body and recolour by region.
+- Professor Dank is the worked example: `make_dank()` in `platinum_npcs.py`.

@@ -12,8 +12,15 @@
     outfit colours);
   - the battle back pictures are Emerald's Brendan/May back pictures repainted.
 
-- **Gen 4 townsfolk and trainer overworlds** (53 NPCs, see
-  `tools/soul_gallery/sprites/gen4_npcs.py` for the list): from the
+- **NPC overworlds (all townsfolk and trainer classes)**: from the
+  "PKMN Platinum spritesheet - NPC's", **ripped by spaceemotion** ("Please
+  give credit if used"). Cleaned and converted by
+  `tools/soul_gallery/sprites/platinum_npcs.py`; the full list is in
+  `NPC_REPLACEMENT_LIST.md`. Professor Dank's overworld is adapted from the
+  sheet's scientist.
+
+- **Earlier Gen 4 townsfolk** (53 NPCs, now replaced by the Platinum sheet
+  above; `tools/soul_gallery/sprites/gen4_npcs.py` is kept for history): from the
   "Gen 4 OW Collection" v1.5 (Relic Castle resource 391). Please keep this credit:
 
   Gen 4 OW Sprites by:

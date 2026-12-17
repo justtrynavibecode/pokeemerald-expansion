@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Swap Emerald's townsfolk and trainer overworlds for Gen 4 ones.
+"""SUPERSEDED by platinum_npcs.py (Platinum NPC sheet). Kept for history.
+
+Swap Emerald's townsfolk and trainer overworlds for Gen 4 ones.
 
 Usage: gen4_npcs.py PACK_DIR
 PACK_DIR holds VanillaSunshine's "Gen 4 OWs v1.5" RPG Maker sheets (256x256,
