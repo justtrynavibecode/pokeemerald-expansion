@@ -123,3 +123,10 @@ All generic human NPCs on every map now use the Platinum NPC sheet. No map, scri
 - New: `TRAINER_SPRITE_GUIDE.md`, and section 10 in `SPRITE_STYLE_GUIDE.md`. Scripts and data are in `tools/soul_gallery/sprites/trainer_reference/`.
 - No sprites, maps or gameplay code changed. The ripped images are not committed.
 - Limitation: 49 animated APNGs were measured from one captured frame each.
+
+## Session: girl overworld sprites from Mell (Dec 17)
+
+- New girl walk and run sprites from Mell's sheet, built by `tools/soul_gallery/sprites/custom_trainers/girl_ow_v2.py` (source sheet in `src/girl_ow_sheet_mell.png`).
+- Her colours are folded into `may.pal` with the same slot meanings, so bike, surf, fishing and the colour picker keep working. Those other sheets now use her new colours but still have the old drawings.
+- Do not rerun `make_all.py` for the girl: it rebuilds walk/run from the old packs. Run `girl_ow_v2.py` after it.
+- Tested in mGBA (test ROM forced to the girl, Twinleaf Town): standing, walking and running in all 4 directions. Bike, surf and fishing were not tested.
