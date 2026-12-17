@@ -215,6 +215,8 @@ void NewGameInitData(void)
     ResetFanClub();
     ResetLotteryCorner();
     UpdateDailySeed();
+    // Soul Gallery: a new game always starts at night (10 PM). The clock runs on from there.
+    RtcInitLocalTimeOffset(22, 0);
     WarpToTruck();
     if (IS_FRLG)
         RunScriptImmediately(EventScript_ResetAllMapFlagsFrlg);

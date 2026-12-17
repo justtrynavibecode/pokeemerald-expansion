@@ -130,3 +130,4 @@ All generic human NPCs on every map now use the Platinum NPC sheet. No map, scri
 - Her colours are folded into `may.pal` with the same slot meanings, so bike, surf, fishing and the colour picker keep working. Those other sheets now use her new colours but still have the old drawings.
 - Do not rerun `make_all.py` for the girl: it rebuilds walk/run from the old packs. Run `girl_ow_v2.py` after it.
 - Tested in mGBA (test ROM forced to the girl, Twinleaf Town): standing, walking and running in all 4 directions. Bike, surf and fishing were not tested.
+- New games start at 10 PM (night lighting outdoors). `RtcInitLocalTimeOffset(22, 0)` in `NewGameInitData` (`src/new_game.c`); the clock runs normally from there and the bedroom wall clock can still change it. Tested: a new game showed Twinleaf with the night tint.
