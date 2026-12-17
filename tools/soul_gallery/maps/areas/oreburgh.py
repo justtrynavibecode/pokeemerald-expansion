@@ -224,7 +224,7 @@ def build_gym(gym):
                        [('Onix', 10)])
     t3 = R.add_trainer('TRAINER_SG_OREBURGH_GYM_3', 'GRANT', 'Hiker', 'Hiker', 'Male',
                        [('Geodude', 9), ('Nosepass', 10)])
-    leader = R.add_trainer('TRAINER_SG_OREBURGH_LEADER', 'LEADER', 'Leader', 'Leader Roxanne', 'Male',
+    leader = R.add_trainer('TRAINER_SG_OREBURGH_LEADER', 'LEADER', 'Leader', 'Leader Brawly', 'Male',
                            [('Geodude', 12), ('Onix', 12), ('Cranidos', 14)])
     gym.trainer('OBJ_EVENT_GFX_HIKER', 5, 13, 'Trainer1', t1,
                 "Rocks don't move. Neither do I! You'll have to beat me!",

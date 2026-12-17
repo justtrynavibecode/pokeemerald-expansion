@@ -80,7 +80,9 @@
     "gMapGroup_SoulGallery_Lakefront",
     "gMapGroup_SoulGallery_Sandgem",
     "gMapGroup_SoulGallery_Jubilife",
-    "gMapGroup_SoulGallery_Oreburgh"
+    "gMapGroup_SoulGallery_Oreburgh",
+    "gMapGroup_SoulGallery_Floaroma",
+    "gMapGroup_SoulGallery_Eterna"
   ],
   "gMapGroup_TownsAndRoutes": [
     "PetalburgCity",
@@ -1178,7 +1180,14 @@
     "Route203",
     "OreburghCity",
     "OreburghGate",
-    "OreburghMine"
+    "OreburghMine",
+    "Route204",
+    "RavagedPath",
+    "FloaromaTown",
+    "Route205",
+    "ValleyWindworks",
+    "EternaCity",
+    "EternaForest"
   ],
   "gMapGroup_SoulGallery_Twinleaf": [
     "TwinleafTown_PlayersHouse_1F",
@@ -1228,5 +1237,25 @@
     "OreburghCity_PokemonCenter_1F",
     "OreburghCity_PokemonCenter_2F",
     "OreburghCity_Mart"
+  ],
+  "gMapGroup_SoulGallery_Floaroma": [
+    "FloaromaTown_FlowerShop",
+    "FloaromaTown_House1",
+    "FloaromaTown_House2",
+    "FloaromaTown_House3",
+    "FloaromaTown_PokemonCenter_1F",
+    "FloaromaTown_PokemonCenter_2F",
+    "FloaromaTown_Mart"
+  ],
+  "gMapGroup_SoulGallery_Eterna": [
+    "EternaCity_Gym",
+    "EternaCity_UndergroundMansHouse",
+    "EternaCity_CycleShop",
+    "EternaCity_House1",
+    "EternaCity_House2",
+    "EternaCity_House3",
+    "EternaCity_PokemonCenter_1F",
+    "EternaCity_PokemonCenter_2F",
+    "EternaCity_Mart"
   ]
 }

@@ -7,9 +7,11 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 
 import regiondata as R
-from areas import twinleaf, route201, sandgem, route202, jubilife, route203, oreburgh
+from areas import twinleaf, route201, sandgem, route202, jubilife, route203, oreburgh, \
+    route204, floaroma, route205, eterna
 
-AREAS = [twinleaf, route201, sandgem, route202, jubilife, route203, oreburgh]
+AREAS = [twinleaf, route201, sandgem, route202, jubilife, route203, oreburgh,
+         route204, floaroma, route205, eterna]
 
 
 def main():

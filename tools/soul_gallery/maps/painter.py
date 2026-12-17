@@ -203,6 +203,24 @@ class Painter:
                 if self.inb(x + i, max(0, top) + j):
                     self.locked[max(0, top) + j][x + i] = True
 
+    def canopy(self, x, y, w, h, bottom_edge=True):
+        """Dense forest canopy (Route 104 / Petalburg Woods style), blocked.
+        The last row gets the leafy bottom edge."""
+        for yy in range(y, y + h):
+            for xx in range(x, x + w):
+                m = 0x0C7
+                if bottom_edge and yy == y + h - 1:
+                    m = 0x017 if (xx % 2 == 0) else 0x016
+                self.put(xx, yy, m, 1, 0, lock=True)
+
+    def forest_entrance_south(self, x, y):
+        """2-wide woods entrance entered by walking NORTH; warp tiles are (x,y),(x+1,y)."""
+        self.stamp_rect('LAYOUT_ROUTE104', 10, 37, 2, 3, x, y - 1, walk_elev=3)
+
+    def forest_entrance_north(self, x, y):
+        """2-wide woods entrance entered by walking SOUTH; warp tiles are (x,y),(x+1,y)."""
+        self.stamp_rect('LAYOUT_ROUTE104', 10, 29, 2, 3, x, y - 1, walk_elev=3)
+
     def tree(self, x, y):
         self.trees.add((x, y))
 

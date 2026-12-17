@@ -60,12 +60,13 @@ def paint():
     p.forest(58, 2, 2, 50)
     p.clear_trees(28, 52, 4, 2)     # south: Route 202 (x 28..31)
     p.clear_trees(58, 23, 2, 4)     # east: Route 203 (rows 22..27)
-    # FUTURE CONNECTIONS: Route 204 (north), Route 218 (west).
+    p.clear_trees(28, 0, 4, 2)      # north: Route 204 (x 28..31)
+    # FUTURE CONNECTION: Route 218 (west).
     # Open the tree walls here when those routes are built.
     p.resolve()
     p.fill(3, 3, 54, 48, PAVE)
     # avenues
-    for y in range(3, 54):
+    for y in range(0, 54):
         p.put(29, y, ROAD_V[0])
         p.put(30, y, ROAD_V[1])
     for x in range(3, 60):

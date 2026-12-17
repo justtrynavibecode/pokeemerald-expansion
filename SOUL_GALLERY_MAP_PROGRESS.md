@@ -46,6 +46,28 @@ World connections:
 
 `check_edges` passes for all of them.
 
+## Phase 3: Oreburgh to Eterna ✅
+
+| Map | Status | Notes |
+|---|---|---|
+| Route 203 | Done | Pond, ledge, rocky cliff with the Oreburgh Gate cave. 3 placeholder trainers. |
+| Oreburgh Gate | Done | Cave linking Route 203 and Oreburgh, walked end to end. Reserved Rock Smash room. |
+| Oreburgh City | Done | Dirt mining town under the cliffs: coal pits, PC, Mart, Mining Museum, Gym, 3 homes. |
+| Oreburgh Mine | Done (entrance floor) | Deeper floors are reserved; the ladders lead nowhere yet. |
+| Oreburgh Gym (Rock) | Built + entered | Rock maze with 3 trainers at the choke points. **Placeholder leader**, Coal Badge = `FLAG_BADGE01_GET`. Leader battle not played yet. |
+| Route 204 + Ravaged Path | Done (Ravaged Path Built) | Long grass route, pond, ledge, rocky outcrop with the Ravaged Path side cave. 3 trainers (Lass battle tested). |
+| Floaroma Town | Done (outdoors) | Flower fields, Floaroma Meadow (reserved honey tree / story spot), flower shop, PC, Mart, 3 homes. |
+| Route 205 + Valley Windworks | Done (Windworks Built) | Pond, 3 trainers, Valley Windworks building, Eterna Forest wall with its entrance. |
+| Eterna Forest | Done (both entrances) | Woods maze, 3 trainers. Old Chateau is reserved. |
+| Eterna City | Done (outdoors, gym door) | Gym, PC, Mart, Underground Man's house, cycle shop, 3 homes, statue plaza (reserved), reserved lot for a Giggleswick base. |
+| Eterna Gym (Grass) | Built + entered | Hedge maze with 3 trainers. **Placeholder leader**, Forest Badge = `FLAG_BADGE02_GET`. Leader battle not played yet. |
+
+World connections added:
+- Jubilife ↔ Route 203 (east) → Oreburgh Gate (cave) → Oreburgh
+- Jubilife ↔ Route 204 (north) ↔ Floaroma ↔ Route 205 → Eterna Forest (woods) → Eterna
+
+What was walked in the emulator this session: Route 203 into Oreburgh Gate, through the cave into Oreburgh, into the Gym, Pokémon Center and Mine; Jubilife north up Route 204 (with a trainer battle) into Floaroma, east to Route 205, into Eterna Forest; Eterna Forest's north exit into Eterna City and into the Gym. Some of these runs used a test build that starts on a route, so the walk from the start of the game was not repeated.
+
 ## Placeholders to replace (search the scripts for these tags)
 - `PLACEHOLDER STARTER PICK`: three balls in Dank's lab. The species list is `STARTERS` in `areas/sandgem.py`.
 - `PLACEHOLDER GATE`: the "you need a Pokémon" check at Sandgem's north exit.
@@ -63,26 +85,29 @@ World connections:
   - Twinleaf junction on Route 201
   - TV station
 - `GIGGLESWICK MINI BASE 1 (Phase 4)`: Jubilife Tech Store back room.
+- `GIGGLESWICK MINI BASE 2 (Phase 4)`: Eterna reserved lot.
+- `PLACEHOLDER GYM LEADER`: Oreburgh and Eterna leaders. Name shows as LEADER, signs say ???, teams in `TRAINER_SG_OREBURGH_LEADER` / `TRAINER_SG_ETERNA_LEADER`.
+- `RESERVED`: Oreburgh Mine deeper floors, Ravaged Path (Rock Smash), Floaroma Meadow, Valley Windworks event, Old Chateau, Eterna statue plaza, Underground, bike gift, fossil revival.
 - Trainer teams are placeholders. They live in `src/data/trainers.party` under `TRAINER_SG_*`.
 
 ## Known limits / notes
-- Trainer slots:
-  - Emerald allows 9 extra trainers. 2 are used (`TRAINER_SG_ROUTE202_*`).
-  - More need `MAX_TRAINERS_COUNT_EMERALD` raised in `include/constants/opponents.h`. That shifts system flags, so old saves may break.
+- Trainer slots: `MAX_TRAINERS_COUNT_EMERALD` is now 1000 (was 864), so there is room for about 120 more trainers. This shifted the save's flag layout, so **saves from before Phase 3 won't load correctly**. Start a new game.
 - Region map:
   - The new map sections (Twinleaf, Routes 201/202, Verity, Sandgem, Jubilife) are added.
   - The region map picture is still Hoenn's. A Sinnoh map art pass is planned.
   - Fly is not set up yet.
 - Jubilife uses Emerald's city tileset (Rustboro buildings) for now.
-- Jubilife's north, east and west exits are tree walls until Routes 203, 204 and 218 exist.
+- Jubilife's west exit is a tree wall until Route 218 exists. Oreburgh's east (Route 207) and Eterna's east/south-east (Routes 211/206) are tree walls too.
+- Oreburgh uses Emerald's Fallarbor tileset (dirt). Eterna, Route 205 and the forest use the Rustboro tileset because they need its woods entrances.
+- Gym puzzles are simple mazes for now (Rustboro and Fortree gym layouts without their special gadgets). Real puzzles can be swapped in later.
+- Badges use Emerald's badge slots, so the trainer card still shows Hoenn badge art.
 - Flags used:
   - Items use 0x264 and up.
   - Starter flags use 0x020 and 0x021.
   - See `FLAG_SG_*` in `include/constants/flags.h`.
 
 ## Next
-- Phase 3: Oreburgh (Rock gym), Route 203, Oreburgh Gate and Mine, Route 204, Floaroma, Valley Windworks, Eterna Forest, Eterna (Grass gym).
 - Phase 4: Team Giggleswick tileset, Veilstone HQ, mini bases with tracking flags.
 - Later phases: remaining cities, gyms, dungeons, Battle Zone, Sinnoh region map.
 
-_Last updated: Phase 2 session._
+_Last updated: Phase 3 session._
