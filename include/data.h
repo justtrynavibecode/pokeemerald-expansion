@@ -15,7 +15,7 @@
 #define TRAINER_PIC_SIZE (TRAINER_PIC_WIDTH * TRAINER_PIC_HEIGHT / 2)
 
 // Red and Leaf's back pics have 5 frames, but this is presumably irrelevant in the places this is used.
-#define MAX_TRAINER_PIC_FRAMES 4
+#define MAX_TRAINER_PIC_FRAMES 5 // Soul Gallery: the girl's back pic has 5 frames
 
 enum {
     BATTLER_AFFINE_NORMAL,
@@ -391,9 +391,12 @@ static inline const u32 *GetTrainerFrontPicData(enum TrainerPicID trainerPic)
     return gTrainerPicInfo[SanitizeFrontTrainerPic(trainerPic)].frontPic->imageData;
 }
 
+const u16 *PlayerLook_TrainerPicPalette(u32 trainerPic, const u16 *original, bool32 isBackPic);
+
 static inline const u16 *GetTrainerFrontPicPalette(enum TrainerPicID trainerPic)
 {
-    return gTrainerPicInfo[SanitizeFrontTrainerPic(trainerPic)].frontPic->paletteData;
+    // Soul Gallery: the player's own picture uses their chosen colors
+    return PlayerLook_TrainerPicPalette(trainerPic, gTrainerPicInfo[SanitizeFrontTrainerPic(trainerPic)].frontPic->paletteData, FALSE);
 }
 
 static inline const struct Coords16 GetTrainerFrontPicMugshotCoords(enum TrainerPicID trainerPic)
@@ -423,7 +426,7 @@ static inline const union AnimCmd *const *GetTrainerBackPicAnims(enum TrainerPic
 
 static inline const u16 *GetTrainerBackPicPalette(enum TrainerPicID trainerPic)
 {
-    return gTrainerPicInfo[SanitizeBackTrainerPic(trainerPic)].backPic->paletteData;
+    return PlayerLook_TrainerPicPalette(trainerPic, gTrainerPicInfo[SanitizeBackTrainerPic(trainerPic)].backPic->paletteData, TRUE);
 }
 
 #endif // GUARD_DATA_H

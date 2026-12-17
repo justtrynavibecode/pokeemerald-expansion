@@ -137,8 +137,8 @@ static void WarpToTruck(void)
 {
     if (IS_FRLG)
         SetWarpDestination(MAP_GROUP(MAP_PALLET_TOWN_PLAYERS_HOUSE_2F), MAP_NUM(MAP_PALLET_TOWN_PLAYERS_HOUSE_2F), WARP_ID_NONE, 6, 6);
-    else
-        SetWarpDestination(MAP_GROUP(MAP_INSIDE_OF_TRUCK), MAP_NUM(MAP_INSIDE_OF_TRUCK), WARP_ID_NONE, -1, -1);
+    else // Soul Gallery: no truck. The adventure starts in bed in the Twinleaf bedroom
+        SetWarpDestination(MAP_GROUP(MAP_TWINLEAF_TOWN_PLAYERS_HOUSE_2F), MAP_NUM(MAP_TWINLEAF_TOWN_PLAYERS_HOUSE_2F), WARP_ID_NONE, 1, 4);
     WarpIntoMap();
 }
 
@@ -160,6 +160,7 @@ void ResetMenuAndMonGlobals(void)
 
 void NewGameInitData(void)
 {
+    u16 playerLook;
 #if IS_FRLG
     u8 rivalName[PLAYER_NAME_LENGTH + 1];
 #endif
@@ -169,6 +170,8 @@ void NewGameInitData(void)
 #if IS_FRLG
     StringCopy(rivalName, gSaveBlock1Ptr->rivalName);
 #endif
+    // Soul Gallery: keep the look chosen in the intro through the save reset
+    playerLook = VarGet(VAR_PLAYER_LOOK);
     gDifferentSaveFile = TRUE;
     gSaveBlock2Ptr->encryptionKey = 0;
     ZeroPlayerPartyMons();
@@ -184,6 +187,7 @@ void NewGameInitData(void)
     PlayTimeCounter_Reset();
     ClearPokedexFlags();
     InitEventData();
+    VarSet(VAR_PLAYER_LOOK, playerLook);
     ClearTVShowData();
     ResetGabbyAndTy();
     ClearSecretBases();
@@ -211,6 +215,8 @@ void NewGameInitData(void)
     ResetFanClub();
     ResetLotteryCorner();
     UpdateDailySeed();
+    // Soul Gallery: a new game always starts at night (10 PM). The clock runs on from there.
+    RtcInitLocalTimeOffset(22, 0);
     WarpToTruck();
     if (IS_FRLG)
         RunScriptImmediately(EventScript_ResetAllMapFlagsFrlg);

@@ -22,6 +22,8 @@
 #include "gpu_regs.h"
 #include "trig.h"
 #include "graphics.h"
+#include "random.h"
+#include "soul_gallery_title.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
 
@@ -29,6 +31,10 @@ enum {
     TAG_VERSION = 1000,
     TAG_PRESS_START_COPYRIGHT,
     TAG_LOGO_SHINE,
+    TAG_SG_TEXT,
+    TAG_SG_CLOUDS_BACK,
+    TAG_SG_CLOUDS_FRONT,
+    TAG_SG_CLOUDS_PAL,
 };
 
 #define VERSION_BANNER_RIGHT_TILEOFFSET 64
@@ -37,6 +43,7 @@ enum {
 #define VERSION_BANNER_Y 2
 #define VERSION_BANNER_Y_GOAL 66
 #define START_BANNER_X 128
+#define START_BANNER_Y 138 // Soul Gallery: below the title lettering in the art
 
 #define CLEAR_SAVE_BUTTON_COMBO (B_BUTTON | SELECT_BUTTON | DPAD_UP)
 #define RESET_RTC_BUTTON_COMBO (B_BUTTON | SELECT_BUTTON | DPAD_LEFT)
@@ -52,7 +59,12 @@ static void CB2_GoToClearSaveDataScreen(void);
 static void CB2_GoToResetRtcScreen(void);
 static void CB2_GoToBerryFixScreen(void);
 static void CB2_GoToCopyrightScreen(void);
-static void UpdateLegendaryMarkingColor(u8);
+static void UNUSED UpdateLegendaryMarkingColor(u8);
+static void Task_SoulGalleryTitleBg(u8 taskId);
+static void SoulGalleryLoadSprites(void);
+static void SoulGalleryCreateSprites(void);
+static EWRAM_DATA u32 sSgFrame = 0;
+static EWRAM_DATA u16 sSgBreath = 0;
 
 static void SpriteCB_VersionBannerLeft(struct Sprite *sprite);
 static void SpriteCB_VersionBannerRight(struct Sprite *sprite);
@@ -62,10 +74,21 @@ static void SpriteCB_PokemonLogoShine(struct Sprite *sprite);
 // const rom data
 static const u16 sUnusedUnknownPal[] = INCGFX_U16("graphics/title_screen/unused.pal", ".gbapal");
 
-static const u32 sTitleScreenRayquazaGfx[] = INCGFX_U32("graphics/title_screen/rayquaza.png", ".4bpp.smol");
-static const u32 sTitleScreenRayquazaTilemap[] = INCGFX_U32("graphics/title_screen/rayquaza.bin", ".smolTM");
+// Soul Gallery title art. Made by tools/soul_gallery/make_title_gfx.py from
+// graphics/title_screen/soul_gallery/title_art_source.png
+// BG0: Tyranitar (palette 15). BG1: dithered sky (palette 14).
+static const u32 sTitleScreenRayquazaGfx[] = INCGFX_U32("graphics/title_screen/soul_gallery/tyranitar.png", ".4bpp.smol");
+static const u32 sTitleScreenRayquazaTilemap[] = INCGFX_U32("graphics/title_screen/soul_gallery/tyranitar.bin", ".smolTM");
+static const u16 sSgTyranitarPal[] = INCGFX_U16("graphics/title_screen/soul_gallery/tyranitar.png", ".gbapal");
+static const u32 sSgSkyTilemap[] = INCGFX_U32("graphics/title_screen/soul_gallery/sky.bin", ".smolTM");
+static const u16 sSgSkyPal[] = INCGFX_U16("graphics/title_screen/soul_gallery/sky.png", ".gbapal");
+static const u32 sSgTextGfx[] = INCGFX_U32("graphics/title_screen/soul_gallery/text.png", ".4bpp");
+static const u16 sSgTextPal[] = INCGFX_U16("graphics/title_screen/soul_gallery/text.png", ".gbapal");
+static const u32 sSgCloudsBackGfx[] = INCGFX_U32("graphics/title_screen/soul_gallery/clouds_back.png", ".4bpp");
+static const u32 sSgCloudsFrontGfx[] = INCGFX_U32("graphics/title_screen/soul_gallery/clouds_front.png", ".4bpp");
+static const u16 sSgCloudsPal[] = INCGFX_U16("graphics/title_screen/soul_gallery/clouds_back.png", ".gbapal");
 static const u32 sTitleScreenLogoShineGfx[] = INCGFX_U32("graphics/title_screen/logo_shine.png", ".4bpp.smol");
-static const u32 sTitleScreenCloudsGfx[] = INCGFX_U32("graphics/title_screen/clouds.png", ".4bpp.smol");
+static const u32 sTitleScreenCloudsGfx[] = INCGFX_U32("graphics/title_screen/soul_gallery/sky.png", ".4bpp.smol");
 
 
 
@@ -559,6 +582,7 @@ static void VBlankCB(void)
     ProcessSpriteCopyRequests();
     TransferPlttBuffer();
     SetGpuReg(REG_OFFSET_BG1VOFS, gBattle_BG1_Y);
+    SetGpuReg(REG_OFFSET_BG0VOFS, sSgBreath);
 }
 
 void CB2_InitTitleScreen(void)
@@ -598,12 +622,14 @@ void CB2_InitTitleScreen(void)
         DecompressDataWithHeaderVram(gTitleScreenPokemonLogoGfx, (void *)(BG_CHAR_ADDR(0)));
         DecompressDataWithHeaderVram(gTitleScreenPokemonLogoTilemap, (void *)(BG_SCREEN_ADDR(9)));
         LoadPalette(gTitleScreenBgPalettes, BG_PLTT_ID(0), 15 * PLTT_SIZE_4BPP);
+        LoadPalette(sSgSkyPal, BG_PLTT_ID(14), PLTT_SIZE_4BPP);
+        LoadPalette(sSgTyranitarPal, BG_PLTT_ID(15), PLTT_SIZE_4BPP);
         // bg3
         DecompressDataWithHeaderVram(sTitleScreenRayquazaGfx, (void *)(BG_CHAR_ADDR(2)));
-        DecompressDataWithHeaderVram(sTitleScreenRayquazaTilemap, (void *)(BG_SCREEN_ADDR(26)));
+        DecompressDataWithHeaderVram(sTitleScreenRayquazaTilemap, (void *)(BG_SCREEN_ADDR(30)));
         // bg1
         DecompressDataWithHeaderVram(sTitleScreenCloudsGfx, (void *)(BG_CHAR_ADDR(3)));
-        DecompressDataWithHeaderVram(gTitleScreenCloudsTilemap, (void *)(BG_SCREEN_ADDR(27)));
+        DecompressDataWithHeaderVram(sSgSkyTilemap, (void *)(BG_SCREEN_ADDR(31)));
         ScanlineEffect_Stop();
         ResetTasks();
         ResetSpriteData();
@@ -614,6 +640,9 @@ void CB2_InitTitleScreen(void)
         LoadCompressedSpriteSheet(&sPokemonLogoShineSpriteSheet[0]);
         LoadPalette(gTitleScreenEmeraldVersionPal, OBJ_PLTT_ID(0), PLTT_SIZE_4BPP);
         LoadSpritePalette(&sSpritePalette_PressStart[0]);
+        SoulGalleryLoadSprites();
+        sSgFrame = 0;
+        sSgBreath = 0;
         gMain.state = 2;
         break;
     case 2:
@@ -647,8 +676,8 @@ void CB2_InitTitleScreen(void)
         SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_TGT1_BG2 | BLDCNT_EFFECT_LIGHTEN);
         SetGpuReg(REG_OFFSET_BLDALPHA, 0);
         SetGpuReg(REG_OFFSET_BLDY, 12);
-        SetGpuReg(REG_OFFSET_BG0CNT, BGCNT_PRIORITY(3) | BGCNT_CHARBASE(2) | BGCNT_SCREENBASE(26) | BGCNT_16COLOR | BGCNT_TXT256x256);
-        SetGpuReg(REG_OFFSET_BG1CNT, BGCNT_PRIORITY(2) | BGCNT_CHARBASE(3) | BGCNT_SCREENBASE(27) | BGCNT_16COLOR | BGCNT_TXT256x256);
+        SetGpuReg(REG_OFFSET_BG0CNT, BGCNT_PRIORITY(2) | BGCNT_CHARBASE(2) | BGCNT_SCREENBASE(30) | BGCNT_16COLOR | BGCNT_TXT256x256);
+        SetGpuReg(REG_OFFSET_BG1CNT, BGCNT_PRIORITY(3) | BGCNT_CHARBASE(3) | BGCNT_SCREENBASE(31) | BGCNT_16COLOR | BGCNT_TXT256x256);
         SetGpuReg(REG_OFFSET_BG2CNT, BGCNT_PRIORITY(1) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(9) | BGCNT_256COLOR | BGCNT_AFF256x256);
         EnableInterrupts(INTR_FLAG_VBLANK);
         SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_1
@@ -657,14 +686,18 @@ void CB2_InitTitleScreen(void)
                                     | DISPCNT_OBJ_ON
                                     | DISPCNT_WIN0_ON
                                     | DISPCNT_OBJWIN_ON);
-        m4aSongNumStart(MUS_TITLE);
+        // Soul Gallery: the title song, or 20% of the time the rare one
+        if ((Random() + gMain.vblankCounter1) % 100 < 20)
+            m4aSongNumStart(MUS_SG_TITLE_RARE);
+        else
+            m4aSongNumStart(MUS_SG_TITLE);
         gMain.state = 5;
         break;
     case 5:
         if (!UpdatePaletteFade())
         {
             StartPokemonLogoShine(SHINE_MODE_SINGLE_NO_BG_COLOR);
-            ScanlineEffect_InitWave(0, DISPLAY_HEIGHT, 4, 4, 0, SCANLINE_EFFECT_REG_BG1HOFS, TRUE);
+            CreateTask(Task_SoulGalleryTitleBg, 1);
             SetMainCallback2(MainCB2);
         }
         break;
@@ -714,10 +747,12 @@ static void Task_TitleScreenPhase1(u8 taskId)
         spriteId = CreateSprite(&sVersionBannerLeftSpriteTemplate, VERSION_BANNER_LEFT_X, VERSION_BANNER_Y, 0);
         gSprites[spriteId].sAlphaBlendIdx = ARRAY_COUNT(gTitleScreenAlphaBlend);
         gSprites[spriteId].sParentTaskId = taskId;
+        gSprites[spriteId].invisible = TRUE;
 
         // Create right side of version banner
         spriteId = CreateSprite(&sVersionBannerRightSpriteTemplate, VERSION_BANNER_RIGHT_X, VERSION_BANNER_Y, 0);
         gSprites[spriteId].sParentTaskId = taskId;
+        gSprites[spriteId].invisible = TRUE;
 
         gTasks[taskId].tCounter = 144;
         gTasks[taskId].func = Task_TitleScreenPhase2;
@@ -746,8 +781,8 @@ static void Task_TitleScreenPhase2(u8 taskId)
     else
     {
         gTasks[taskId].tSkipToNext = TRUE;
-        SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_TGT1_BG1 | BLDCNT_EFFECT_BLEND | BLDCNT_TGT2_BG0 | BLDCNT_TGT2_BD);
-        SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(6, 15));
+        SetGpuReg(REG_OFFSET_BLDCNT, 0);
+        SetGpuReg(REG_OFFSET_BLDALPHA, 0);
         SetGpuReg(REG_OFFSET_BLDY, 0);
         SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_1
                                     | DISPCNT_OBJ_1D_MAP
@@ -755,7 +790,8 @@ static void Task_TitleScreenPhase2(u8 taskId)
                                     | DISPCNT_BG1_ON
                                     | DISPCNT_BG2_ON
                                     | DISPCNT_OBJ_ON);
-        CreatePressStartBanner(START_BANNER_X, 108);
+        SoulGalleryCreateSprites();
+        CreatePressStartBanner(START_BANNER_X, START_BANNER_Y);
         CreateCopyrightBanner(START_BANNER_X, 148);
         if (QUICKSTART && QUICKSTART_HUD)
             CreateQuickstartHud();
@@ -810,13 +846,8 @@ static void Task_TitleScreenPhase3(u8 taskId)
     {
         SetGpuReg(REG_OFFSET_BG2Y_L, 0);
         SetGpuReg(REG_OFFSET_BG2Y_H, 0);
-        if (++gTasks[taskId].tCounter & 1)
-        {
-            gTasks[taskId].tBg1Y++;
-            gBattle_BG1_Y = gTasks[taskId].tBg1Y / 2;
-            gBattle_BG1_X = 0;
-        }
-        UpdateLegendaryMarkingColor(gTasks[taskId].tCounter);
+        // Soul Gallery: the background animates in Task_SoulGalleryTitleBg
+        gBattle_BG1_Y = 0;
         if ((gMPlayInfo_BGM.status & 0xFFFF) == 0)
         {
             BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_WHITEALPHA);
@@ -858,7 +889,7 @@ static void CB2_GoToBerryFixScreen(void)
     }
 }
 
-static void UpdateLegendaryMarkingColor(u8 frameNum)
+static void UNUSED UpdateLegendaryMarkingColor(u8 frameNum)
 {
     if ((frameNum % 4) == 0) // Change color every 4th frame
     {
@@ -870,4 +901,237 @@ static void UpdateLegendaryMarkingColor(u8 frameNum)
         u16 color = RGB(r, g, b);
         LoadPalette(&color, BG_PLTT_ID(14) + 15, sizeof(color));
    }
+}
+
+// ---------------------------------------------------------------------------
+// Soul Gallery animated title background
+//   BG1 (priority 3, palette 14): dithered sky, palette cycled
+//   OBJ priority 3: back cloud streaks (behind Tyranitar)
+//   BG0 (priority 2, palette 15): Tyranitar, 1 px breathing bob, eye + markings
+//   OBJ priority 2: front cloud streaks and the title lettering
+// Cloud sprites loop over 256 px; each sprite has a wrapped copy.
+// ---------------------------------------------------------------------------
+#define SG_CLOUD_LOOP 256
+#define SG_FPP_BACK   7   // frames per pixel of scroll (moves in 2 px steps)
+#define SG_FPP_FRONT  3
+
+static EWRAM_DATA u32 sSgNextFlash = 0;
+static EWRAM_DATA u32 sSgFlashStart = 0;
+static EWRAM_DATA u32 sSgNextEye = 0;
+static EWRAM_DATA u32 sSgEyeStart = 0;
+
+static const struct SpriteSheet sSgSpriteSheets[] =
+{
+    {sSgTextGfx, SG_TEXT_COLS * SG_TEXT_ROWS * 0x800, TAG_SG_TEXT},
+    {sSgCloudsBackGfx, SG_CLOUDS_BACK_COLS * 0x800, TAG_SG_CLOUDS_BACK},
+    {sSgCloudsFrontGfx, SG_CLOUDS_FRONT_COLS * 0x800, TAG_SG_CLOUDS_FRONT},
+    {},
+};
+
+static const struct SpritePalette sSgSpritePalettes[] =
+{
+    {sSgTextPal, TAG_SG_TEXT},
+    {sSgCloudsPal, TAG_SG_CLOUDS_PAL},
+    {},
+};
+
+static const struct OamData sSgOam64x64 =
+{
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(64x64),
+    .size = SPRITE_SIZE(64x64),
+    .priority = 2,
+};
+
+static const union AnimCmd sSgAnim0[] = {ANIMCMD_FRAME(0, 0), ANIMCMD_END};
+static const union AnimCmd sSgAnim1[] = {ANIMCMD_FRAME(64, 0), ANIMCMD_END};
+static const union AnimCmd sSgAnim2[] = {ANIMCMD_FRAME(128, 0), ANIMCMD_END};
+static const union AnimCmd sSgAnim3[] = {ANIMCMD_FRAME(192, 0), ANIMCMD_END};
+static const union AnimCmd *const sSgAnims[] = {sSgAnim0, sSgAnim1, sSgAnim2, sSgAnim3};
+
+#define sSgCol   data[0]
+#define sSgFront data[1]
+#define sSgCopy  data[2]
+
+static void SpriteCB_SgCloud(struct Sprite *sprite)
+{
+    u32 fpp = sprite->sSgFront ? SG_FPP_FRONT : SG_FPP_BACK;
+    s32 scroll = 2 * (sSgFrame / (2 * fpp));
+    s32 base = (sprite->sSgFront ? SG_CLOUDS_FRONT_X : SG_CLOUDS_BACK_X) + sprite->sSgCol * 64;
+    s32 x = ((base - scroll) % SG_CLOUD_LOOP + SG_CLOUD_LOOP) % SG_CLOUD_LOOP;
+
+    if (sprite->sSgCopy)
+        x -= SG_CLOUD_LOOP;
+    sprite->invisible = (x >= DISPLAY_WIDTH || x <= -64);
+    sprite->x = x + 32;
+}
+
+static const struct SpriteTemplate sSgTextTemplate =
+{
+    .tileTag = TAG_SG_TEXT,
+    .paletteTag = TAG_SG_TEXT,
+    .oam = &sSgOam64x64,
+    .anims = sSgAnims,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy,
+};
+
+static const struct SpriteTemplate sSgCloudBackTemplate =
+{
+    .tileTag = TAG_SG_CLOUDS_BACK,
+    .paletteTag = TAG_SG_CLOUDS_PAL,
+    .oam = &sSgOam64x64,
+    .anims = sSgAnims,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_SgCloud,
+};
+
+static const struct SpriteTemplate sSgCloudFrontTemplate =
+{
+    .tileTag = TAG_SG_CLOUDS_FRONT,
+    .paletteTag = TAG_SG_CLOUDS_PAL,
+    .oam = &sSgOam64x64,
+    .anims = sSgAnims,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_SgCloud,
+};
+
+static void SoulGalleryLoadSprites(void)
+{
+    u32 i;
+    for (i = 0; sSgSpriteSheets[i].data != NULL; i++)
+        LoadSpriteSheet(&sSgSpriteSheets[i]);
+    for (i = 0; sSgSpritePalettes[i].data != NULL; i++)
+        LoadSpritePalette(&sSgSpritePalettes[i]);
+}
+
+static void SoulGalleryCreateSprites(void)
+{
+    u32 i, copy;
+    u8 spriteId;
+
+    // Lettering first so it stays in front of the front clouds
+    for (i = 0; i < SG_TEXT_COLS * SG_TEXT_ROWS; i++)
+    {
+        spriteId = CreateSprite(&sSgTextTemplate,
+                                SG_TEXT_X + (i % SG_TEXT_COLS) * 64 + 32,
+                                SG_TEXT_Y + (i / SG_TEXT_COLS) * 64 + 32, 0);
+        if (spriteId != MAX_SPRITES)
+            StartSpriteAnim(&gSprites[spriteId], i);
+    }
+    for (copy = 0; copy < 2; copy++)
+    {
+        for (i = 0; i < SG_CLOUDS_FRONT_COLS; i++)
+        {
+            spriteId = CreateSprite(&sSgCloudFrontTemplate, 0, SG_CLOUDS_FRONT_Y + 32, 1);
+            if (spriteId == MAX_SPRITES)
+                continue;
+            StartSpriteAnim(&gSprites[spriteId], i);
+            gSprites[spriteId].sSgCol = i;
+            gSprites[spriteId].sSgFront = TRUE;
+            gSprites[spriteId].sSgCopy = copy;
+            SpriteCB_SgCloud(&gSprites[spriteId]);
+        }
+        for (i = 0; i < SG_CLOUDS_BACK_COLS; i++)
+        {
+            spriteId = CreateSprite(&sSgCloudBackTemplate, 0, SG_CLOUDS_BACK_Y + 32, 2);
+            if (spriteId == MAX_SPRITES)
+                continue;
+            StartSpriteAnim(&gSprites[spriteId], i);
+            gSprites[spriteId].oam.priority = 3; // behind Tyranitar
+            gSprites[spriteId].sSgCol = i;
+            gSprites[spriteId].sSgFront = FALSE;
+            gSprites[spriteId].sSgCopy = copy;
+            SpriteCB_SgCloud(&gSprites[spriteId]);
+        }
+    }
+}
+
+#undef sSgCol
+#undef sSgFront
+#undef sSgCopy
+
+static const u8 sSgMarkingPulse[] = {22, 25, 28, 31, 28, 25};
+static const u8 sSgFlash[] = {16, 16, 16, 12, 12, 12, 12, 8, 8, 8, 8, 4, 4, 4, 4};
+
+static u16 SgGray(s32 g, u32 flash)
+{
+    if (g < 0) g = 0;
+    if (g > 31) g = 31;
+    g += ((31 - g) * flash) / 16;
+    return RGB(g, g, g);
+}
+
+static void Task_SoulGalleryTitleBg(u8 taskId)
+{
+    u32 i, flash = 0, cloudPal;
+    u16 pal[16];
+
+    if (sSgFrame == 0)
+    {
+        sSgNextFlash = 480 + (Random() % 240);
+        sSgNextEye = 240 + (Random() % 180);
+    }
+    sSgFrame++;
+
+    // Breathing: Tyranitar rises 1 px for part of every 4.5 seconds
+    i = sSgFrame % 270;
+    sSgBreath = (i >= 120 && i < 225) ? 1 : 0;
+
+    if (gPaletteFade.active)
+        return;
+
+    if (sSgFrame >= sSgNextFlash)
+    {
+        sSgFlashStart = sSgFrame;
+        sSgNextFlash = sSgFrame + 480 + (Random() % 240); // every 8-12 seconds
+    }
+    if (sSgFrame >= sSgNextEye)
+    {
+        sSgEyeStart = sSgFrame;
+        sSgNextEye = sSgFrame + 240 + (Random() % 180);
+    }
+    if (sSgFrame - sSgFlashStart < ARRAY_COUNT(sSgFlash))
+        flash = sSgFlash[sSgFrame - sSgFlashStart];
+
+    // Sky: stepped palette cycling, a slow wave through the gray levels
+    pal[0] = sSgSkyPal[0];
+    for (i = 1; i < 16; i++)
+    {
+        s32 g = sSgSkyPal[i] & 0x1F;
+        if (i <= SG_SKY_LEVELS)
+        {
+            s32 off = Sin((sSgFrame * 256 / 300 - i * 256 / SG_SKY_LEVELS) & 0xFF, 2);
+            g += (off > 1) ? 1 : (off < -1 ? -1 : off);
+        }
+        pal[i] = SgGray(g, flash);
+    }
+    LoadPalette(pal, BG_PLTT_ID(14), PLTT_SIZE_4BPP);
+
+    // Tyranitar: black body, pulsing markings, eye that blinks then flashes
+    CpuCopy16(sSgTyranitarPal, pal, PLTT_SIZE_4BPP);
+    pal[1] = RGB(0, 0, 0);
+    pal[2] = SgGray(sSgMarkingPulse[(sSgFrame / 20) % ARRAY_COUNT(sSgMarkingPulse)], 0);
+    if (sSgFrame - sSgEyeStart < 6)
+        pal[3] = SgGray(5, 0);
+    else if (sSgFrame - sSgEyeStart < 24)
+        pal[3] = SgGray(31, 0);
+    else
+        pal[3] = SgGray(29, 0);
+    LoadPalette(pal, BG_PLTT_ID(15), PLTT_SIZE_4BPP);
+
+    // Clouds share the white flash
+    cloudPal = IndexOfSpritePaletteTag(TAG_SG_CLOUDS_PAL);
+    if (cloudPal != 0xFF)
+    {
+        pal[0] = sSgCloudsPal[0];
+        for (i = 1; i < 16; i++)
+            pal[i] = SgGray(sSgCloudsPal[i] & 0x1F, flash);
+        LoadPalette(pal, OBJ_PLTT_ID(cloudPal), PLTT_SIZE_4BPP);
+    }
 }
