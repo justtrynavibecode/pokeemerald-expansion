@@ -641,6 +641,18 @@ gStdScripts_End::
 	.include "data/maps/JubilifeCity_PokemonCenter_1F/scripts.inc"
 	.include "data/maps/JubilifeCity_PokemonCenter_2F/scripts.inc"
 	.include "data/maps/JubilifeCity_Mart/scripts.inc"
+	.include "data/maps/Route203/scripts.inc"
+	.include "data/maps/OreburghCity/scripts.inc"
+	.include "data/maps/OreburghGate/scripts.inc"
+	.include "data/maps/OreburghMine/scripts.inc"
+	.include "data/maps/OreburghCity_Gym/scripts.inc"
+	.include "data/maps/OreburghCity_MiningMuseum/scripts.inc"
+	.include "data/maps/OreburghCity_House1/scripts.inc"
+	.include "data/maps/OreburghCity_House2/scripts.inc"
+	.include "data/maps/OreburghCity_House3/scripts.inc"
+	.include "data/maps/OreburghCity_PokemonCenter_1F/scripts.inc"
+	.include "data/maps/OreburghCity_PokemonCenter_2F/scripts.inc"
+	.include "data/maps/OreburghCity_Mart/scripts.inc"
 
 .if IS_FRLG
 

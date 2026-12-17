@@ -64,6 +64,8 @@ WORLD = {
     'SandgemTown': (84, 40, 40, 40),
     'Route202': (90, -4, 28, 44),
     'JubilifeCity': (74, -58, 60, 54),
+    # Phase 3
+    'Route203': (134, -42, 60, 18),
 }
 
 

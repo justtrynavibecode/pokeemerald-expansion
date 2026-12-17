@@ -79,7 +79,8 @@
     "gMapGroup_SoulGallery_Twinleaf",
     "gMapGroup_SoulGallery_Lakefront",
     "gMapGroup_SoulGallery_Sandgem",
-    "gMapGroup_SoulGallery_Jubilife"
+    "gMapGroup_SoulGallery_Jubilife",
+    "gMapGroup_SoulGallery_Oreburgh"
   ],
   "gMapGroup_TownsAndRoutes": [
     "PetalburgCity",
@@ -1173,7 +1174,11 @@
     "LakeVerity",
     "SandgemTown",
     "Route202",
-    "JubilifeCity"
+    "JubilifeCity",
+    "Route203",
+    "OreburghCity",
+    "OreburghGate",
+    "OreburghMine"
   ],
   "gMapGroup_SoulGallery_Twinleaf": [
     "TwinleafTown_PlayersHouse_1F",
@@ -1213,5 +1218,15 @@
     "JubilifeCity_PokemonCenter_1F",
     "JubilifeCity_PokemonCenter_2F",
     "JubilifeCity_Mart"
+  ],
+  "gMapGroup_SoulGallery_Oreburgh": [
+    "OreburghCity_Gym",
+    "OreburghCity_MiningMuseum",
+    "OreburghCity_House1",
+    "OreburghCity_House2",
+    "OreburghCity_House3",
+    "OreburghCity_PokemonCenter_1F",
+    "OreburghCity_PokemonCenter_2F",
+    "OreburghCity_Mart"
   ]
 }

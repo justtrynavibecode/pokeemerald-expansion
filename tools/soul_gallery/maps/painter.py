@@ -41,6 +41,21 @@ TREE = {'crownL': 0x1D4, 'crownR': 0x1D5, 'crownL_open': 0x1D6, 'crownR_open': 0
         'trunkL_end_open': 0x1E6, 'trunkR_end_open': 0x1E7,
         'tipL': 0x1CE, 'tipR': 0x1CF, 'tipL_tall': 0x1C6, 'tipR_tall': 0x1C7}
 
+# Fallarbor (dirt town) variants: dirt path and leafy trees drawn on dirt
+DIRT = 0x279
+DIRT_TUFT = 0x29F
+SAND_FALLARBOR = {'tl': 0x2E8, 't': 0x2E9, 'tr': 0x2EA, 'l': 0x2F0, 'c': 0x2F1, 'r': 0x2F2,
+                  'bl': 0x2F8, 'b': 0x2F9, 'br': 0x2FA}
+TREE_FALLARBOR = {'crownL': 0x206, 'crownR': 0x207, 'crownL_open': 0x206, 'crownR_open': 0x207,
+                  'trunkL': 0x26B, 'trunkR': 0x26C, 'trunkL_end': 0x273, 'trunkR_end': 0x274,
+                  'trunkL_end_open': 0x273, 'trunkR_end_open': 0x274}
+
+# Rocky mountain wall from the General primary (Route 116), usable with any
+# secondary tileset. A wall is mountain top rows, then a 3-row cliff face.
+MOUNTAIN_TOP = 0x071
+MOUNTAIN_FACE = (0x07C, 0x0A9, 0x091)
+CAVE_MOUTH = 0x0A7
+
 # Named stamps: (source layout, x, y, w, h, door offset or None)
 STAMPS = {
     # two-storey house with an upstairs (Littleroot style), door on the right
@@ -78,6 +93,8 @@ class Painter:
         self.sea = set()
         self.doors = {}
         self.edge_trees_continue = False   # set when the map below starts with trees
+        self.sand_tiles = SAND
+        self.tree_tiles = TREE
         self.border = border or [[TREE['crownL'], TREE['crownR']], [TREE['trunkL'], TREE['trunkR']]]
         self.fill(0, 0, w, h, fill)
 
@@ -127,7 +144,7 @@ class Painter:
             self.blocks[y][x] = v
 
     # -- stamps ---------------------------------------------------------------
-    def stamp_rect(self, layout_id, sx, sy, w, h, dx, dy, skip_mids=()):
+    def stamp_rect(self, layout_id, sx, sy, w, h, dx, dy, skip_mids=(), walk_elev=None):
         src = Layout.load(layout_id)
         base = self.meta.get('base', self.secondary)
         assert (src.primary, src.secondary) in ((self.primary, self.secondary), (self.primary, base)) or \
@@ -138,6 +155,8 @@ class Painter:
                 v = src.blocks[sy + j][sx + i]
                 if (v & 0x3FF) in skip_mids:
                     continue
+                if walk_elev is not None and not (v & 0x0C00) and (v >> 12) not in (0, 15):
+                    v = (v & 0x0FFF) | (walk_elev << 12)
                 self.put_raw(dx + i, dy + j, v)
 
     def named(self, name):
@@ -163,6 +182,27 @@ class Painter:
         return None
 
     # -- masks ----------------------------------------------------------------
+    def mountain_wall(self, x0, x1, y_top, y_face, caves=()):
+        """Mountain from y_top down to a cliff face on rows y_face..y_face+2.
+        caves: x positions of cave mouths in the bottom face row."""
+        for x in range(x0, x1 + 1):
+            for y in range(y_top, y_face):
+                self.put(x, y, MOUNTAIN_TOP, 1, 0, lock=True)
+            for k, m in enumerate(MOUNTAIN_FACE):
+                self.put(x, y_face + k, m, 1, 0, lock=True)
+        for cx in caves:
+            self.put(cx, y_face + 2, CAVE_MOUTH, 0, 0, lock=True)
+
+    def mountain_left_end(self, x, y_face):
+        """Round off the west end of a mountain_wall starting at column x
+        (copies the end of the Route 116 cliff, 5 columns wide)."""
+        top = y_face - 6
+        self.stamp_rect('LAYOUT_ROUTE116', 41, max(0, -top), 5, 9 - max(0, -top), x, max(0, top), walk_elev=3)
+        for j in range(9 - max(0, -top)):
+            for i in range(5):
+                if self.inb(x + i, max(0, top) + j):
+                    self.locked[max(0, top) + j][x + i] = True
+
     def tree(self, x, y):
         self.trees.add((x, y))
 
@@ -225,7 +265,7 @@ class Painter:
                 k = 'bl' if not w_ else 'br' if not e else 'b'
             else:
                 k = 'l' if not w_ else 'r' if not e else 'c'
-            self.put(x, y, SAND[k])
+            self.put(x, y, self.sand_tiles[k])
 
     def _resolve_pond(self):
         P = self.pond
@@ -255,7 +295,7 @@ class Painter:
         for (x, y) in B:
             if not self.inb(x, y):
                 continue
-            if self.mid(x, y) != SAND['c']:
+            if self.mid(x, y) != self.sand_tiles['c']:
                 continue          # keeps its grass edge
             if sea_or_out(x, y - 1):
                 m = SHORE_SAND['water_n']
@@ -305,7 +345,7 @@ class Painter:
             trunkL.add((x, y + 1)); trunkR.add((x + 1, y + 1))
         crown = crownL | crownR
         trunk = trunkL | trunkR
-        T = TREE
+        T = self.tree_tiles
         for (x, y) in crownL:
             self.put(x, y, T['crownL'] if (x - 1, y) in crownR else T['crownL_open'], 1, 0)
         for (x, y) in crownR:
@@ -328,7 +368,7 @@ class Painter:
                 m = T['trunkR_end_open']
             self.put(x, y, m, 1, 0)
         # crown tips poking into the cell above
-        for (x, y) in crownL | crownR:
+        for (x, y) in (crownL | crownR) if 'tipL' in T else ():
             above = (x, y - 1)
             if above in crown or above in trunk or not self.inb(*above):
                 continue
