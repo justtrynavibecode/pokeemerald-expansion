@@ -540,6 +540,33 @@ static const union AnimCmd *const sBackAnims_None[] = {
     sAnim_GeneralFrame0
 };
 
+// Soul Gallery girl: 5 back frames (0 hold ball, 1 wind-up, 2 arm up, 3 throw/point, 4 follow-through)
+static const union AnimCmd sAnimCmd_SoulGirl[] =
+{
+    ANIMCMD_FRAME(0, 20),
+    ANIMCMD_FRAME(1, 8),
+    ANIMCMD_FRAME(2, 10),
+    ANIMCMD_FRAME(3, 12),
+    ANIMCMD_FRAME(4, 50),
+    ANIMCMD_END,
+};
+
+static const union AnimCmd sAnimCmd_Point_SoulGirl[] =
+{
+    ANIMCMD_FRAME(0, 9),
+    ANIMCMD_FRAME(3, 24),
+    ANIMCMD_FRAME(3, 24),
+    ANIMCMD_FRAME(0, 50),
+    ANIMCMD_END,
+};
+
+static const union AnimCmd *const sBackAnims_SoulGirl[] =
+{
+    sAnim_GeneralFrame0,
+    sAnimCmd_SoulGirl,
+    sAnimCmd_Point_SoulGirl,
+};
+
 static const union AnimCmd *const sBackAnims_Hoenn[] =
 {
     sAnim_GeneralFrame3,
@@ -598,7 +625,7 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_MAY] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_May, gTrainerPalette_May),
-        .backPic = TRAINER_BACK_PIC(4, gTrainerBackPic_May, gTrainerPalette_May, sBackAnims_Hoenn),
+        .backPic = TRAINER_BACK_PIC(4, gTrainerBackPic_May, gTrainerPalette_May, sBackAnims_SoulGirl),
     },
     [TRAINER_PIC_RED] =
     {

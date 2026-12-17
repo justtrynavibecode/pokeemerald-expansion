@@ -15,7 +15,7 @@
 #define TRAINER_PIC_SIZE (TRAINER_PIC_WIDTH * TRAINER_PIC_HEIGHT / 2)
 
 // Red and Leaf's back pics have 5 frames, but this is presumably irrelevant in the places this is used.
-#define MAX_TRAINER_PIC_FRAMES 4
+#define MAX_TRAINER_PIC_FRAMES 5 // Soul Gallery: the girl's back pic has 5 frames
 
 enum {
     BATTLER_AFFINE_NORMAL,
