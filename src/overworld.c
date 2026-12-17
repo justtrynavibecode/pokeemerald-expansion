@@ -1941,10 +1941,10 @@ void CB2_NewGame(void)
     PlayTimeCounter_Start();
     ScriptContext_Init();
     UnlockPlayerFieldControls();
-    if (IS_FRLG)
-        gFieldCallback = FieldCB_WarpExitFadeFromBlack;
-    else
-        gFieldCallback = ExecuteTruckSequence;
+    // Soul Gallery: there is no moving truck, the game starts in the Twinleaf bedroom.
+    // Emerald's truck sequence used to run anyway: about 12 seconds of black screen and
+    // truck sounds, and it drew truck tiles over the bedroom floor.
+    gFieldCallback = FieldCB_WarpExitFadeFromBlack;
     gFieldCallback2 = NULL;
     DoMapLoadLoop(&gMain.state);
     SetFieldVBlankCallback();

@@ -83,7 +83,9 @@
     "gMapGroup_SoulGallery_Oreburgh",
     "gMapGroup_SoulGallery_Floaroma",
     "gMapGroup_SoulGallery_Eterna",
-    "gMapGroup_SoulGallery_Hearthome"
+    "gMapGroup_SoulGallery_Hearthome",
+    "gMapGroup_SoulGallery_Solaceon",
+    "gMapGroup_SoulGallery_Veilstone"
   ],
   "gMapGroup_TownsAndRoutes": [
     "PetalburgCity",
@@ -1193,7 +1195,15 @@
     "MtCoronet_South",
     "Route208",
     "Route208_BerryMastersHouse",
-    "HearthomeCity"
+    "HearthomeCity",
+    "Route209",
+    "LostTower_1F",
+    "SolaceonTown",
+    "SolaceonRuins",
+    "Route210",
+    "Route210_CafeCabin",
+    "Route215",
+    "VeilstoneCity"
   ],
   "gMapGroup_SoulGallery_Twinleaf": [
     "TwinleafTown_PlayersHouse_1F",
@@ -1276,5 +1286,25 @@
     "HearthomeCity_PokemonCenter_1F",
     "HearthomeCity_PokemonCenter_2F",
     "HearthomeCity_Mart"
+  ],
+  "gMapGroup_SoulGallery_Solaceon": [
+    "SolaceonTown_DayCare",
+    "SolaceonTown_NewsOffice",
+    "SolaceonTown_House1",
+    "SolaceonTown_House2",
+    "SolaceonTown_PokemonCenter_1F",
+    "SolaceonTown_PokemonCenter_2F",
+    "SolaceonTown_Mart"
+  ],
+  "gMapGroup_SoulGallery_Veilstone": [
+    "VeilstoneCity_DeptStore_1F",
+    "VeilstoneCity_GameCorner",
+    "VeilstoneCity_Gym",
+    "VeilstoneCity_Apartments",
+    "VeilstoneCity_House1",
+    "VeilstoneCity_House2",
+    "VeilstoneCity_House3",
+    "VeilstoneCity_PokemonCenter_1F",
+    "VeilstoneCity_PokemonCenter_2F"
   ]
 }

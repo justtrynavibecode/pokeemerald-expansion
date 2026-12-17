@@ -407,6 +407,22 @@
       "y": 24,
       "respawn_map": "MAP_HEARTHOME_CITY_POKEMON_CENTER_1F",
       "respawn_npc": "LOCALID_HEARTHOME_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_SOLACEON_TOWN",
+      "map": "MAP_SOLACEON_TOWN",
+      "x": 16,
+      "y": 21,
+      "respawn_map": "MAP_SOLACEON_TOWN_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_SOLACEON_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_VEILSTONE_CITY",
+      "map": "MAP_VEILSTONE_CITY",
+      "x": 23,
+      "y": 26,
+      "respawn_map": "MAP_VEILSTONE_CITY_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_VEILSTONE_NURSE"
     }
   ]
 }

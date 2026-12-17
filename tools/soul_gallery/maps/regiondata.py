@@ -75,6 +75,12 @@ WORLD = {
     'Route207': (274, -50, 40, 22),
     'Route208': (400, -50, 50, 22),
     'HearthomeCity': (450, -64, 50, 44),
+    # Phase 5: Hearthome to Veilstone
+    'Route209': (500, -80, 36, 46),
+    'SolaceonTown': (496, -120, 44, 40),
+    'Route210': (504, -176, 28, 56),
+    'Route215': (532, -178, 56, 24),
+    'VeilstoneCity': (588, -196, 56, 48),
 }
 
 

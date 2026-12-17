@@ -68,6 +68,37 @@ World connections added:
 
 What was walked in the emulator this session: Route 203 into Oreburgh Gate, through the cave into Oreburgh, into the Gym, Pokémon Center and Mine; Jubilife north up Route 204 (with a trainer battle) into Floaroma, east to Route 205, into Eterna Forest; Eterna Forest's north exit into Eterna City and into the Gym. Some of these runs used a test build that starts on a route, so the walk from the start of the game was not repeated.
 
+## Phase 4 (maps): Oreburgh to Hearthome ✅
+
+| Map | Status | Notes |
+|---|---|---|
+| Route 207 | Built | Dusty path from Oreburgh's east side up to the Mt. Coronet cliff. 2 trainers. |
+| Mt. Coronet (south passage) | Built | Cave from Route 207 to Route 208. Upper floors and the summit are reserved. |
+| Route 208 | Built | Pond, berry patch, Berry Master's house (daily berry gift reserved). 3 trainers. |
+| Hearthome City | Done (east edge) | Contest Hall, chapel, Amity Square, Poffin House, PC, Mart, apartments, 3 homes. Contests, Poffins and Amity walks are reserved. |
+| Hearthome Gym (Ghost) | Built | Shrine with 2 trainers. **Placeholder leader**, Relic Badge = `FLAG_BADGE03_GET`. |
+
+## Phase 5: Hearthome to Veilstone ✅
+
+| Map | Status | Notes |
+|---|---|---|
+| Route 209 | Done | East out of Hearthome, then north up a grassy slope. Pond, 2 ledges, 4 trainers, Lost Tower. |
+| Lost Tower 1F | Done | Ground floor only: you come in and leave through the door at the top. Floors 2F to 5F and Spiritomb are reserved. |
+| Solaceon Town | Done | **Working Day Care** (Emerald's day care scripts, man outside, lady inside), PC, Mart, newspaper office, 2 homes, fenced Mareep/Miltank pasture, Solaceon Ruins under the cliff. |
+| Solaceon Ruins | Done (entrance room) | Unown only. Inner chambers and the Unown puzzle are reserved. |
+| Route 210 (south) | Done | Deep tall grass, 2 ledges, 3 trainers, Cafe Cabin (Moomoo Milk shop reserved). The foggy north half to Celestic is a tree wall for now. |
+| Route 215 | Done | Always raining. 3 trainers, TM Brick Break. |
+| Veilstone City | Done | Built into the cliffs. Giggleswick Department Store (ground floor shop open), Game Corner (closed, reserved), PC, apartments, 3 homes, fountain, Giggleswick warehouse = future **Team Giggleswick HQ** (locked, guarded). West edge is a small garden so it looks right from Route 215. |
+| Veilstone Gym (Fighting) | Built + entered | Dewford's maze with 3 trainers. **Placeholder leader**, Cobble Badge = `FLAG_BADGE04_GET`. Leader battle not played yet. |
+
+World connections added:
+- Oreburgh ↔ Route 207 → Mt. Coronet (cave) → Route 208 ↔ Hearthome
+- Hearthome ↔ Route 209 ↔ Solaceon ↔ Route 210 ↔ Route 215 ↔ Veilstone
+
+What was walked in the emulator this session (test build starting in Hearthome, Route 215 or Route 209, with trainer sight and wild battles switched off in that build only): Hearthome east into Route 209, into and out of the Lost Tower, north into Solaceon, into the PC, the Day Care and the Ruins, north up Route 210 into the Cafe Cabin, east along Route 215 into Veilstone, into the Department Store, PC, Game Corner and Gym. One trainer battle on Route 209 was started and worked. Phase 4 maps other than Hearthome's east side were not walked this session.
+
+Fix this session: new games no longer run Emerald's moving-truck sequence in the bedroom (about 12 seconds of black screen with truck sounds, and truck tiles drawn on the bedroom floor). See `CB2_NewGame` in `src/overworld.c`.
+
 ## Placeholders to replace (search the scripts for these tags)
 - `PLACEHOLDER STARTER PICK`: three balls in Dank's lab. The species list is `STARTERS` in `areas/sandgem.py`.
 - `PLACEHOLDER GATE`: the "you need a Pokémon" check at Sandgem's north exit.
@@ -86,7 +117,7 @@ What was walked in the emulator this session: Route 203 into Oreburgh Gate, thro
   - TV station
 - `GIGGLESWICK MINI BASE 1 (Phase 4)`: Jubilife Tech Store back room.
 - `GIGGLESWICK MINI BASE 2 (Phase 4)`: Eterna reserved lot.
-- `PLACEHOLDER GYM LEADER`: Oreburgh and Eterna leaders. Name shows as LEADER, signs say ???, teams in `TRAINER_SG_OREBURGH_LEADER` / `TRAINER_SG_ETERNA_LEADER`.
+- `PLACEHOLDER GYM LEADER`: Oreburgh, Eterna, Hearthome and Veilstone leaders. Name shows as LEADER, signs say ???, teams in `TRAINER_SG_OREBURGH_LEADER` / `TRAINER_SG_ETERNA_LEADER`.
 - `RESERVED`: Oreburgh Mine deeper floors, Ravaged Path (Rock Smash), Floaroma Meadow, Valley Windworks event, Old Chateau, Eterna statue plaza, Underground, bike gift, fossil revival.
 - Trainer teams are placeholders. They live in `src/data/trainers.party` under `TRAINER_SG_*`.
 
@@ -107,10 +138,12 @@ What was walked in the emulator this session: Route 203 into Oreburgh Gate, thro
   - See `FLAG_SG_*` in `include/constants/flags.h`.
 
 ## Next
-- Phase 4: Team Giggleswick tileset, Veilstone HQ, mini bases with tracking flags.
+- Route 214, Valor Lakefront, Pastoria City (Water gym), Route 213, Lake Valor, Route 212 (Hearthome south).
+- Route 206, Wayward Cave and Route 211 (Eterna to Mt. Coronet).
+- Team Giggleswick tileset, Veilstone HQ, mini bases with tracking flags.
 - Later phases: remaining cities, gyms, dungeons, Battle Zone, Sinnoh region map.
 
-_Last updated: Phase 3 session._
+_Last updated: Phase 5 session._
 
 ## NPC graphics overhaul (Dec 16)
 All generic human NPCs on every map now use the Platinum NPC sheet. No map, script, coordinate or flag changed. See `NPC_SPRITE_GUIDE.md` and `NPC_REPLACEMENT_LIST.md`.

@@ -18,6 +18,11 @@
       "map": "MAP_ROUTE208",
       "offset": 14,
       "direction": "left"
+    },
+    {
+      "map": "MAP_ROUTE209",
+      "offset": -16,
+      "direction": "right"
     }
   ],
   "object_events": [

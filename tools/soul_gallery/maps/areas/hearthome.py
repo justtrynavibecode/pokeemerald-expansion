@@ -28,7 +28,8 @@ def paint():
     p.forest(0, 2, 2, 40)
     p.forest(48, 2, 2, 40)
     p.clear_trees(0, 26, 2, 2)      # west: Route 208 (rows 26..27)
-    # FUTURE CONNECTIONS: Route 209 (east), Route 212 (south).
+    p.clear_trees(48, 26, 2, 2)     # east: Route 209 (rows 26..27)
+    # FUTURE CONNECTION: Route 212 (south).
     # Amity Square (north-east park)
     p.forest(30, 3, 2, 14)
     p.pond_rect(36, 6, 7, 4)
@@ -37,8 +38,8 @@ def paint():
     # paved plazas and streets
     p.fill(2, 18, 28, 24, PAVE)
     p.fill(32, 18, 16, 24, PAVE)
-    p.fill(2, 26, 46, 2, PAVE)
-    p.sand_rect(2, 26, 46, 2)
+    p.fill(2, 26, 48, 2, PAVE)
+    p.sand_rect(2, 26, 48, 2)
     p.sand_rect(24, 3, 2, 39)
     p.resolve()
     flowers(p, [(33, 4), (34, 4), (44, 4), (45, 4), (33, 15), (45, 15), (40, 13), (41, 13), (38, 14), (43, 14)])
