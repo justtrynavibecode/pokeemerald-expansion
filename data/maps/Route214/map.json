@@ -79,7 +79,22 @@
       "flag": "FLAG_SG_ITEM_ROUTE214_ZINC"
     }
   ],
-  "warp_events": [],
+  "warp_events": [
+    {
+      "x": 6,
+      "y": 32,
+      "elevation": 0,
+      "dest_map": "MAP_MANIAC_TUNNEL",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 30,
+      "y": 14,
+      "elevation": 0,
+      "dest_map": "MAP_SPRING_PATH",
+      "dest_warp_id": "0"
+    }
+  ],
   "coord_events": [],
   "bg_events": [
     {

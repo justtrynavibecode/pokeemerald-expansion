@@ -983,11 +983,17 @@
 #define TRAINER_SG_MT_CORONET_2F            975 // Soul Gallery
 #define TRAINER_SG_MT_CORONET_3F            976 // Soul Gallery
 #define TRAINER_SG_MT_CORONET_SUMMIT        977 // Soul Gallery
+#define TRAINER_SG_SNOWPOINT_TEMPLE         978 // Soul Gallery
+#define TRAINER_SG_MANIAC_TUNNEL            979 // Soul Gallery
+#define TRAINER_SG_SPRING_PATH              980 // Soul Gallery
+#define TRAINER_SG_RAVAGED_PATH             981 // Soul Gallery
+#define TRAINER_SG_OLD_CHATEAU_HALL         982 // Soul Gallery
+#define TRAINER_SG_OLD_CHATEAU_EAST         983 // Soul Gallery
 // NOTE: Because each Trainer uses a flag to determine when they are defeated, there is only space for 9 additional trainers before trainer flag space overflows
 //       More space can be made by shifting flags around in constants/flags.h or changing how trainer flags are handled
 //       MAX_TRAINERS_COUNT can be increased but will take up additional saveblock space
 
-#define TRAINERS_COUNT_EMERALD     978
+#define TRAINERS_COUNT_EMERALD     984
 #define MAX_TRAINERS_COUNT_EMERALD 1000 // Soul Gallery: room for new trainers (was 864)
 
 #if IS_FRLG

@@ -142,13 +142,13 @@ static const u8 sRegionMapPlayerIcon_LeafGfx[] = INCGFX_U8("graphics/pokenav/reg
 static const mapsec_u16_t sRegionMap_SpecialPlaceLocations[][2] =
 {
     {MAPSEC_UNDERWATER_105,             MAPSEC_ROUTE_105},
-    {MAPSEC_UNDERWATER_124,             MAPSEC_SINNOH_LEAGUE},
+    {MAPSEC_SPRING_PATH,             MAPSEC_SINNOH_LEAGUE},
     #ifdef BUGFIX
     {MAPSEC_UNDERWATER_125,             MAPSEC_ROUTE_223},
     #else
     {MAPSEC_UNDERWATER_125,             MAPSEC_LAKE_ACUITY}, // BUG: Map will incorrectly display the name of Route 129 when diving on Route 125 (for Marine Cave only)
     #endif
-    {MAPSEC_UNDERWATER_126,             MAPSEC_SUNYSHORE_CITY},
+    {MAPSEC_OLD_CHATEAU,             MAPSEC_SUNYSHORE_CITY},
     {MAPSEC_UNDERWATER_127,             MAPSEC_ROUTE_222},
     {MAPSEC_UNDERWATER_128,             MAPSEC_SNOWPOINT_CITY},
     {MAPSEC_UNDERWATER_129,             MAPSEC_LAKE_ACUITY},
@@ -1338,7 +1338,7 @@ static void InitMapBasedOnPlayerLocation(void)
             x = 0;
         break;
     case MAPSEC_SUNYSHORE_CITY:
-    case MAPSEC_UNDERWATER_126:
+    case MAPSEC_OLD_CHATEAU:
         x = 0;
         if (gSaveBlock1Ptr->pos.x > 32)
             x++;

@@ -27,7 +27,7 @@ Route214_EventScript_TunnelSign::
 
 Route214_Text_TunnelSign:
 	.string "MANIAC TUNNEL\p"
-	.string "Closed. Somebody is still digging in\n"
+	.string "Somebody is still digging in\n"
 	.string "there...$"
 
 Route214_EventScript_SpringSign::
@@ -36,10 +36,7 @@ Route214_EventScript_SpringSign::
 
 Route214_Text_SpringSign:
 	.string "SPRING PATH\p"
-	.string "The way to Sendoff Spring. Closed\n"
-	.string "for now.$"
-
-@ RESERVED: Maniac Tunnel (cave at 6, 32) and Spring Path / Sendoff Spring (cave at 30, 14).
+	.string "The way to Sendoff Spring.$"
 
 Route214_EventScript_RuinManiac::
 	trainerbattle_single TRAINER_SG_ROUTE214_RUIN_MANIAC, Route214_Text_RuinManiacIntro, Route214_Text_RuinManiacDefeat

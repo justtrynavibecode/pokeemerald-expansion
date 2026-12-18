@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 from painter import Painter, layout_id
 from mapdef import MapDef
 import regiondata as R
-from areas.common import flowers
+from areas.common import populate, flowers
 
 GROUP_OUT = 'gMapGroup_SoulGallery_Overworld'
 TS = 'gTileset_SgTown'
@@ -73,10 +73,10 @@ def build():
     R.add_mapsec('MAPSEC_RAVAGED_PATH', 'RAVAGED PATH')
     m = MapDef('Route204', layout_id('Route204'), 'MAPSEC_ROUTE_204', music='MUS_ROUTE104',
                map_type='MAP_TYPE_ROUTE')
-    cave = MapDef('RavagedPath', 'LAYOUT_GRANITE_CAVE_STEVENS_ROOM', 'MAPSEC_RAVAGED_PATH',
+    cave = MapDef('RavagedPath', 'LAYOUT_ALTERING_CAVE', 'MAPSEC_RAVAGED_PATH',
                   music='MUS_CAVE_OF_ORIGIN', map_type='MAP_TYPE_UNDERGROUND', indoor=True, show_name=True)
     wi = m.warp(CAVE[0], CAVE[1], cave.id, 0)
-    cave.warp(7, 3, m.id, wi)
+    cave.warp(18, 22, m.id, wi)
     m.sign(15, 46, 'SouthSign', 'ROUTE 204\n\nNorth: Floaroma Town\nSouth: Jubilife City')
     m.sign(15, 3, 'NorthSign', 'ROUTE 204\n\nFloaroma Town is just ahead!')
     m.sign(9, 31, 'CaveSign', 'RAVAGED PATH\n\nCaution: falling rocks!')
@@ -112,12 +112,18 @@ def build():
     R.alloc_flag('FLAG_SG_HIDDEN_ROUTE204_HONEY')
     m.hidden_item(22, 18, 'ITEM_HONEY', 'FLAG_SG_HIDDEN_ROUTE204_HONEY')
 
-    cave.npc('OBJ_EVENT_GFX_HIKER', 6, 8, 'Hiker',
-             "The Ravaged Path goes much deeper than this.\n\n"
-             "Rocks block the way, though. You'd need a Pokemon that can smash them.",
-             rx=1, ry=1, comment='RESERVED: the rest of Ravaged Path (Rock Smash).')
+    cave.npc('OBJ_EVENT_GFX_HIKER', 16, 15, 'Hiker',
+             "The Ravaged Path winds all the way up to the old rockslide.\n\n"
+             "Watch your step on the loose rocks!",
+             rx=1, ry=1)
     R.alloc_flag('FLAG_SG_ITEM_RAVAGED_PATH_TM')
-    cave.item_ball(10, 10, 'ITEM_ESCAPE_ROPE', 'FLAG_SG_ITEM_RAVAGED_PATH_TM')
+    cave.item_ball(4, 13, 'ITEM_ESCAPE_ROPE', 'FLAG_SG_ITEM_RAVAGED_PATH_TM')
+    populate(cave, trainers=[
+        ('OBJ_EVENT_GFX_HIKER', 26, 12, 'MOVEMENT_TYPE_FACE_LEFT', 'TRAINER_SG_RAVAGED_PATH', 'ROCKY',
+         'Hiker', 'Hiker', 'Male', [('Geodude', 9), ('Zubat', 9)],
+         "Whoa, a visitor! Let's battle before the ceiling falls in!", 'Rocks everywhere...',
+         "Up on the ledge there's something shiny. I'm too big to fit.")],
+        items=[(7, 2, 'ITEM_TM_SANDSTORM')], hidden=[(1, 15, 'ITEM_POTION')])
 
     m.save(GROUP_OUT, HEADER % 'Route 204')
     cave.save(GROUP_OUT, HEADER % 'Ravaged Path')

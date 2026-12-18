@@ -12,7 +12,7 @@ import painter as P
 from painter import Painter, layout_id
 from mapdef import MapDef
 import regiondata as R
-from areas.common import flowers, link_door, pokemon_center, poke_mart
+from areas.common import flowers, link_door, pokemon_center, poke_mart, passage, populate
 
 GROUP_OUT = 'gMapGroup_SoulGallery_Overworld'
 GROUP_IN = 'gMapGroup_SoulGallery_Solaceon'
@@ -87,11 +87,13 @@ def build():
                      ['ITEM_POKE_BALL', 'ITEM_GREAT_BALL', 'ITEM_POTION', 'ITEM_SUPER_POTION',
                       'ITEM_ANTIDOTE', 'ITEM_PARALYZE_HEAL', 'ITEM_AWAKENING', 'ITEM_BURN_HEAL',
                       'ITEM_ICE_HEAL', 'ITEM_REVIVE', 'ITEM_ESCAPE_ROPE', 'ITEM_REPEL', 'ITEM_SUPER_REPEL'])
-    ruins = MapDef('SolaceonRuins', 'LAYOUT_DESERT_RUINS', 'MAPSEC_SOLACEON_RUINS', music='MUS_SEALED_CHAMBER',
+    ruins = MapDef('SolaceonRuins', 'LAYOUT_ANCIENT_TOMB', 'MAPSEC_SOLACEON_RUINS', music='MUS_SEALED_CHAMBER',
                    map_type='MAP_TYPE_UNDERGROUND', indoor=True, show_name=True)
     wi = town.warp(RUINS[0], RUINS[1], ruins.id, 0)
     ruins.warp(8, 29, town.id, wi)
-    ruins.add_script('@ RESERVED: Solaceon Ruins inner chambers and the Unown puzzle.\n')
+    ruins.warp(8, 20, ruins.id, 2)          # the doorway up to the back room
+    ruins.warp(8, 11, ruins.id, 1)
+    build_chambers(ruins)
 
     town.sign(23, 35, 'TownSign', 'SOLACEON TOWN\n\nA town where people and Pokemon help each other out.')
     town.sign(33, 10, 'DayCareSign', 'POKEMON DAY CARE\n\nLet us raise your Pokemon for you!')
@@ -126,15 +128,38 @@ def build():
     h2.npc('OBJ_EVENT_GFX_OLD_MAN', 6, 4, 'Grandpa',
            "Solaceon was here before Veilstone or Hearthome. The ruins are even older.", rx=1, ry=1)
     ruins.npc('OBJ_EVENT_GFX_SCIENTIST_1', 8, 26, 'Researcher',
-              "These ruins go deep underground. The inner rooms are closed while we study them.",
+              "These ruins go deep underground.\n\nIn the back room, the Unown letters on the wall sometimes glow. Touch them, if you dare!",
               movement='MOVEMENT_TYPE_FACE_DOWN', rx=0, ry=0)
 
     town.save(GROUP_OUT, HEADER % 'Solaceon Town')
-    ruins.save(GROUP_OUT, HEADER % 'Solaceon Ruins')
+    for m in (ruins, CHAMBERS['chamber'], CHAMBERS['altar']):
+        m.save(GROUP_OUT, HEADER % m.name.replace('_', ' '))
+        R.set_encounters(m.id, 'g' + m.name.replace('_', ''), land=[('UNOWN', 20, 22)] * 12)
     for m in (daycare, news, h1, h2, pc1, pc2, mart):
         m.save(GROUP_IN, HEADER % m.name.replace('_', ' '))
-    R.set_encounters('MAP_SOLACEON_RUINS', 'gSolaceonRuins', land=[('UNOWN', 20, 22)] * 12)
     return town
+
+
+CHAMBERS = {}
+
+
+def build_chambers(ruins):
+    """The glowing wall in the back room leads to two inner chambers (Sealed Chamber's rooms)."""
+    chamber = MapDef('SolaceonRuins_Chamber', 'LAYOUT_SEALED_CHAMBER_OUTER_ROOM', 'MAPSEC_SOLACEON_RUINS',
+                     music='MUS_SEALED_CHAMBER', map_type='MAP_TYPE_UNDERGROUND', indoor=True)
+    altar = MapDef('SolaceonRuins_Altar', 'LAYOUT_SEALED_CHAMBER_INNER_ROOM', 'MAPSEC_SOLACEON_RUINS',
+                   music='MUS_SEALED_CHAMBER', map_type='MAP_TYPE_UNDERGROUND', indoor=True)
+    chamber.warp(10, 2, altar.id, 0)
+    altar.warp(10, 19, chamber.id, 0)
+    passage(ruins, 8, 2, 'GlowingWall',
+            "Unown letters are carved all over the wall. They start to glow...\n\nReach out and touch them?",
+            chamber.id, 10, 16)
+    passage(chamber, 10, 17, 'WayBack', "A faint light shines in the water.\n\nStep into it and go back?",
+            ruins.id, 8, 4)
+    populate(chamber, items=[(4, 3, 'ITEM_ODD_KEYSTONE')], hidden=[(16, 13, 'ITEM_STAR_PIECE')])
+    populate(altar, items=[(4, 3, 'ITEM_RARE_CANDY'), (16, 3, 'ITEM_TM_HIDDEN_POWER')])
+    altar.add_script('@ RESERVED STORY EVENT: the Unown altar (centre of the room).\n')
+    CHAMBERS.update(chamber=chamber, altar=altar)
 
 
 if __name__ == '__main__':

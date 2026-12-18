@@ -16,7 +16,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 from painter import Painter, layout_id, copy_layout
 from mapdef import MapDef
 import regiondata as R
-from areas.common import flowers, link_door, pokemon_center, poke_mart
+from areas.common import flowers, link_door, pokemon_center, poke_mart, passage, populate
 from areas.jubilife import put_building
 from areas.veilstone import gym_building
 
@@ -322,7 +322,8 @@ def build_city():
     city.item_ball(42, 46, 'ITEM_MAX_REVIVE', 'FLAG_SG_ITEM_SNOWPOINT_MAX_REVIVE')
     temple.npc('OBJ_EVENT_GFX_OLD_MAN', 4, 9, 'Monk',
                "This temple is older than the town. Something very big sleeps deep below.\n\n"
-               "Only the Gym Leader may go down.", movement='MOVEMENT_TYPE_FACE_DOWN', rx=0, ry=0)
+               "Only those the Gym Leader trusts may go down.", movement='MOVEMENT_TYPE_FACE_DOWN', rx=0, ry=0)
+    build_temple_depths(temple)
     h1.npc('OBJ_EVENT_GFX_WOMAN_1', 7, 4, 'Mom',
            "Hot cocoa? Every house in Snowpoint always has a pot of cocoa ready.", rx=1, ry=1)
     h2.npc('OBJ_EVENT_GFX_MAN_3', 4, 4, 'Man',
@@ -412,3 +413,27 @@ def build():
 
 if __name__ == '__main__':
     build()
+
+
+def build_temple_depths(temple):
+    """Snowpoint Temple's frozen lower hall (Shoal Cave's ice room). Open with the Icicle Badge."""
+    depths = MapDef('SnowpointTemple_B1F', 'LAYOUT_SHOAL_CAVE_LOW_TIDE_ICE_ROOM', 'MAPSEC_SNOWPOINT_CITY',
+                    music='MUS_SEALED_CHAMBER', map_type='MAP_TYPE_UNDERGROUND', indoor=True, show_name=False)
+    back = temple.arrival(5, 3)
+    depths.warp(17, 10, temple.id, back)
+    passage(temple, 5, 2, 'StairsDown', "Stone stairs lead down into the cold.\n\nGo down?",
+            depths.id, 17, 11, need_flag='FLAG_BADGE07_GET',
+            locked_text="Stone stairs lead down into the cold, but a monk's rope blocks the way.\n\n"
+                        "The Snowpoint Gym Leader's Badge might change his mind.")
+    populate(depths, trainers=[
+        ('OBJ_EVENT_GFX_EXPERT_F', 14, 24, 'MOVEMENT_TYPE_FACE_LEFT', 'TRAINER_SG_SNOWPOINT_TEMPLE', 'YUKI',
+         'Expert', 'Expert F', 'Female', [('Glalie', 44), ('Froslass', 44), ('Mamoswine', 45)],
+         "You may walk the frozen hall, but only after you get past me!", 'The ice yields to you.',
+         "The giant at the bottom of the temple moved the continents, they say. Let it sleep.")],
+        items=[(3, 2, 'ITEM_NEVER_MELT_ICE'), (12, 27, 'ITEM_ULTRA_BALL')])
+    depths.add_script('@ RESERVED STORY EVENT: the sleeping giant (Regigigas) of Snowpoint Temple.\n')
+    depths.save(GROUP_OUT, HEADER % 'Snowpoint Temple B1F')
+    R.set_encounters(depths.id, 'gSnowpointTempleB1F', land=[
+        ('SNEASEL', 40, 42), ('GOLBAT', 40, 42), ('SNOVER', 40, 42), ('SNEASEL', 41, 43),
+        ('SNORUNT', 41, 43), ('GLALIE', 42, 44), ('SWINUB', 40, 42), ('PILOSWINE', 42, 44),
+        ('SNORUNT', 42, 42), ('GRAVELER', 42, 44), ('GLALIE', 44, 44), ('PILOSWINE', 44, 44)])

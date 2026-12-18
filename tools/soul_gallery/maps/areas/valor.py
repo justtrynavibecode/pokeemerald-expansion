@@ -18,7 +18,7 @@ import painter as P
 from painter import Painter, layout_id
 from mapdef import MapDef
 import regiondata as R
-from areas.common import flowers, link_door
+from areas.common import flowers, link_door, populate
 from areas.jubilife import put_building
 
 GROUP_OUT = 'gMapGroup_SoulGallery_Overworld'
@@ -89,9 +89,9 @@ def build_214():
                map_type='MAP_TYPE_ROUTE')
     m.sign(16, 3, 'NorthSign', 'ROUTE 214\n\nNorth: Veilstone City\nSouth: Valor Lakefront')
     m.sign(26, 55, 'SouthSign', 'ROUTE 214\n\nValor Lakefront is just ahead!')
-    m.sign(8, 33, 'TunnelSign', 'MANIAC TUNNEL\n\nClosed. Somebody is still digging in there...')
-    m.sign(31, 15, 'SpringSign', 'SPRING PATH\n\nThe way to Sendoff Spring. Closed for now.')
-    m.add_script('@ RESERVED: Maniac Tunnel (cave at 6, 32) and Spring Path / Sendoff Spring (cave at 30, 14).\n')
+    m.sign(8, 33, 'TunnelSign', 'MANIAC TUNNEL\n\nSomebody is still digging in there...')
+    m.sign(31, 15, 'SpringSign', 'SPRING PATH\n\nThe way to Sendoff Spring.')
+    build_214_caves(m)
     t1 = R.add_trainer('TRAINER_SG_ROUTE214_RUIN_MANIAC', 'GRANT', 'Ruin Maniac', 'Ruin Maniac', 'Male',
                        [('Geodude', 27), ('Sandshrew', 27), ('Graveler', 28)])
     t2 = R.add_trainer('TRAINER_SG_ROUTE214_POKEMANIAC', 'NIGEL', 'Pokemaniac', 'Pokemaniac', 'Male',
@@ -350,3 +350,50 @@ def build():
 
 if __name__ == '__main__':
     build()
+
+
+def build_214_caves(m):
+    """Maniac Tunnel (Desert Underpass, a long dug-out tunnel) and Spring Path, which leads
+    through a cave (Terra Cave's entrance) to Turnback Cave's hidden pool (Terra Cave's end)."""
+    R.add_mapsec('MAPSEC_SPRING_PATH', 'SPRING PATH')
+    tun = MapDef('ManiacTunnel', 'LAYOUT_DESERT_UNDERPASS', 'MAPSEC_ROUTE_214', music='MUS_CAVE_OF_ORIGIN',
+                 map_type='MAP_TYPE_UNDERGROUND', indoor=True, show_name=True)
+    spring = MapDef('SpringPath', 'LAYOUT_TERRA_CAVE_ENTRANCE', 'MAPSEC_SPRING_PATH', music='MUS_CAVE_OF_ORIGIN',
+                    map_type='MAP_TYPE_UNDERGROUND', indoor=True, show_name=True)
+    turn = MapDef('TurnbackCave', 'LAYOUT_TERRA_CAVE_END', 'MAPSEC_SPRING_PATH', music='MUS_SEALED_CHAMBER',
+                  map_type='MAP_TYPE_UNDERGROUND', indoor=True, show_name=True)
+    ti = m.warp(6, 32, tun.id, 0)
+    tun.warp(10, 12, m.id, ti)
+    si = m.warp(30, 14, spring.id, 0)
+    spring.warp(8, 18, m.id, si)
+    spring.warp(14, 1, turn.id, 0)
+    turn.warp(5, 4, spring.id, 1)
+    tun.npc('OBJ_EVENT_GFX_MANIAC', 14, 10, 'Digger',
+            "I've been digging this tunnel for years! I want to find the Underground's deepest secret!\n\n"
+            "It keeps getting longer. The secret keeps getting further away.",
+            movement='MOVEMENT_TYPE_FACE_LEFT', rx=0, ry=0)
+    populate(tun, trainers=[
+        ('OBJ_EVENT_GFX_HIKER', 64, 10, 'MOVEMENT_TYPE_FACE_LEFT', 'TRAINER_SG_MANIAC_TUNNEL', 'DUG',
+         'Ruin Maniac', 'Ruin Maniac', 'Male', [('Gligar', 30), ('Dugtrio', 31)],
+         "Dig, dig, battle! That's the tunnel life!", 'Dug myself a hole...',
+         "The far end of the tunnel has the best rocks. Probably.")],
+        items=[(127, 10, 'ITEM_RARE_BONE'), (30, 8, 'ITEM_TM_DIG')], hidden=[(100, 9, 'ITEM_NUGGET')])
+    populate(spring, trainers=[
+        ('OBJ_EVENT_GFX_HEX_MANIAC', 6, 13, 'MOVEMENT_TYPE_FACE_RIGHT', 'TRAINER_SG_SPRING_PATH', 'NOVA',
+         'Hex Maniac', 'Hex Maniac', 'Female', [('Banette', 46), ('Mismagius', 47)],
+         "The spring past this cave is where Pokemon say goodbye. And where Trainers say hello!",
+         'Goodbye, then...', "Deeper in, the cave twists and turns back on itself. Don't get lost.")],
+        items=[(16, 15, 'ITEM_SPELL_TAG')])
+    populate(turn, items=[(11, 2, 'ITEM_REVIVE')])
+    turn.add_script('@ RESERVED STORY EVENT: Sendoff Spring and the Turnback Cave legend (the reverse world).\n')
+    for x in (tun, spring, turn):
+        x.save(GROUP_OUT, HEADER % x.name)
+    R.set_encounters(tun.id, 'gManiacTunnel', land=[
+        ('GEODUDE', 28, 30), ('ZUBAT', 28, 30), ('DIGLETT', 28, 30), ('GEODUDE', 29, 31),
+        ('GOLBAT', 29, 31), ('DUGTRIO', 30, 30), ('GRAVELER', 30, 31), ('GLIGAR', 29, 31),
+        ('NOSEPASS', 30, 30), ('DUGTRIO', 31, 31), ('GRAVELER', 31, 31), ('GLIGAR', 31, 31)])
+    deep = [('GOLBAT', 45, 47), ('GRAVELER', 45, 47), ('HAUNTER', 45, 47), ('MISDREAVUS', 46, 48),
+            ('GOLBAT', 46, 48), ('BRONZONG', 46, 48), ('HAUNTER', 47, 47), ('GRAVELER', 47, 48),
+            ('MISDREAVUS', 48, 48), ('BRONZONG', 48, 48), ('GOLBAT', 48, 48), ('HAUNTER', 48, 48)]
+    R.set_encounters(spring.id, 'gSpringPath', land=deep)
+    R.set_encounters(turn.id, 'gTurnbackCave', land=deep)

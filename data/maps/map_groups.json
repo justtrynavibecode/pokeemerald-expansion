@@ -1255,7 +1255,20 @@
     "MtCoronet_4F",
     "MtCoronet_5F",
     "MtCoronet_Summit",
-    "SpearPillar"
+    "SpearPillar",
+    "SolaceonRuins_Chamber",
+    "SolaceonRuins_Altar",
+    "SnowpointTemple_B1F",
+    "ManiacTunnel",
+    "SpringPath",
+    "TurnbackCave",
+    "OldChateau",
+    "OldChateau_EastWing",
+    "OldChateau_WestWing",
+    "OldChateau_Cellar",
+    "OldChateau_Kitchen",
+    "OldChateau_Study",
+    "OldChateau_Bedrooms"
   ],
   "gMapGroup_SoulGallery_Twinleaf": [
     "TwinleafTown_PlayersHouse_1F",

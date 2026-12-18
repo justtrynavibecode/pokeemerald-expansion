@@ -176,6 +176,18 @@ class MapDef:
                            'dest_warp_id': str(dest_warp_id)})
         return len(self.warps) - 1
 
+    def arrival(self, x, y):
+        """A landing spot for warps from elsewhere, on a plain tile (stepping on it does nothing).
+        Listed in arrival_only.json so qa.py doesn't flag it. Returns the warp index."""
+        path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'arrival_only.json')
+        known = json.load(open(path)) if os.path.exists(path) else []
+        if [self.name, x, y] not in known:
+            known.append([self.name, x, y])
+            with open(path, 'w') as f:
+                json.dump(sorted(known), f, indent=1)
+                f.write('\n')
+        return self.warp(x, y, self.id, 0)
+
     def coord(self, x, y, script, var='VAR_TEMP_1', var_value='0', elevation=3):
         self.coords.append({'type': 'trigger', 'x': x, 'y': y, 'elevation': elevation,
                             'var': var, 'var_value': str(var_value), 'script': script})

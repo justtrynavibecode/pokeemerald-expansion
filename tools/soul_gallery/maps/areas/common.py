@@ -165,3 +165,23 @@ def populate(f, trainers=(), items=(), hidden=()):
         flag = 'FLAG_SG_HIDDEN_%s_%s' % (f.name.upper(), item.replace('ITEM_', ''))
         R.alloc_flag(flag)
         f.hidden_item(x, y, item, flag)
+
+
+def passage(m, x, y, name, text, dest_map, dx, dy, elevation=0, need_flag=None, locked_text=None):
+    """A spot you face and press A on to go somewhere else (a sealed door, a gap in the trees,
+    stairs the layout doesn't have). `text` is asked as a yes/no question. With need_flag,
+    `locked_text` is shown instead until that flag is set."""
+    from mapdef import text_block
+    lbl = m.label('EventScript', name)
+    tl = m.label('Text', name)
+    gate = ''
+    if need_flag:
+        gate = '\tgoto_if_unset %s, %s_Locked\n' % (need_flag, lbl)
+    body = ('%s::\n\tlockall\n%s\tmsgbox %s, MSGBOX_YESNO\n\tgoto_if_eq VAR_RESULT, NO, %s_No\n'
+            '\tclosemessage\n\tplayse SE_EXIT\n\twarp %s, %d, %d\n\twaitstate\n\treleaseall\n\tend\n\n'
+            '%s_No::\n\treleaseall\n\tend\n\n%s' % (lbl, gate, tl, lbl, dest_map, dx, dy, lbl, text_block(tl, text)))
+    if need_flag:
+        body += ('\n%s_Locked::\n\tmsgbox %s_LockedText, MSGBOX_DEFAULT\n\treleaseall\n\tend\n\n%s'
+                 % (lbl, tl, text_block(tl + '_LockedText', locked_text)))
+    m.add_script(body)
+    m.bg(x, y, lbl, elevation=elevation)

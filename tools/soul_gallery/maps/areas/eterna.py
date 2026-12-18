@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 from painter import Painter, layout_id
 from mapdef import MapDef
 import regiondata as R
-from areas.common import link_door, pokemon_center, poke_mart, flowers
+from areas.common import link_door, pokemon_center, poke_mart, flowers, clone_chain, passage, populate
 from areas.jubilife import put_building, RB
 
 GROUP_OUT = 'gMapGroup_SoulGallery_Overworld'
@@ -156,7 +156,7 @@ def build():
                    'The whispers have gone quiet...',
                    "There's an old building deep in the woods. Something lives there...",
                    movement='MOVEMENT_TYPE_FACE_DOWN', sight=2)
-    forest.add_script('@ RESERVED: Old Chateau entrance (needs Cut). Add it with the Phase 6 dungeons.\n')
+    build_chateau(forest)
     R.alloc_flag('FLAG_SG_ITEM_ETERNA_FOREST_ANTIDOTE')
     forest.item_ball(4, 14, 'ITEM_ANTIDOTE', 'FLAG_SG_ITEM_ETERNA_FOREST_ANTIDOTE')
     R.alloc_flag('FLAG_SG_ITEM_ETERNA_FOREST_GREAT_BALL')
@@ -271,3 +271,45 @@ def build_gym(gym):
 
 if __name__ == '__main__':
     build()
+
+
+def build_chateau(forest):
+    """The Old Chateau, hidden at the end of a dead-end path in Eterna Forest (x 26, y 6).
+
+    Its rooms are the Abandoned Ship's (both floors). Face the gap in the trees and press A to
+    go in; the doors at the bottom of the hall lead back out to that spot.
+    RESERVED: the TV in the back room (Rotom) and the ghost girl."""
+    R.add_mapsec('MAPSEC_OLD_CHATEAU', 'OLD CHATEAU')
+    back = forest.arrival(26, 6)
+    out = (forest.id, back)
+    S = 'AbandonedShip_'
+    fl = clone_chain([(S + 'Corridors_1F', 'OldChateau'), (S + 'Rooms_1F', 'OldChateau_EastWing'),
+                      (S + 'Rooms2_1F', 'OldChateau_WestWing'), (S + 'Corridors_B1F', 'OldChateau_Cellar'),
+                      (S + 'Rooms2_B1F', 'OldChateau_Kitchen'), (S + 'Room_B1F', 'OldChateau_Study'),
+                      (S + 'Rooms_B1F', 'OldChateau_Bedrooms')],
+                     'MAPSEC_OLD_CHATEAU', 'MUS_ABANDONED_SHIP', map_type='MAP_TYPE_INDOOR',
+                     outside={(S + 'Corridors_1F', i): out for i in range(4)})
+    passage(forest, 26, 5, 'Chateau', "Behind the trees stands an old, dark mansion.\n\nGo inside?",
+            'MAP_OLD_CHATEAU', 9, 10)
+    hall = fl['OldChateau']
+    populate(hall, trainers=[
+        ('OBJ_EVENT_GFX_HEX_MANIAC', 17, 6, 'MOVEMENT_TYPE_FACE_LEFT', 'TRAINER_SG_OLD_CHATEAU_HALL', 'MAVIS',
+         'Hex Maniac', 'Hex Maniac', 'Female', [('Gastly', 15), ('Gastly', 15)],
+         "Welcome... to the chateau... Nobody has lived here for a hundred years...", 'Eek!',
+         "Sometimes the TV in the back room turns itself on. Nobody plugged it in.")],
+        items=[(0, 3, 'ITEM_SUPER_POTION')])
+    populate(fl['OldChateau_EastWing'], trainers=[
+        ('OBJ_EVENT_GFX_PSYCHIC_M', 14, 5, 'MOVEMENT_TYPE_FACE_DOWN', 'TRAINER_SG_OLD_CHATEAU_EAST', 'SILAS',
+         'Psychic', 'Psychic M', 'Male', [('Gastly', 15), ('Kadabra', 16)],
+         "I sense a presence in this room. It's... you. Battle!", 'My senses failed me.',
+         "The dining room portraits move their eyes. Don't look at them too long.")],
+        items=[(2, 2, 'ITEM_ETHER')])
+    populate(fl['OldChateau_Cellar'], items=[(12, 5, 'ITEM_TM_SHADOW_BALL')], hidden=[(0, 9, 'ITEM_MOON_STONE')])
+    populate(fl['OldChateau_Study'], items=[(2, 3, 'ITEM_SPELL_TAG')])
+    fl['OldChateau_Bedrooms'].add_script('@ RESERVED STORY EVENT: the TV (Rotom) and the girl in the bedroom.\n')
+    for name, m in fl.items():
+        m.save(GROUP_OUT, HEADER % name.replace('_', ' '))
+        R.set_encounters(m.id, 'g' + name.replace('_', ''), land=[
+            ('GASTLY', 14, 16), ('GASTLY', 15, 17), ('HAUNTER', 16, 16), ('GASTLY', 14, 16),
+            ('GASTLY', 15, 17), ('HAUNTER', 16, 17), ('GASTLY', 16, 16), ('HAUNTER', 17, 17),
+            ('GASTLY', 17, 17), ('HAUNTER', 17, 17), ('GASTLY', 15, 15), ('HAUNTER', 15, 15)])

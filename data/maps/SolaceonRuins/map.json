@@ -1,7 +1,7 @@
 {
   "id": "MAP_SOLACEON_RUINS",
   "name": "SolaceonRuins",
-  "layout": "LAYOUT_DESERT_RUINS",
+  "layout": "LAYOUT_ANCIENT_TOMB",
   "music": "MUS_SEALED_CHAMBER",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_SOLACEON_RUINS",
@@ -36,8 +36,31 @@
       "elevation": 0,
       "dest_map": "MAP_SOLACEON_TOWN",
       "dest_warp_id": "6"
+    },
+    {
+      "x": 8,
+      "y": 20,
+      "elevation": 0,
+      "dest_map": "MAP_SOLACEON_RUINS",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 8,
+      "y": 11,
+      "elevation": 0,
+      "dest_map": "MAP_SOLACEON_RUINS",
+      "dest_warp_id": "1"
     }
   ],
   "coord_events": [],
-  "bg_events": []
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 8,
+      "y": 2,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SolaceonRuins_EventScript_GlowingWall"
+    }
+  ]
 }

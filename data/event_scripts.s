@@ -815,6 +815,19 @@ gStdScripts_End::
 	.include "data/maps/MtCoronet_5F/scripts.inc"
 	.include "data/maps/MtCoronet_Summit/scripts.inc"
 	.include "data/maps/SpearPillar/scripts.inc"
+	.include "data/maps/SolaceonRuins_Chamber/scripts.inc"
+	.include "data/maps/SolaceonRuins_Altar/scripts.inc"
+	.include "data/maps/SnowpointTemple_B1F/scripts.inc"
+	.include "data/maps/ManiacTunnel/scripts.inc"
+	.include "data/maps/SpringPath/scripts.inc"
+	.include "data/maps/TurnbackCave/scripts.inc"
+	.include "data/maps/OldChateau/scripts.inc"
+	.include "data/maps/OldChateau_EastWing/scripts.inc"
+	.include "data/maps/OldChateau_WestWing/scripts.inc"
+	.include "data/maps/OldChateau_Cellar/scripts.inc"
+	.include "data/maps/OldChateau_Kitchen/scripts.inc"
+	.include "data/maps/OldChateau_Study/scripts.inc"
+	.include "data/maps/OldChateau_Bedrooms/scripts.inc"
 
 .if IS_FRLG
 

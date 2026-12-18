@@ -1525,26 +1525,26 @@
 #define FLAG_SG_ITEM_IRONISLAND_DEEPROOM_FULL_HEAL   0x8F4 // Soul Gallery
 #define FLAG_SG_ITEM_MTCORONET_2F_MAX_POTION         0x8F5 // Soul Gallery
 #define FLAG_SG_ITEM_MTCORONET_3F_ULTRA_BALL         0x8F6 // Soul Gallery
-#define FLAG_UNUSED_0x8F7                           (SYSTEM_FLAGS + 0x97) // Unused Flag
+#define FLAG_SG_ITEM_SOLACEONRUINS_CHAMBER_ODD_KEYSTONE 0x8F7 // Soul Gallery
 #define FLAG_SG_ITEM_MTCORONET_SUMMIT_NEVER_MELT_ICE 0x8F8 // Soul Gallery
 #define FLAG_SG_ITEM_MTCORONET_5F_TM_ROCK_TOMB       0x8F9 // Soul Gallery
-#define FLAG_UNUSED_0x8FA                           (SYSTEM_FLAGS + 0x9A) // Unused Flag
-#define FLAG_UNUSED_0x8FB                           (SYSTEM_FLAGS + 0x9B) // Unused Flag
-#define FLAG_UNUSED_0x8FC                           (SYSTEM_FLAGS + 0x9C) // Unused Flag
-#define FLAG_UNUSED_0x8FD                           (SYSTEM_FLAGS + 0x9D) // Unused Flag
-#define FLAG_UNUSED_0x8FE                           (SYSTEM_FLAGS + 0x9E) // Unused Flag
-#define FLAG_UNUSED_0x8FF                           (SYSTEM_FLAGS + 0x9F) // Unused Flag
-#define FLAG_UNUSED_0x900                           (SYSTEM_FLAGS + 0xA0) // Unused Flag
-#define FLAG_UNUSED_0x901                           (SYSTEM_FLAGS + 0xA1) // Unused Flag
-#define FLAG_UNUSED_0x902                           (SYSTEM_FLAGS + 0xA2) // Unused Flag
-#define FLAG_UNUSED_0x903                           (SYSTEM_FLAGS + 0xA3) // Unused Flag
-#define FLAG_UNUSED_0x904                           (SYSTEM_FLAGS + 0xA4) // Unused Flag
-#define FLAG_UNUSED_0x905                           (SYSTEM_FLAGS + 0xA5) // Unused Flag
-#define FLAG_UNUSED_0x906                           (SYSTEM_FLAGS + 0xA6) // Unused Flag
-#define FLAG_UNUSED_0x907                           (SYSTEM_FLAGS + 0xA7) // Unused Flag
-#define FLAG_UNUSED_0x908                           (SYSTEM_FLAGS + 0xA8) // Unused Flag
-#define FLAG_UNUSED_0x909                           (SYSTEM_FLAGS + 0xA9) // Unused Flag
-#define FLAG_UNUSED_0x90A                           (SYSTEM_FLAGS + 0xAA) // Unused Flag
+#define FLAG_SG_HIDDEN_SOLACEONRUINS_CHAMBER_STAR_PIECE 0x8FA // Soul Gallery
+#define FLAG_SG_ITEM_SOLACEONRUINS_ALTAR_RARE_CANDY  0x8FB // Soul Gallery
+#define FLAG_SG_ITEM_SOLACEONRUINS_ALTAR_TM_HIDDEN_POWER 0x8FC // Soul Gallery
+#define FLAG_SG_ITEM_SNOWPOINTTEMPLE_B1F_NEVER_MELT_ICE 0x8FD // Soul Gallery
+#define FLAG_SG_ITEM_SNOWPOINTTEMPLE_B1F_ULTRA_BALL  0x8FE // Soul Gallery
+#define FLAG_SG_ITEM_MANIACTUNNEL_RARE_BONE          0x8FF // Soul Gallery
+#define FLAG_SG_ITEM_MANIACTUNNEL_TM_DIG             0x900 // Soul Gallery
+#define FLAG_SG_HIDDEN_MANIACTUNNEL_NUGGET           0x901 // Soul Gallery
+#define FLAG_SG_ITEM_SPRINGPATH_SPELL_TAG            0x902 // Soul Gallery
+#define FLAG_SG_ITEM_TURNBACKCAVE_REVIVE             0x903 // Soul Gallery
+#define FLAG_SG_ITEM_RAVAGEDPATH_TM_SANDSTORM        0x904 // Soul Gallery
+#define FLAG_SG_HIDDEN_RAVAGEDPATH_POTION            0x905 // Soul Gallery
+#define FLAG_SG_ITEM_OLDCHATEAU_SUPER_POTION         0x906 // Soul Gallery
+#define FLAG_SG_ITEM_OLDCHATEAU_EASTWING_ETHER       0x907 // Soul Gallery
+#define FLAG_SG_ITEM_OLDCHATEAU_CELLAR_TM_SHADOW_BALL 0x908 // Soul Gallery
+#define FLAG_SG_HIDDEN_OLDCHATEAU_CELLAR_MOON_STONE  0x909 // Soul Gallery
+#define FLAG_SG_ITEM_OLDCHATEAU_STUDY_SPELL_TAG      0x90A // Soul Gallery
 #define FLAG_UNUSED_0x90B                           (SYSTEM_FLAGS + 0xAB) // Unused Flag
 #define FLAG_UNUSED_0x90C                           (SYSTEM_FLAGS + 0xAC) // Unused Flag
 #define FLAG_UNUSED_0x90D                           (SYSTEM_FLAGS + 0xAD) // Unused Flag

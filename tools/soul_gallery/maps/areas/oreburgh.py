@@ -170,7 +170,7 @@ def build():
              "Old-timers say there's a hidden room deeper in... if you can smash the rocks.",
              movement='MOVEMENT_TYPE_FACE_DOWN', rx=0, ry=0, comment='FUTURE: Rock Smash area / hidden room.')
     R.alloc_flag('FLAG_SG_ITEM_OREBURGH_GATE_POTION')
-    gate.item_ball(20, 14, 'ITEM_POTION', 'FLAG_SG_ITEM_OREBURGH_GATE_POTION')
+    gate.item_ball(22, 14, 'ITEM_POTION', 'FLAG_SG_ITEM_OREBURGH_GATE_POTION')
 
     # ---------------------------------------------------------------- Oreburgh Mine
     mine.npc('OBJ_EVENT_GFX_HIKER', 36, 10, 'Foreman',

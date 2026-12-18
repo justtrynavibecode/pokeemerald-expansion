@@ -12,4 +12,38 @@ SnowpointCity_Temple_Text_Monk:
 	.string "This temple is older than the town.\n"
 	.string "Something very big sleeps deep\l"
 	.string "below.\p"
-	.string "Only the Gym Leader may go down.$"
+	.string "Only those the Gym Leader trusts may\n"
+	.string "go down.$"
+
+SnowpointCity_Temple_EventScript_StairsDown::
+	lockall
+	goto_if_unset FLAG_BADGE07_GET, SnowpointCity_Temple_EventScript_StairsDown_Locked
+	msgbox SnowpointCity_Temple_Text_StairsDown, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, SnowpointCity_Temple_EventScript_StairsDown_No
+	closemessage
+	playse SE_EXIT
+	warp MAP_SNOWPOINT_TEMPLE_B1F, 17, 11
+	waitstate
+	releaseall
+	end
+
+SnowpointCity_Temple_EventScript_StairsDown_No::
+	releaseall
+	end
+
+SnowpointCity_Temple_Text_StairsDown:
+	.string "Stone stairs lead down into the\n"
+	.string "cold.\p"
+	.string "Go down?$"
+
+SnowpointCity_Temple_EventScript_StairsDown_Locked::
+	msgbox SnowpointCity_Temple_Text_StairsDown_LockedText, MSGBOX_DEFAULT
+	releaseall
+	end
+
+SnowpointCity_Temple_Text_StairsDown_LockedText:
+	.string "Stone stairs lead down into the\n"
+	.string "cold, but a monk's rope blocks the\l"
+	.string "way.\p"
+	.string "The Snowpoint Gym Leader's Badge\n"
+	.string "might change his mind.$"
