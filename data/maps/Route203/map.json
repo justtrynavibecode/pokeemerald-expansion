@@ -18,6 +18,11 @@
       "map": "MAP_JUBILIFE_CITY",
       "offset": -16,
       "direction": "left"
+    },
+    {
+      "map": "MAP_ROUTE206",
+      "offset": 30,
+      "direction": "up"
     }
   ],
   "object_events": [

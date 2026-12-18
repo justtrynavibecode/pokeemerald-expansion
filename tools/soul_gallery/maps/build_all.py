@@ -8,10 +8,12 @@ sys.path.insert(0, os.path.dirname(__file__))
 
 import regiondata as R
 from areas import twinleaf, route201, sandgem, route202, jubilife, route203, oreburgh, \
-    route204, floaroma, route205, eterna, route207, route208, hearthome
+    route204, floaroma, route205, eterna, route207, route208, hearthome, \
+    route209, solaceon, route210, veilstone, valor, pastoria, celestic, route206, canalave, snowpoint, sunyshore, league, battlezone
 
 AREAS = [twinleaf, route201, sandgem, route202, jubilife, route203, oreburgh,
-         route204, floaroma, route205, eterna, route207, route208, hearthome]
+         route204, floaroma, route205, eterna, route207, route208, hearthome,
+         route209, solaceon, route210, veilstone, valor, pastoria, celestic, route206, canalave, snowpoint, sunyshore, league, battlezone]
 
 
 def main():

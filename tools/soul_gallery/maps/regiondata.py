@@ -20,18 +20,69 @@ def _dump(path, data):
         f.write('\n')
 
 
+# Map section ids are stored as a u8 "met location", so there are only 0xFC of them,
+# and Emerald's Hoenn list fills almost all of it. Once it is full, new Sinnoh
+# sections take over Hoenn sea routes that Soul Gallery never uses: the old
+# constant is renamed everywhere (C tables, Hoenn map.json files) to the new one.
+MAPSEC_REUSE = ['MAPSEC_ROUTE_134', 'MAPSEC_ROUTE_133', 'MAPSEC_ROUTE_132', 'MAPSEC_ROUTE_131',
+                'MAPSEC_ROUTE_130', 'MAPSEC_ROUTE_129', 'MAPSEC_ROUTE_128', 'MAPSEC_ROUTE_127',
+                'MAPSEC_ROUTE_126', 'MAPSEC_ROUTE_125', 'MAPSEC_ROUTE_124', 'MAPSEC_ROUTE_122',
+                'MAPSEC_UNDERWATER_124', 'MAPSEC_UNDERWATER_126', 'MAPSEC_UNDERWATER_127',
+                'MAPSEC_UNDERWATER_128', 'MAPSEC_UNDERWATER_105', 'MAPSEC_UNDERWATER_125',
+                'MAPSEC_UNDERWATER_129',
+                # post-game (only src/region_map.c names these; renaming is safe)
+                'MAPSEC_ROUTE_123', 'MAPSEC_ROUTE_121', 'MAPSEC_ROUTE_120', 'MAPSEC_ROUTE_119',
+                'MAPSEC_ROUTE_118', 'MAPSEC_ROUTE_108', 'MAPSEC_ROUTE_107', 'MAPSEC_ROUTE_106',
+                'MAPSEC_ROUTE_105', 'MAPSEC_UNDERWATER_SOOTOPOLIS', 'MAPSEC_UNDERWATER_SEAFLOOR_CAVERN',
+                'MAPSEC_UNDERWATER_SEALED_CHAMBER']
+MAPSEC_MAX = 0xFC - 1
+
+
+def _rename_mapsec(old, new):
+    import re
+    import subprocess
+    files = subprocess.run(['grep', '-rlw', old, 'src', 'include', 'data', 'asm'], cwd=ROOT,
+                           capture_output=True, text=True).stdout.split()
+    # generated from region_map_sections.json: drop them so make rebuilds them,
+    # since renaming in place would leave them newer than the json and stale
+    generated = ['src/data/region_map/region_map_entries.h', 'include/constants/region_map_sections.h']
+    for rel in generated:
+        if os.path.exists(os.path.join(ROOT, rel)):
+            os.remove(os.path.join(ROOT, rel))
+    for rel in files:
+        if rel in generated:
+            continue
+        path = os.path.join(ROOT, rel)
+        with open(path) as f:
+            txt = f.read()
+        txt = re.sub(r'\b%s\b' % old, new, txt)
+        # the reused slot gets a plain land name-popup, not Hoenn's underwater one
+        txt = re.sub(r'(\[%s\]\s*=\s*)MAPPOPUP_THEME_UNDERWATER' % new, r'\1MAPPOPUP_THEME_WOOD', txt)
+        with open(path, 'w') as f:
+            f.write(txt)
+
+
 def add_mapsec(sec_id, name, x=None, y=None, w=1, h=1):
     data = _load(MAPSEC_JSON)
     entry = {'id': sec_id, 'name': name}
     if x is not None:
         entry.update({'x': x, 'y': y, 'width': w, 'height': h})
-    for i, e in enumerate(data['map_sections']):
+    secs = data['map_sections']
+    for i, e in enumerate(secs):
         if e['id'] == sec_id:
-            data['map_sections'][i] = entry
+            secs[i] = entry
             break
     else:
-        data['map_sections'].append(entry)
-    assert len(data['map_sections']) < 0xFD - 1, 'out of map section ids'
+        if len(secs) < MAPSEC_MAX:
+            secs.append(entry)
+        else:
+            ids = [e['id'] for e in secs]
+            old = next((r for r in MAPSEC_REUSE if r in ids), None)
+            assert old, 'out of map section ids: add more unused Hoenn sections to MAPSEC_REUSE'
+            secs[ids.index(old)] = entry
+            _dump(MAPSEC_JSON, data)
+            _rename_mapsec(old, sec_id)
+            return
     _dump(MAPSEC_JSON, data)
 
 
@@ -75,6 +126,48 @@ WORLD = {
     'Route207': (274, -50, 40, 22),
     'Route208': (400, -50, 50, 22),
     'HearthomeCity': (450, -64, 50, 44),
+    # Phase 5: Hearthome to Veilstone
+    'Route209': (500, -80, 36, 46),
+    'SolaceonTown': (496, -120, 44, 40),
+    'Route210': (504, -176, 28, 56),
+    'Route215': (532, -178, 56, 24),
+    'VeilstoneCity': (588, -196, 56, 48),
+    # Phase 6: Veilstone south to Pastoria, and Route 212 back up to Hearthome
+    'Route214': (604, -148, 36, 60),
+    'ValorLakefront': (612, -88, 48, 40),
+    'LakeValor': (660, -88, 32, 30),
+    'Route213': (580, -48, 80, 28),
+    'PastoriaCity': (536, -44, 44, 44),
+    'Route212': (464, -20, 72, 40),
+    # Phase 7: Route 210 north, Celestic, Route 211 (Mt. Coronet links east and west by warps)
+    'Route210North': (504, -226, 28, 50),
+    'CelesticTown': (464, -232, 40, 32),
+    'Route211East': (424, -226, 40, 20),
+    'Route211West': (174, -190, 40, 20),
+    # Phase 8: Route 206 (Eterna south to Route 203), Route 218, Canalave
+    'Route206': (164, -160, 32, 118),
+    'Route218': (14, -50, 60, 24),
+    'CanalaveCity': (-36, -64, 50, 50),
+    # Phase 9: the snowy north (Route 216 is reached by a tunnel from Route 211 east)
+    'Route216': (380, -300, 60, 24),
+    'Route217': (380, -370, 30, 70),
+    'AcuityLakefront': (372, -410, 46, 40),
+    'LakeAcuity': (340, -404, 32, 28),
+    'SnowpointCity': (372, -460, 46, 50),
+    # Phase 10/11: Route 213's beach runs east as Route 222 to Sunyshore; Route 223 north to Victory Road
+    'Route222': (660, -48, 70, 28),
+    'SunyshoreCity': (730, -60, 50, 50),
+    'Route223': (740, -130, 30, 70),
+    # Post-game: the Battle Zone island (reached by ship from Snowpoint)
+    'FightArea': (900, -300, 40, 36),
+    'Route225': (906, -360, 30, 60),
+    'SurvivalArea': (900, -396, 40, 36),
+    'Route226': (940, -396, 60, 24),
+    'Route227': (1000, -396, 30, 50),
+    'Route228': (1000, -346, 30, 60),
+    'ResortArea': (990, -286, 40, 36),
+    'Route229': (975, -290, 15, 24),
+    'Route230': (940, -290, 35, 20),
 }
 
 
@@ -83,9 +176,11 @@ WORLD = {
 FLAGS_H = os.path.join(ROOT, 'include/constants/flags.h')
 FLAG_POOLS = {
     # hidden items and item balls (must be >= FLAG_HIDDEN_ITEMS_START for hidden items)
-    'items': list(range(0x264, 0x2BC)),
+    # then the free system-flag slots (0x91F and up are daily flags: never touch)
+    # then the top of the old Giggleswick range (post-game)
+    'items': list(range(0x264, 0x2BC)) + list(range(0x8E5, 0x91F)) + list(range(0x4C0, 0x4F0)),
     # Team Giggleswick mini bases, HQ and all-bases reward
-    'giggleswick': list(range(0x493, 0x4F0)),
+    'giggleswick': list(range(0x493, 0x4C0)),
     # everything else (gates, one-off map states)
     'misc': list(range(0x020, 0x050)),
 }
@@ -96,14 +191,19 @@ def alloc_flag(name, pool='items', comment='Soul Gallery'):
     Idempotent: returns the existing value if `name` is already defined."""
     import re
     s = open(FLAGS_H).read()
-    m = re.search(r'#define %s\s+(0x[0-9A-Fa-f]+)' % re.escape(name), s)
+    m = re.search(r'#define %s\s+(?:(0x[0-9A-Fa-f]+)|\(SYSTEM_FLAGS \+ (0x[0-9A-Fa-f]+)\))' % re.escape(name), s)
     if m:
-        return int(m.group(1), 16)
+        return int(m.group(1), 16) if m.group(1) else 0x860 + int(m.group(2), 16)
     for v in FLAG_POOLS[pool]:
-        pat = re.compile(r'#define FLAG_UNUSED_0x%03X\s+0x0*%X\b[^\n]*' % (v, v))
+        pat = re.compile(r'#define FLAG_UNUSED_0x%03X\s+(0x0*%X\b|\(SYSTEM_FLAGS \+ 0x%X\))[^\n]*' % (v, v, v - 0x860))
         mm = pat.search(s)
         if mm:
-            s = s[:mm.start()] + '#define %-44s 0x%03X // %s' % (name, v, comment) + s[mm.end():]
+            if mm.group(1).startswith('('):
+                # a system-flag slot: keep it relative, SYSTEM_FLAGS moves with MAX_TRAINERS_COUNT
+                val = '(SYSTEM_FLAGS + 0x%X)' % (v - 0x860)
+            else:
+                val = '0x%03X' % v
+            s = s[:mm.start()] + '#define %-44s %s // %s' % (name, val, comment) + s[mm.end():]
             open(FLAGS_H, 'w').write(s)
             return v
     raise RuntimeError('flag pool %s is full' % pool)
@@ -223,7 +323,7 @@ OPP_H = os.path.join(ROOT, 'include/constants/opponents.h')
 PARTY = os.path.join(ROOT, 'src/data/trainers.party')
 
 
-def add_trainer(const, name, cls, pic, gender, mons, music=None):
+def add_trainer(const, name, cls, pic, gender, mons, music=None, extra='', ivs=0):
     """mons: [(Species, level)]. Returns the constant. Idempotent."""
     import re
     s = open(OPP_H).read()
@@ -236,10 +336,10 @@ def add_trainer(const, name, cls, pic, gender, mons, music=None):
         s = re.sub(r'(#define TRAINERS_COUNT_EMERALD\s+)\d+', r'\g<1>%d' % (n + 1), s)
         open(OPP_H, 'w').write(s)
     p = open(PARTY).read()
-    block = '=== %s ===\nName: %s\nClass: %s\nPic: %s\nGender: %s\nMusic: %s\nDouble Battle: No\nAI: Check Bad Move\n' % (
-        const, name, cls, pic, gender, music or gender)
+    block = '=== %s ===\nName: %s\nClass: %s\nPic: %s\nGender: %s\nMusic: %s\n%sDouble Battle: No\nAI: %s\n' % (
+        const, name, cls, pic, gender, music or gender, extra, 'Basic Trainer' if ivs else 'Check Bad Move')
     for sp, lv in mons:
-        block += '\n%s\nLevel: %d\nIVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe\n' % (sp, lv)
+        block += '\n%s\nLevel: %d\nIVs: %d HP / %d Atk / %d Def / %d SpA / %d SpD / %d Spe\n' % ((sp, lv) + (ivs,) * 6)
     start = p.find('=== %s ===' % const)
     if start >= 0:
         end = p.find('\n=== ', start + 1)

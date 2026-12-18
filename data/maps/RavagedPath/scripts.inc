@@ -4,17 +4,33 @@
 RavagedPath_MapScripts::
 	.byte 0
 
-@ RESERVED: the rest of Ravaged Path (Rock Smash).
 RavagedPath_EventScript_Hiker::
 	msgbox RavagedPath_Text_Hiker, MSGBOX_NPC
 	end
 
 RavagedPath_Text_Hiker:
-	.string "The Ravaged Path goes much deeper\n"
-	.string "than this.\p"
-	.string "Rocks block the way, though. You'd\n"
-	.string "need a Pokémon that can smash them.$"
+	.string "The Ravaged Path winds all the way\n"
+	.string "up to the old rockslide.\p"
+	.string "Watch your step on the loose rocks!$"
 
 RavagedPath_EventScript_ItemEscapeRope::
 	finditem ITEM_ESCAPE_ROPE
+	end
+
+RavagedPath_EventScript_Rocky::
+	trainerbattle_single TRAINER_SG_RAVAGED_PATH, RavagedPath_Text_RockyIntro, RavagedPath_Text_RockyDefeat
+	msgbox RavagedPath_Text_RockyAfter, MSGBOX_AUTOCLOSE
+	end
+
+RavagedPath_Text_RockyIntro:
+	.string "Whoa, a visitor! Let's battle before\n"
+	.string "the ceiling falls in!$"
+RavagedPath_Text_RockyDefeat:
+	.string "Rocks everywhere...$"
+RavagedPath_Text_RockyAfter:
+	.string "Up on the ledge there's something\n"
+	.string "shiny. I'm too big to fit.$"
+
+RavagedPath_EventScript_ItemTmSandstorm::
+	finditem ITEM_TM_SANDSTORM
 	end

@@ -37,9 +37,8 @@ EternaCity_EventScript_LotSign::
 	end
 
 EternaCity_Text_LotSign:
-	.string "RESERVED LOT\p"
-	.string "Something big is being built here\n"
-	.string "soon...$"
+	.string "GIGGLESWICK STORAGE\p"
+	.string "Nothing funny going on in here!$"
 
 @ GIGGLESWICK MINI BASE 2 (Phase 4): the reserved lot east of the avenue (x 23..30, y 22..27).
 

@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 from painter import Painter, layout_id
 from mapdef import MapDef
 import regiondata as R
-from areas.common import link_door, pokemon_center, poke_mart, flowers
+from areas.common import link_door, pokemon_center, poke_mart, flowers, clone_chain, passage, populate
 from areas.jubilife import put_building, RB
 
 GROUP_OUT = 'gMapGroup_SoulGallery_Overworld'
@@ -29,18 +29,21 @@ def paint():
     p.forest(0, 0, 44, 2)
     p.forest(0, 2, 2, 32)
     p.forest(42, 2, 2, 32)
-    # FUTURE CONNECTIONS: Route 211 (east, to Mt. Coronet), Route 206 (south-east, Cycling Road).
+    p.clear_trees(42, 20, 2, 2)     # east: Route 211 (rows 20..21)
+    p.clear_trees(36, 34, 4, 6)     # south-east: Route 206, the Cycling Road (x 36..39)
+    p.sand_rect(36, 27, 2, 13)
     p.sand_rect(20, 11, 2, 23)      # main avenue, forest entrance to the gym
-    p.sand_rect(3, 20, 38, 2)       # east-west street
+    p.sand_rect(3, 20, 41, 2)       # east-west street, out to Route 211
     p.sand_rect(5, 27, 32, 2)
     p.sand_rect(31, 22, 2, 6)
     p.sand_rect(9, 22, 2, 6)
-    p.tall_rect(34, 31, 7, 3)
+    p.tall_rect(39, 29, 2, 5)
     # statue plaza (RESERVED): flower beds around an empty square
     flowers(p, [(x, y) for x in (15, 16, 17, 24, 25, 26) for y in (13, 16)])
     flowers(p, [(5, 31), (6, 31), (38, 3), (39, 4), (12, 3), (13, 4)])
     p.resolve()
-    p.canopy(0, 34, 44, 6, bottom_edge=False)
+    p.canopy(0, 34, 36, 6, bottom_edge=False)
+    p.canopy(40, 34, 4, 6, bottom_edge=False)
     p.forest_entrance_north(FOREST_DOOR[0], FOREST_DOOR[1])
     d = {}
     p.stamp_rect(RB, 24, 15, 6, 5, 18, 6)            # gym building
@@ -58,7 +61,8 @@ def paint():
     p.put(23, 11, 0x003)   # gym sign
     p.put(22, 32, 0x003)   # city sign
     p.put(19, 14, 0x003)   # statue plaza sign
-    p.put(26, 26, 0x003)   # reserved lot sign
+    d['warehouse'] = put_building(p, 'house2', 24, 22)   # (26, 26) Giggleswick mini base 2
+    p.put(29, 26, 0x003)   # warehouse sign
     p.save()
     return p, d
 
@@ -105,7 +109,8 @@ def build():
     city.sign(23, 11, 'GymSign', 'ETERNA CITY POKEMON GYM\n\nLEADER: HEERABOO\nThe lovely, blooming Trainer!')
     city.sign(19, 14, 'StatueSign', 'STATUE PLAZA\n\nThe ancient statue is being restored. Please come back later!')
     city.add_script('@ RESERVED STORY EVENT: statue plaza (x 15..26, y 13..16).\n')
-    city.sign(26, 26, 'LotSign', 'RESERVED LOT\n\nSomething big is being built here soon...')
+    city.sign(29, 26, 'LotSign', 'GIGGLESWICK STORAGE\n\nNothing funny going on in here!')
+    ware = build_warehouse(city, d['warehouse'], mapsec)
     city.add_script('@ GIGGLESWICK MINI BASE 2 (Phase 4): the reserved lot east of the avenue (x 23..30, y 22..27).\n')
     city.npc('OBJ_EVENT_GFX_OLD_WOMAN', 18, 16, 'Elder',
              "That statue in the plaza is older than anyone can remember.\n\n"
@@ -153,7 +158,7 @@ def build():
                    'The whispers have gone quiet...',
                    "There's an old building deep in the woods. Something lives there...",
                    movement='MOVEMENT_TYPE_FACE_DOWN', sight=2)
-    forest.add_script('@ RESERVED: Old Chateau entrance (needs Cut). Add it with the Phase 6 dungeons.\n')
+    build_chateau(forest)
     R.alloc_flag('FLAG_SG_ITEM_ETERNA_FOREST_ANTIDOTE')
     forest.item_ball(4, 14, 'ITEM_ANTIDOTE', 'FLAG_SG_ITEM_ETERNA_FOREST_ANTIDOTE')
     R.alloc_flag('FLAG_SG_ITEM_ETERNA_FOREST_GREAT_BALL')
@@ -186,7 +191,7 @@ def build():
 
     city.save(GROUP_OUT, HEADER % 'Eterna City')
     forest.save(GROUP_OUT, HEADER % 'Eterna Forest')
-    for m in (gym, under, cycle, h1, h2, h3, pc1, pc2, mart):
+    for m in (gym, under, cycle, h1, h2, h3, pc1, pc2, mart, ware):
         m.save(GROUP_IN, HEADER % m.name.replace('_', ' '))
     R.set_encounters('MAP_ETERNA_FOREST', 'gEternaForest', land=[
         ('WURMPLE', 10, 11), ('SILCOON', 10, 11), ('CASCOON', 10, 11), ('BUDEW', 10, 11),
@@ -268,3 +273,72 @@ def build_gym(gym):
 
 if __name__ == '__main__':
     build()
+
+
+def build_chateau(forest):
+    """The Old Chateau, hidden at the end of a dead-end path in Eterna Forest (x 26, y 6).
+
+    Its rooms are the Abandoned Ship's (both floors). Face the gap in the trees and press A to
+    go in; the doors at the bottom of the hall lead back out to that spot.
+    RESERVED: the TV in the back room (Rotom) and the ghost girl."""
+    R.add_mapsec('MAPSEC_OLD_CHATEAU', 'OLD CHATEAU')
+    back = forest.arrival(26, 6)
+    out = (forest.id, back)
+    S = 'AbandonedShip_'
+    fl = clone_chain([(S + 'Corridors_1F', 'OldChateau'), (S + 'Rooms_1F', 'OldChateau_EastWing'),
+                      (S + 'Rooms2_1F', 'OldChateau_WestWing'), (S + 'Corridors_B1F', 'OldChateau_Cellar'),
+                      (S + 'Rooms2_B1F', 'OldChateau_Kitchen'), (S + 'Room_B1F', 'OldChateau_Study'),
+                      (S + 'Rooms_B1F', 'OldChateau_Bedrooms')],
+                     'MAPSEC_OLD_CHATEAU', 'MUS_ABANDONED_SHIP', map_type='MAP_TYPE_INDOOR',
+                     outside={(S + 'Corridors_1F', i): out for i in range(4)})
+    passage(forest, 26, 5, 'Chateau', "Behind the trees stands an old, dark mansion.\n\nGo inside?",
+            'MAP_OLD_CHATEAU', 9, 10)
+    hall = fl['OldChateau']
+    populate(hall, trainers=[
+        ('OBJ_EVENT_GFX_HEX_MANIAC', 17, 6, 'MOVEMENT_TYPE_FACE_LEFT', 'TRAINER_SG_OLD_CHATEAU_HALL', 'MAVIS',
+         'Hex Maniac', 'Hex Maniac', 'Female', [('Gastly', 15), ('Gastly', 15)],
+         "Welcome... to the chateau... Nobody has lived here for a hundred years...", 'Eek!',
+         "Sometimes the TV in the back room turns itself on. Nobody plugged it in.")],
+        items=[(0, 3, 'ITEM_SUPER_POTION')])
+    populate(fl['OldChateau_EastWing'], trainers=[
+        ('OBJ_EVENT_GFX_PSYCHIC_M', 14, 5, 'MOVEMENT_TYPE_FACE_DOWN', 'TRAINER_SG_OLD_CHATEAU_EAST', 'SILAS',
+         'Psychic', 'Psychic M', 'Male', [('Gastly', 15), ('Kadabra', 16)],
+         "I sense a presence in this room. It's... you. Battle!", 'My senses failed me.',
+         "The dining room portraits move their eyes. Don't look at them too long.")],
+        items=[(2, 2, 'ITEM_ETHER')])
+    populate(fl['OldChateau_Cellar'], items=[(12, 5, 'ITEM_TM_SHADOW_BALL')], hidden=[(0, 9, 'ITEM_MOON_STONE')])
+    populate(fl['OldChateau_Study'], items=[(2, 3, 'ITEM_SPELL_TAG')])
+    fl['OldChateau_Bedrooms'].add_script('@ RESERVED STORY EVENT: the TV (Rotom) and the girl in the bedroom.\n')
+    for name, m in fl.items():
+        m.save(GROUP_OUT, HEADER % name.replace('_', ' '))
+        R.set_encounters(m.id, 'g' + name.replace('_', ''), land=[
+            ('GASTLY', 14, 16), ('GASTLY', 15, 17), ('HAUNTER', 16, 16), ('GASTLY', 14, 16),
+            ('GASTLY', 15, 17), ('HAUNTER', 16, 17), ('GASTLY', 16, 16), ('HAUNTER', 17, 17),
+            ('GASTLY', 17, 17), ('HAUNTER', 17, 17), ('GASTLY', 15, 15), ('HAUNTER', 15, 15)])
+
+
+def build_warehouse(city, door, mapsec):
+    """Giggleswick mini base 2: the warehouse on Eterna's old reserved lot."""
+    from areas.giggleswick_hq import GRUNT_M, GRUNT_F
+    ware = MapDef('EternaCity_GiggleswickWarehouse', 'LAYOUT_SLATEPORT_CITY_STERNS_SHIPYARD_1F', mapsec,
+                  music='MUS_ENCOUNTER_MAGMA', indoor=True)
+    link_door(city, door, ware, [(2, 14), (3, 14)])
+    populate(ware, trainers=[
+        (GRUNT_M, 4, 9, 'MOVEMENT_TYPE_FACE_DOWN', 'TRAINER_SG_GIGGLESWICK_ETERNA_1', 'GRUNT',
+         'Team Magma', 'Magma Grunt M', 'Male', [('Croagunk', 19), ('Stunky', 19)],
+         'This warehouse is full of clown bikes. Totally normal!',
+         'You pedaled right over me!',
+         "Five hundred tiny clown bikes. Don't ask why. I don't know either."),
+        (GRUNT_F, 13, 10, 'MOVEMENT_TYPE_FACE_LEFT', 'TRAINER_SG_GIGGLESWICK_ETERNA_2', 'GRUNT',
+         'Team Magma', 'Magma Grunt F', 'Female', [('Drifloon', 20), ('Glameow', 20)],
+         'Inventory day! And you are not on the list!',
+         'Hmph. Count that as a loss.',
+         'The boss says these crates go to Veilstone. Ha ha!'),
+        (GRUNT_M, 18, 3, 'MOVEMENT_TYPE_FACE_LEFT', 'TRAINER_SG_GIGGLESWICK_ETERNA_3', 'GRUNT',
+         'Team Magma', 'Magma Grunt M', 'Male', [('Golbat', 20), ('Mime Jr', 20)],
+         'Whoa, whoa! Staff only past the crates!',
+         "That's not a joke I wanted.",
+         'Fine, look around. Just boxes. Boring boxes.'),
+    ], items=[(20, 2, 'ITEM_TM_PROTECT'), (1, 10, 'ITEM_HYPER_POTION')])
+    ware.add_script('@ RESERVED STORY EVENT: Giggleswick mini base 2 (Eterna warehouse).\n')
+    return ware

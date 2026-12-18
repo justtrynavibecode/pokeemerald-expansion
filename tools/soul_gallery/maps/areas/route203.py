@@ -36,6 +36,8 @@ def paint():
     p.forest(0, 2, 2, 14)
     p.forest(56, 10, 4, 6)
     p.clear_trees(0, 7, 2, 4)       # west: Jubilife City (rows 6..11)
+    p.clear_trees(34, 0, 4, 2)      # north: Route 206, the Cycling Road (x 34..37)
+    p.sand_rect(34, 0, 2, 12)
     for t in [(12, 4), (30, 2), (42, 12), (8, 12), (34, 13)]:
         p.tree(*t)
     # path, west to east
@@ -49,14 +51,14 @@ def paint():
     p.tall_rect(23, 3, 7, 6)
     p.tall_rect(24, 13, 9, 3)
     p.tall_rect(44, 11, 10, 4)
-    flowers(p, [(4, 4), (5, 5), (9, 6), (22, 5), (35, 5), (36, 7), (31, 9), (14, 10), (17, 13)])
+    flowers(p, [(4, 4), (5, 5), (9, 6), (22, 5), (31, 9), (14, 10), (17, 13)])
     p.resolve()
     p.mountain_wall(44, 59, 0, 6, caves=[CAVE[0]])
     p.mountain_left_end(43, 6)
-    p.ledge(32, 37, 6)              # hop down from the north meadow
+    p.ledge(29, 33, 6)              # hop down from the north meadow
     p.put(3, 7, 0x003)              # west sign
     p.put(48, 10, 0x003)            # cave sign
-    p.stamp('bench', 34, 3)
+    p.stamp('bench', 37, 3)
     p.save()
     return p
 

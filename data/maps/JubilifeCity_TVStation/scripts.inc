@@ -11,8 +11,9 @@ JubilifeCity_TVStation_EventScript_Receptionist::
 
 JubilifeCity_TVStation_Text_Receptionist:
 	.string "Welcome to Jubilife TV!\p"
-	.string "The studios upstairs are closed to\n"
-	.string "visitors today. Sorry!$"
+	.string "Feel free to look around the studios\n"
+	.string "upstairs. Please don't touch the\l"
+	.string "cameras!$"
 
 JubilifeCity_TVStation_EventScript_Producer::
 	msgbox JubilifeCity_TVStation_Text_Producer, MSGBOX_NPC

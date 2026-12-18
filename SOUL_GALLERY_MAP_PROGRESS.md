@@ -68,6 +68,172 @@ World connections added:
 
 What was walked in the emulator this session: Route 203 into Oreburgh Gate, through the cave into Oreburgh, into the Gym, Pokémon Center and Mine; Jubilife north up Route 204 (with a trainer battle) into Floaroma, east to Route 205, into Eterna Forest; Eterna Forest's north exit into Eterna City and into the Gym. Some of these runs used a test build that starts on a route, so the walk from the start of the game was not repeated.
 
+## Phase 4 (maps): Oreburgh to Hearthome ✅
+
+| Map | Status | Notes |
+|---|---|---|
+| Route 207 | Built | Dusty path from Oreburgh's east side up to the Mt. Coronet cliff. 2 trainers. |
+| Mt. Coronet (south passage) | Built | Cave from Route 207 to Route 208. Upper floors and the summit are reserved. |
+| Route 208 | Built | Pond, berry patch, Berry Master's house (daily berry gift reserved). 3 trainers. |
+| Hearthome City | Done (east edge) | Contest Hall, chapel, Amity Square, Poffin House, PC, Mart, apartments, 3 homes. Contests, Poffins and Amity walks are reserved. |
+| Hearthome Gym (Ghost) | Built | Shrine with 2 trainers. **Placeholder leader**, Relic Badge = `FLAG_BADGE03_GET`. |
+
+## Phase 5: Hearthome to Veilstone ✅
+
+| Map | Status | Notes |
+|---|---|---|
+| Route 209 | Done | East out of Hearthome, then north up a grassy slope. Pond, 2 ledges, 4 trainers, Lost Tower. |
+| Lost Tower 1F | Done | Ground floor only: you come in and leave through the door at the top. Floors 2F to 5F and Spiritomb are reserved. |
+| Solaceon Town | Done | **Working Day Care** (Emerald's day care scripts, man outside, lady inside), PC, Mart, newspaper office, 2 homes, fenced Mareep/Miltank pasture, Solaceon Ruins under the cliff. |
+| Solaceon Ruins | Done (entrance room) | Unown only. Inner chambers and the Unown puzzle are reserved. |
+| Route 210 (south) | Done | Deep tall grass, 2 ledges, 3 trainers, Cafe Cabin (Moomoo Milk shop reserved). The foggy north half to Celestic is a tree wall for now. |
+| Route 215 | Done | Always raining. 3 trainers, TM Brick Break. |
+| Veilstone City | Done | Built into the cliffs. Giggleswick Department Store (ground floor shop open), Game Corner (closed, reserved), PC, apartments, 3 homes, fountain, Giggleswick warehouse = future **Team Giggleswick HQ** (locked, guarded). West edge is a small garden so it looks right from Route 215. |
+| Veilstone Gym (Fighting) | Built + entered | Dewford's maze with 3 trainers. **Placeholder leader**, Cobble Badge = `FLAG_BADGE04_GET`. Leader battle not played yet. |
+
+World connections added:
+- Oreburgh ↔ Route 207 → Mt. Coronet (cave) → Route 208 ↔ Hearthome
+- Hearthome ↔ Route 209 ↔ Solaceon ↔ Route 210 ↔ Route 215 ↔ Veilstone
+
+What was walked in the emulator this session (test build starting in Hearthome, Route 215 or Route 209, with trainer sight and wild battles switched off in that build only): Hearthome east into Route 209, into and out of the Lost Tower, north into Solaceon, into the PC, the Day Care and the Ruins, north up Route 210 into the Cafe Cabin, east along Route 215 into Veilstone, into the Department Store, PC, Game Corner and Gym. One trainer battle on Route 209 was started and worked. Phase 4 maps other than Hearthome's east side were not walked this session.
+
+Fix this session: new games no longer run Emerald's moving-truck sequence in the bedroom (about 12 seconds of black screen with truck sounds, and truck tiles drawn on the bedroom floor). See `CB2_NewGame` in `src/overworld.c`.
+
+## Phase 6: Veilstone to Pastoria ✅
+
+| Map | Status | Notes |
+|---|---|---|
+| Route 214 | Done | South out of Veilstone. 3 trainers. Cave mouths for Maniac Tunnel and Spring Path are reserved. |
+| Valor Lakefront | Done (walked through) | Hotel Grand Lake, restaurant, 2 cabins, 1 trainer. Interiors built but not entered in the emulator. |
+| Lake Valor | Done | Lake with a grass island. The legendary spot is reserved. |
+| Route 213 | Done | Long beach with the sea below it, beach house, 4 trainers (2 swimmers in the water). |
+| Pastoria City | Done | Marsh gate (Great Marsh reserved), PC, Mart, Croagunk house, 2 homes. PC and Mart not entered this session. |
+| Pastoria Gym (Water) | Built + walked to the leader | Sootopolis gym with its ice slides turned into stairs so you can climb it. 3 trainers. **Placeholder leader**, Fen Badge = `FLAG_BADGE05_GET`. Leader battle not played yet. |
+| Route 212 | Done | Always raining. Marsh ponds, 4 trainers, Pokémon Mansion (front hall only, butler). |
+
+World connections added:
+- Veilstone ↔ Route 214 ↔ Valor Lakefront ↔ Lake Valor
+- Valor Lakefront ↔ Route 213 ↔ Pastoria ↔ Route 212 ↔ Hearthome
+
+## Phase 7: Route 210 north to Eterna ✅
+
+| Map | Status | Notes |
+|---|---|---|
+| Route 210 (north) | Done | Foggy. Opened from the south half (the tree wall is gone). 3 trainers. |
+| Celestic Town | Done | Under the cliffs. PC, Mart, elder's house, 2 homes, pond, shrine keeper. |
+| Celestic Ruins | Done (entrance room) | Guardian blocks the inner room. The time/space mural event is reserved. |
+| Route 211 (east) | Done | Celestic side of Mt. Coronet. 1 trainer. |
+| Mt. Coronet (north passage) | Done | Uses Emerald's Meteor Falls cave. Enter from Route 211 east, leave at the south-west to Route 211 west. Hiker, Max Ether. Summit and Spear Pillar reserved. |
+| Route 211 (west) | Done | Eterna side. 2 trainers, hidden Calcium. |
+| Eterna City | Done | East side opened to Route 211. |
+
+What was walked in the emulator this session (test builds with trainer sight and wild battles off in that build only): Veilstone south down Route 214, Lakefront, into Lake Valor and back, Route 213 into Pastoria, up the gym to the leader, Pastoria west along Route 212 into the Mansion and north into Hearthome; Route 210 north through the fog into Celestic, into the Ruins, the elder's house and the PC, west along Route 211, through Mt. Coronet and into Eterna.
+
+Fixes this session:
+- Celestic's elder house sat on the main street and blocked it. It moved south of the street.
+- Mt. Coronet's north passage first used Rusturf Tunnel, which drew its floor as grass with our tiles. It now uses Meteor Falls.
+- Pastoria Gym's ice slides only went one way, so the leader could not be reached. They are stairs now.
+
+## Phase 9: the snowy north ✅
+
+| Map | Status | Notes |
+|---|---|---|
+| Route 211 (east) | Done | A second cave mouth (west of the first) is a tunnel through Mt. Coronet to Route 216. |
+| Route 216 | Done | Snowfall. 3 trainers. Snowbound Lodge reserved. |
+| Route 217 | Done | Snowfall, deep grass. 4 trainers, TM Blizzard, hidden Never-Melt Ice. The frozen pond is a normal pond for now. |
+| Acuity Lakefront | Done | 1 trainer. Links Route 217, Lake Acuity and Snowpoint. |
+| Lake Acuity | Done | Researcher by the lake. The legend event is reserved. |
+| Snowpoint City | Done | Gym, Snowpoint Temple (front room, closed below), PC, Mart, ski lodge, 2 homes. North dock and the Battle Zone ferry reserved. |
+| Snowpoint Gym (Ice) | Built + walked to the leader | Sootopolis gym's lower floor; its one-way ice slides are stairs now. 3 trainers. **Placeholder leader**, Icicle Badge = `FLAG_BADGE07_GET`. Leader battle not played yet. |
+
+- The snow is snowfall weather (`WEATHER_SNOW`) over normal grass. Emerald has no snow tiles; a Sinnoh tileset pass can swap them later.
+- Walked in the emulator: Route 211 tunnel → 216 → 217 → Lakefront → Lake Acuity → Snowpoint → into the gym, up to the leader, and back out.
+
+## Phase 8: Cycling Road and Canalave ✅
+
+| Map | Status | Notes |
+|---|---|---|
+| Route 206 (Cycling Road) | Done | Leaves Eterna at the south-east corner and runs south down a wide road to Route 203. 4 trainers, hidden Rare Candy. |
+| Wayward Cave | Done (main cave) | Uses Emerald's Artisan Cave B1F. Gible in the wild list, TM Earthquake. The hidden second entrance and Mira are reserved. |
+| Route 218 | Done | Jubilife's main street now runs out the west side, along the coast to Canalave. 4 trainers. |
+| Canalave City | Done | A canal with two bridges, library (front room), PC, Mart, sailor's house, 4 homes, harbor. PC and Mart not entered this session. |
+| Canalave Gym (Steel) | Built + walked to the leader | Mauville's gym with its one blocking gate switched off. 4 trainers. **Placeholder leader**, Mine Badge = `FLAG_BADGE06_GET`. Leader battle not played yet. |
+| Iron Island | Done | Ferry from the Canalave dock and back (sailor script). Beach, cabin, 2 trainers, Iron. |
+| Iron Island Mine | Done (first room) | Granite Cave 1F. Deeper floors, Riley and the Riolu egg are reserved. |
+
+World connections added:
+- Eterna ↔ Route 206 ↔ Route 203
+- Jubilife ↔ Route 218 ↔ Canalave, plus the Canalave ↔ Iron Island ferry
+
+Fixes and notes this session:
+- **Map section ids ran out.** They are stored in one byte, and Emerald's Hoenn list fills almost all of it. New Sinnoh sections now take over Hoenn sea routes Soul Gallery never uses (Route 134, 133, ...). The old name is renamed everywhere by `add_mapsec` in `regiondata.py`. There are 19 spare slots for the remaining phases.
+- Route 203's bench moved off the new path from the Cycling Road.
+- FRLG overworld sprites (like `OBJ_EVENT_GFX_WORKER_M`) crash the game when they come on screen. Use Emerald ones only.
+
+## Team Giggleswick HQ (Veilstone) ✅
+
+| Map | Status | Notes |
+|---|---|---|
+| Giggleswick warehouse door | Done | The guard blocks it until you have the Cobble Badge (`FLAG_BADGE04_GET`). Then he panics and runs inside (`FLAG_SG_GIGGLESWICK_HQ_OPEN`). |
+| HQ 1F, warehouse floor | Done | Uses Emerald's Weather Institute 1F. 3 grunts, a worker and a scientist who drop story hints, Full Heal. |
+| HQ 2F, the Fun Lab | Done | Weather Institute 2F. 1 grunt, Admin CHUCKLE, a prisoner, TM12 Taunt, and **Boss GIGGLES** at the back. Beating him sets `FLAG_SG_DEFEATED_GIGGLESWICK_HQ` and he leaves. |
+
+- Team Giggleswick has no sprites of its own yet. It borrows Team Magma's overworld and battle sprites. The Magma trainer classes now read GIGGLESWICK, GIGGLE ADMIN and GIGGLE BOSS in battle (`src/battle_main.c`).
+- The boss's name, dialogue and team, the badge gate and the admin are all **placeholders**. The code is in `tools/soul_gallery/maps/areas/giggleswick_hq.py`.
+- Walked in the emulator: the guard runs off, both floors and the stairs, and the boss battle starts. The after-battle scene was checked with the battle skipped in a test build: the boss leaves and the way is clear.
+- Still reserved: mini base 1 (Jubilife Tech Store back room) and mini base 2 (Eterna lot).
+
+## Phases 10 and 11: Sunyshore, Victory Road and the League ✅
+
+| Map | Status | Notes |
+|---|---|---|
+| Route 222 | Done | Route 213's beach now carries on east into it. Fisherman's house, 4 trainers, Rare Candy. |
+| Sunyshore City | Done | Beach town by the sea. Gym, Vista Lighthouse (front room, top floor reserved), PC, Mart, market (reserved), 3 homes. |
+| Sunyshore Gym (Electric) | Built + walked to the leader | A copy of Petalburg's gym with every sliding door open: face a door, press A, pick YES. 4 trainers. **Placeholder leader**, Beacon Badge = `FLAG_BADGE08_GET`. Leader battle not played yet. |
+| Route 223 | Done | North out of Sunyshore to the Victory Road cave. 4 trainers, Full Restore. |
+| Victory Road | Done (one long floor) | Emerald's Victory Road B1F, ladder to ladder on foot, no HMs needed. Hiker, Max Revive. |
+| Pokemon League | Done (plateau) | Comes out of Victory Road. PC, and the League building leads into Emerald's League 1F, which then runs Emerald's Elite Four rooms for now. |
+
+World connections added:
+- Route 213 ↔ Route 222 ↔ Sunyshore ↔ Route 223 → Victory Road → Pokemon League
+
+Fixes and notes this session:
+- **The "items" flag pool ran out.** It now carries on into the free system-flag slots 0x8E5 to 0x91E. 0x91F and up are daily flags and must not be used.
+- **Wrong town names on the popup.** When a Hoenn map section was reused, the header made from `region_map_sections.json` was renamed in place and then not rebuilt, so new towns showed old names (Sunyshore said "ROUTE 126"). `add_mapsec` now deletes that header so `make` rebuilds it. Canalave, Iron Island and the snowy north had the same bug in the Phase 8 and 9 ROMs, and this ROM fixes it.
+- Victory Road first used B2F, which needs Surf. Soul Gallery has no Surf yet, so it moved to B1F.
+- The League guards are still Emerald's and only check for the sixth badge. They should check the eighth badge and say Sinnoh things.
+
+## "Make everything": League, dungeons, buildings, post-game ✅
+Pokémon League
+- Sinnoh-style Elite Four (Bug, Ground, Fire, Psychic) and a Champion, all PLACEHOLDER teams (`areas/league.py`).
+- The lobby guards check all eight badges. Beating the Champion goes to the Hall of Fame and sets `FLAG_IS_CHAMPION`.
+
+Dungeons
+- Lost Tower 1F to 5F; Oreburgh Mine depths; Iron Island mine and deep room (Riley RESERVED).
+- Mt. Coronet 1F to 5F, the summit and Spear Pillar (story RESERVED).
+- Solaceon Ruins chambers; Snowpoint Temple B1F (needs badge 7, Regigigas RESERVED).
+- Maniac Tunnel; Spring Path to Turnback Cave; Old Chateau (7 rooms, Rotom RESERVED); Ravaged Path.
+
+Buildings
+- Veilstone Dept. Store 2F to 5F and roof, with shops.
+- Vista Lighthouse 2F and top; Canalave Library 2F/3F; Jubilife TV Station 2F/3F; Pokémon Mansion 2F/3F.
+- Valley Windworks generator room; Snowbound Lodge on Route 216 (free heal).
+- Team Giggleswick mini bases. Base 1 is a back room behind the Jubilife tech store (STAFF ONLY door). Base 2 is a warehouse on Eterna's old reserved lot. Both have grunts; their story stays RESERVED.
+- Great Marsh: a working safari behind the Pastoria gate. It costs 500, gives 30 Safari Balls and 500 steps, and uses Emerald's four Safari Zone fields and rest house. It is a third safari, `SAFARI_EVENT_GREAT_MARSH` in `src/data/safaris.h`. Leaving or running out drops you back in the gate. Tested in the emulator.
+
+Post-game (`areas/battlezone.py`)
+- After the Hall of Fame, the sailor in Snowpoint City sails to the Fight Area, and a sailor there sails back. Before that he only says the ship is for the Champion.
+- Battle Zone loop: Fight Area → Route 225 → Survival Area → Route 226 → Route 227 (Stark Mountain) → Route 228 (sandstorm desert) → Resort Area → Routes 229 and 230 → Fight Area. All of it is walkable with no HMs.
+- Stark Mountain: an entrance cave and an inner chamber. The legend is RESERVED; the exit at the far end is a mat (stand on it and press Down).
+- Route 224: a path behind the Pokémon League plateau, open only to the Champion. The stone tablet and the Seabreak Path are RESERVED.
+- RESERVED buildings: Battle Frontier (Fight Area), Battleground (Survival Area), Villa and Ribbon Syndicate (Resort Area), and the Fight Area move tutor.
+
+Fixes in this batch
+- **Item flags:** item flags in the old system-flag slots were written as fixed numbers. When the trainer limit was raised, the system flags moved up, so some pickups could have toggled real flags, including badges. Those flags are now written relative to `SYSTEM_FLAGS`, and the allocator keeps them that way. Saves made on older test ROMs may show a few items missing or already taken.
+- The trainer limit is now 1064 (`MAX_TRAINERS_COUNT_EMERALD`); keep it a multiple of 8.
+- Item flag pool now also uses 0x4C0 to 0x4EF; the Giggleswick pool is 0x493 to 0x4BF.
+- 12 more unused Hoenn map sections are on the reuse list for new place names.
+
 ## Placeholders to replace (search the scripts for these tags)
 - `PLACEHOLDER STARTER PICK`: three balls in Dank's lab. The species list is `STARTERS` in `areas/sandgem.py`.
 - `PLACEHOLDER GATE`: the "you need a Pokémon" check at Sandgem's north exit.
@@ -86,7 +252,7 @@ What was walked in the emulator this session: Route 203 into Oreburgh Gate, thro
   - TV station
 - `GIGGLESWICK MINI BASE 1 (Phase 4)`: Jubilife Tech Store back room.
 - `GIGGLESWICK MINI BASE 2 (Phase 4)`: Eterna reserved lot.
-- `PLACEHOLDER GYM LEADER`: Oreburgh and Eterna leaders. Name shows as LEADER, signs say ???, teams in `TRAINER_SG_OREBURGH_LEADER` / `TRAINER_SG_ETERNA_LEADER`.
+- `PLACEHOLDER GYM LEADER`: Oreburgh, Eterna, Hearthome and Veilstone leaders. Name shows as LEADER, signs say ???, teams in `TRAINER_SG_OREBURGH_LEADER` / `TRAINER_SG_ETERNA_LEADER`.
 - `RESERVED`: Oreburgh Mine deeper floors, Ravaged Path (Rock Smash), Floaroma Meadow, Valley Windworks event, Old Chateau, Eterna statue plaza, Underground, bike gift, fossil revival.
 - Trainer teams are placeholders. They live in `src/data/trainers.party` under `TRAINER_SG_*`.
 
@@ -97,20 +263,22 @@ What was walked in the emulator this session: Route 203 into Oreburgh Gate, thro
   - The region map picture is still Hoenn's. A Sinnoh map art pass is planned.
   - Fly is not set up yet.
 - Jubilife uses Emerald's city tileset (Rustboro buildings) for now.
-- Jubilife's west exit is a tree wall until Route 218 exists. Oreburgh's east (Route 207) and Eterna's east/south-east (Routes 211/206) are tree walls too.
+- 
 - Oreburgh uses Emerald's Fallarbor tileset (dirt). Eterna, Route 205 and the forest use the Rustboro tileset because they need its woods entrances.
 - Gym puzzles are simple mazes for now (Rustboro and Fortree gym layouts without their special gadgets). Real puzzles can be swapped in later.
 - Badges use Emerald's badge slots, so the trainer card still shows Hoenn badge art.
 - Flags used:
-  - Items use 0x264 and up.
+  - Items use 0x264 to 0x2BB, then 0x8E5 to 0x91E.
   - Starter flags use 0x020 and 0x021.
   - See `FLAG_SG_*` in `include/constants/flags.h`.
 
 ## Next
-- Phase 4: Team Giggleswick tileset, Veilstone HQ, mini bases with tracking flags.
-- Later phases: remaining cities, gyms, dungeons, Battle Zone, Sinnoh region map.
+- Story events at every RESERVED tag (legendaries, Galactic/Giggleswick plot, lake events).
+- Real Gym Leader, Elite Four and Champion teams and sprites.
+- Battle Frontier facilities, Battleground rematches, Villa, Ribbon Syndicate.
+- Team Giggleswick sprites and tileset; the Sinnoh region map art.
 
-_Last updated: Phase 3 session._
+_Last updated: "make everything" session (post-game)._
 
 ## NPC graphics overhaul (Dec 16)
 All generic human NPCs on every map now use the Platinum NPC sheet. No map, script, coordinate or flag changed. See `NPC_SPRITE_GUIDE.md` and `NPC_REPLACEMENT_LIST.md`.

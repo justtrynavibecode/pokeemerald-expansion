@@ -47,7 +47,25 @@ EternaForest_Text_HexAfter:
 	.string "There's an old building deep in the\n"
 	.string "woods. Something lives there...$"
 
-@ RESERVED: Old Chateau entrance (needs Cut). Add it with the Phase 6 dungeons.
+EternaForest_EventScript_Chateau::
+	lockall
+	msgbox EternaForest_Text_Chateau, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, EternaForest_EventScript_Chateau_No
+	closemessage
+	playse SE_EXIT
+	warp MAP_OLD_CHATEAU, 9, 10
+	waitstate
+	releaseall
+	end
+
+EternaForest_EventScript_Chateau_No::
+	releaseall
+	end
+
+EternaForest_Text_Chateau:
+	.string "Behind the trees stands an old, dark\n"
+	.string "mansion.\p"
+	.string "Go inside?$"
 
 EternaForest_EventScript_ItemAntidote::
 	finditem ITEM_ANTIDOTE

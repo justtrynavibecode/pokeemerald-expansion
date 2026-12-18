@@ -49,6 +49,13 @@
       "elevation": 0,
       "dest_map": "MAP_ROUTE205",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 4,
+      "y": 1,
+      "elevation": 0,
+      "dest_map": "MAP_VALLEY_WINDWORKS_GENERATORS",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],
