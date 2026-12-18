@@ -99,3 +99,69 @@ def poke_mart(town, door, prefix, mapsec, clerk_id, items):
                     '\t.align 2\n%s_Items:\n%s\tpokemartlistend\n' % (
                         n, n, n, ''.join('\t.2byte %s\n' % i for i in items)))
     return mart
+
+
+def clone_chain(chain, mapsec, music, outside=None, remap=None, **mapdef_kw):
+    """Copy a chain of linked Emerald maps (their layouts and stairs) as new maps.
+
+    chain:   [(emerald map folder, new map name), ...]
+    outside: {(emerald folder, warp index): (dest map const, dest warp index)} for the
+             warps that leave the chain. Every such warp must be given here.
+    remap:   {(emerald folder, warp index): (emerald folder, warp index)} to send a warp
+             inside the chain somewhere else (e.g. past a floor that needs the Mach Bike).
+    Warps keep their order, so warp indices match the Emerald map. Returns {new name: MapDef}."""
+    import json
+    import os
+    from mapdef import MapDef, map_const
+    from sgmap import ROOT
+    outside = outside or {}
+    remap = remap or {}
+    new_of = {map_const(src): name for src, name in chain}
+    out = {}
+    for src, name in chain:
+        js = json.load(open(os.path.join(ROOT, 'data/maps', src, 'map.json')))
+        kw = dict(indoor=True, show_name=True, map_type='MAP_TYPE_UNDERGROUND')
+        kw.update(mapdef_kw)
+        m = MapDef(name, js['layout'], mapsec, music=music, **kw)
+        for i, w in enumerate(js['warp_events']):
+            dest, di = w['dest_map'], int(w['dest_warp_id'])
+            if (src, i) in remap:
+                s2, di = remap[(src, i)]
+                dest = map_const(s2)
+            if (src, i) in outside:
+                dest, di = outside[(src, i)]
+            elif dest in new_of:
+                dest = map_const(new_of[dest])
+            else:
+                raise ValueError('%s warp %d leaves the chain (to %s): give it in outside' % (src, i, dest))
+            m.warp(w['x'], w['y'], dest, di, elevation=w.get('elevation', 0))
+        out[name] = m
+    return out
+
+
+def on_floor(m, obj):
+    """Give an object the elevation of the floor it stands on (copied layouts mix 3 and 4)."""
+    import sgmap
+    L = sgmap.Layout.load(m.layout)
+    e = L.blocks[obj['y']][obj['x']] >> 12
+    if e not in (0, 15):
+        obj['elevation'] = e
+    return obj
+
+
+def populate(f, trainers=(), items=(), hidden=()):
+    """Trainers and items for a dungeon floor.
+    trainers: (gfx, x, y, movement, const, name, class, pic, gender, mons, intro, defeat, after)
+    items / hidden: (x, y, item). Flags are named after the map and the item."""
+    import regiondata as R
+    for gfx, x, y, mv, const, name, cls, pic, gender, mons, a, b, c in trainers:
+        t = R.add_trainer(const, name, cls, pic, gender, mons)
+        on_floor(f, f.trainer(gfx, x, y, name.capitalize(), t, a, b, c, movement=mv, sight=3))
+    for x, y, item in items:
+        flag = 'FLAG_SG_ITEM_%s_%s' % (f.name.upper(), item.replace('ITEM_', ''))
+        R.alloc_flag(flag)
+        on_floor(f, f.item_ball(x, y, item, flag))
+    for x, y, item in hidden:
+        flag = 'FLAG_SG_HIDDEN_%s_%s' % (f.name.upper(), item.replace('ITEM_', ''))
+        R.alloc_flag(flag)
+        f.hidden_item(x, y, item, flag)

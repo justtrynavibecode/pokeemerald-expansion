@@ -14,7 +14,7 @@ import painter as P
 from painter import Painter, layout_id
 from mapdef import MapDef
 import regiondata as R
-from areas.common import link_door, pokemon_center, poke_mart
+from areas.common import link_door, pokemon_center, poke_mart, clone_chain, populate
 
 GROUP_OUT = 'gMapGroup_SoulGallery_Overworld'
 GROUP_IN = 'gMapGroup_SoulGallery_Oreburgh'
@@ -99,17 +99,20 @@ def build():
     gate = MapDef('OreburghGate', 'LAYOUT_RUSTURF_TUNNEL', 'MAPSEC_OREBURGH_GATE',
                   music='MUS_CAVE_OF_ORIGIN', map_type='MAP_TYPE_UNDERGROUND', indoor=True,
                   show_name=True, battle_scene='MAP_BATTLE_SCENE_NORMAL')
-    mine = MapDef('OreburghMine', 'LAYOUT_GRANITE_CAVE_1F', 'MAPSEC_OREBURGH_MINE',
-                  music='MUS_CAVE_OF_ORIGIN', map_type='MAP_TYPE_UNDERGROUND', indoor=True,
-                  show_name=True)
     import json as _j  # noqa
     # Oreburgh Gate: west mouth -> Route 203, east mouth -> Oreburgh City
     route = 'MAP_ROUTE203'
     gw = gate.warp(4, 10, route, 0)
     ge = gate.warp(29, 16, city.id, 0)
     city.warp(GATE_MOUTH[0], GATE_MOUTH[1], gate.id, ge)
-    mine.warp(37, 12, city.id, 1)
-    city.warp(MINE_MOUTH[0], MINE_MOUTH[1], mine.id, 0)
+    mi = city.warp(MINE_MOUTH[0], MINE_MOUTH[1], 'MAP_OREBURGH_MINE', 0)
+    # Granite Cave's three floors and its back room become the mine
+    mine_floors = clone_chain([('GraniteCave_1F', 'OreburghMine'), ('GraniteCave_B1F', 'OreburghMine_B1F'),
+                               ('GraniteCave_B2F', 'OreburghMine_B2F'),
+                               ('GraniteCave_StevensRoom', 'OreburghMine_Storeroom')],
+                              'MAPSEC_OREBURGH_MINE', 'MUS_CAVE_OF_ORIGIN',
+                              outside={('GraniteCave_1F', 0): (city.id, mi)})
+    mine = mine_floors['OreburghMine']
 
     def interior(name, layout, exits, door, music='MUS_VERDANTURF'):
         m = MapDef('OreburghCity_' + name, layout, mapsec, music=music, indoor=True)
@@ -172,9 +175,8 @@ def build():
     # ---------------------------------------------------------------- Oreburgh Mine
     mine.npc('OBJ_EVENT_GFX_HIKER', 36, 10, 'Foreman',
              "Welcome to Oreburgh Mine!\n\n"
-             "The deeper floors are closed for now. We hit a big pocket of fossils down there!",
-             movement='MOVEMENT_TYPE_FACE_DOWN', rx=0, ry=0,
-             comment='RESERVED: deeper mine floors (ladders here go nowhere yet).')
+             "The ladder in the middle goes down to the deep tunnels. Watch for cracks in the floor!",
+             movement='MOVEMENT_TYPE_FACE_DOWN', rx=0, ry=0)
     mine.npc('OBJ_EVENT_GFX_HIKER', 20, 8, 'Miner',
              "Machop and Geodude help us carry the coal.\n\nThey work harder than I do!",
              rx=1, ry=1)
@@ -208,7 +210,23 @@ def build():
 
     city.save(GROUP_OUT, HEADER % 'Oreburgh City')
     gate.save(GROUP_OUT, HEADER % 'Oreburgh Gate')
-    mine.save(GROUP_OUT, HEADER % 'Oreburgh Mine')
+    populate(mine_floors['OreburghMine_B1F'], trainers=[
+        ('OBJ_EVENT_GFX_HIKER', 15, 12, 'MOVEMENT_TYPE_FACE_DOWN', 'TRAINER_SG_OREBURGH_MINE_B1F', 'DIGBY',
+         'Hiker', 'Hiker', 'Male', [('Geodude', 12), ('Onix', 13)],
+         "Down here it's just me, the coal and the dark. And now you!", 'Buried...',
+         "The cracks in the floor drop you to the bottom level. Handy shortcut!")],
+        items=[(3, 16, 'ITEM_HARD_STONE')])
+    populate(mine_floors['OreburghMine_B2F'], trainers=[
+        ('OBJ_EVENT_GFX_HIKER', 14, 18, 'MOVEMENT_TYPE_FACE_LEFT', 'TRAINER_SG_OREBURGH_MINE_B2F', 'GUSTAV',
+         'Hiker', 'Hiker', 'Male', [('Machop', 13), ('Geodude', 13), ('Cranidos', 14)],
+         "I found a fossil down here once. Want to see what it turned into?", 'Rock bottom...',
+         "Old Pokemon sleep in this rock. Bring a fossil to the museum someday.")],
+        items=[(3, 20, 'ITEM_SUPER_POTION'), (2, 2, 'ITEM_HELIX_FOSSIL')])
+    populate(mine_floors['OreburghMine_Storeroom'], items=[(6, 8, 'ITEM_HEAT_ROCK')])
+    for name, f in mine_floors.items():
+        f.save(GROUP_OUT, HEADER % name.replace('_', ' '))
+        if name != 'OreburghMine':
+            R.set_encounters(f.id, 'g' + name.replace('_', ''), land=MINE_DEEP)
     for m in (gym, museum, h1, h2, h3, pc1, pc2, mart):
         m.save(GROUP_IN, HEADER % m.name.replace('_', ' '))
     return city
@@ -290,3 +308,9 @@ def build_gym(gym):
 
 if __name__ == '__main__':
     build()
+
+
+MINE_DEEP = [('GEODUDE', 11, 13), ('ZUBAT', 11, 13), ('ONIX', 12, 13),
+             ('GEODUDE', 12, 14), ('ZUBAT', 12, 14), ('MACHOP', 11, 13),
+             ('ONIX', 13, 14), ('MACHOP', 12, 14), ('GEODUDE', 13, 14),
+             ('ONIX', 14, 14), ('CRANIDOS', 12, 12), ('SHIELDON', 12, 12)]

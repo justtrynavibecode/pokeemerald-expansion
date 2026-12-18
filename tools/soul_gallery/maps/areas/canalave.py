@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 from painter import Painter, layout_id, copy_layout
 from mapdef import MapDef
 import regiondata as R
-from areas.common import flowers, link_door, pokemon_center, poke_mart
+from areas.common import flowers, link_door, pokemon_center, poke_mart, clone_chain, populate
 from areas.jubilife import put_building
 from areas.veilstone import gym_building
 
@@ -369,12 +369,14 @@ def build_island():
     p.save()
     m = MapDef('IronIsland', layout_id('IronIsland'), 'MAPSEC_IRON_ISLAND', music='MUS_ROUTE113',
                map_type='MAP_TYPE_ROUTE', show_name=True)
-    cave = MapDef('IronIsland_Mine', 'LAYOUT_GRANITE_CAVE_1F', 'MAPSEC_IRON_ISLAND', music='MUS_CAVE_OF_ORIGIN',
-                  map_type='MAP_TYPE_UNDERGROUND', indoor=True)
     cabin = MapDef('IronIsland_Cabin', 'LAYOUT_RUSTBORO_CITY_HOUSE1', 'MAPSEC_IRON_ISLAND',
                    music='MUS_ROUTE113', indoor=True)
-    wi = m.warp(15, 10, cave.id, 0)
-    cave.warp(IRON_CAVE_EXIT[0], IRON_CAVE_EXIT[1], m.id, wi)
+    wi = m.warp(15, 10, 'MAP_IRON_ISLAND_MINE', 0)
+    # Granite Cave's floors and back room: the mine, its two deep levels and Riley's room
+    iron = clone_chain([('GraniteCave_1F', 'IronIsland_Mine'), ('GraniteCave_B1F', 'IronIsland_B1F'),
+                        ('GraniteCave_B2F', 'IronIsland_B2F'), ('GraniteCave_StevensRoom', 'IronIsland_DeepRoom')],
+                       'MAPSEC_IRON_ISLAND', 'MUS_CAVE_OF_ORIGIN', outside={('GraniteCave_1F', 0): (m.id, wi)})
+    cave = iron['IronIsland_Mine']
     link_door(m, d['cabin'], cabin, [(5, 7), (6, 7)])
     m.sign(13, 11, 'MineSign', 'IRON ISLAND MINE\n\nOld tunnels. Wild Steel types. Mind your step!')
     f = 'IronIsland_EventScript_Ferry'
@@ -399,13 +401,31 @@ def build_island():
               "Sometimes a Trainer with a Lucario visits the mine. He never says much.",
               rx=1, ry=1, comment='RESERVED: Riley and the Riolu egg.')
     cave.npc('OBJ_EVENT_GFX_HIKER', 36, 9, 'Miner',
-             "The deep tunnels are closed. They're full of angry Steelix.\n\n"
-             "Come back when you're stronger. Way stronger.",
-             movement='MOVEMENT_TYPE_FACE_DOWN', rx=0, ry=0, comment='RESERVED: Iron Island B1F and beyond.')
+             "The ladder in the middle goes down to the deep tunnels. They're full of angry Steelix.\n\n"
+             "Bring your strongest Pokemon.",
+             movement='MOVEMENT_TYPE_FACE_DOWN', rx=0, ry=0)
     R.alloc_flag('FLAG_SG_ITEM_IRON_ISLAND_IRON')
     m.item_ball(28, 17, 'ITEM_IRON', 'FLAG_SG_ITEM_IRON_ISLAND_IRON')
     m.save(GROUP_OUT, HEADER % 'Iron Island')
-    cave.save(GROUP_OUT, HEADER % 'Iron Island Mine')
+    populate(iron['IronIsland_B1F'], trainers=[
+        ('OBJ_EVENT_GFX_HIKER', 15, 12, 'MOVEMENT_TYPE_FACE_DOWN', 'TRAINER_SG_IRON_ISLAND_B1F', 'BRUNO',
+         'Hiker', 'Hiker', 'Male', [('Graveler', 38), ('Steelix', 39)],
+         "Iron Island's rock is the hardest in Sinnoh. So are my Pokemon!", 'Cracked...',
+         "Further down the tunnels get narrow. Watch for falling floor!")],
+        items=[(3, 16, 'ITEM_IRON'), (20, 1, 'ITEM_METAL_COAT')])
+    populate(iron['IronIsland_B2F'], trainers=[
+        ('OBJ_EVENT_GFX_BLACK_BELT', 14, 18, 'MOVEMENT_TYPE_FACE_LEFT', 'TRAINER_SG_IRON_ISLAND_B2F', 'KENJI',
+         'Black Belt', 'Black Belt', 'Male', [('Machoke', 39), ('Hitmontop', 39), ('Lucario', 40)],
+         "I train at the bottom of the island. Nobody bothers me here. Until now!", 'Hah! Good fight!',
+         "A Trainer with a Lucario trains even deeper. He said aura flows strongest here.")],
+        items=[(3, 20, 'ITEM_ULTRA_BALL'), (2, 2, 'ITEM_TM_IRON_TAIL')])
+    deep = iron['IronIsland_DeepRoom']
+    deep.add_script('@ RESERVED: Riley, the Riolu egg and the aura story event.\n')
+    populate(deep, items=[(6, 8, 'ITEM_FULL_HEAL')])
+    for name, f in iron.items():
+        f.save(GROUP_OUT, HEADER % name.replace('_', ' '))
+        if name != 'IronIsland_Mine':
+            R.set_encounters(f.id, 'g' + name.replace('_', ''), land=CAVE_IRON_DEEP)
     cabin.save(GROUP_IN, HEADER % 'Iron Island Cabin')
     R.set_encounters('MAP_IRON_ISLAND_MINE', 'gIronIslandMine', land=CAVE_IRON)
 
@@ -418,3 +438,9 @@ def build():
 
 if __name__ == '__main__':
     build()
+
+
+CAVE_IRON_DEEP = [('GRAVELER', 36, 38), ('GOLBAT', 36, 38), ('ONIX', 36, 38),
+                  ('GRAVELER', 37, 39), ('GOLBAT', 37, 39), ('STEELIX', 38, 38),
+                  ('ONIX', 38, 39), ('GRAVELER', 38, 39), ('STEELIX', 39, 39),
+                  ('GRAVELER', 40, 40), ('STEELIX', 40, 40), ('GOLBAT', 40, 40)]

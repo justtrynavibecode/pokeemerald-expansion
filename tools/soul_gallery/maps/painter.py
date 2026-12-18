@@ -431,11 +431,13 @@ def load_meta(secondary):
 
 def copy_layout(src_layout_id, new_name, edits=None):
     """Copy an existing layout under a new name (optionally editing blocks).
-    edits: list of (x, y, block_value_or_mid)."""
+    edits: list of (x, y, block_value_or_mid), or (x, y, block_value, True) to write the
+    value as it is (needed for a passable elevation-0 tile, whose value is under 0x400)."""
     L = Layout.load(src_layout_id)
     blocks = [row[:] for row in L.blocks]
-    for (x, y, v) in edits or []:
-        if v < 0x400:
+    for e in edits or []:
+        (x, y, v), raw = e[:3], len(e) > 3 and e[3]
+        if v < 0x400 and not raw:
             v = (blocks[y][x] & ~0x3FF) | v
         blocks[y][x] = v
     save_layout(new_name, L.w, L.h, L.primary, L.secondary, blocks, L.border)

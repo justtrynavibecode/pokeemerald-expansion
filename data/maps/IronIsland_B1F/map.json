@@ -1,0 +1,111 @@
+{
+  "id": "MAP_IRON_ISLAND_B1F",
+  "name": "IronIsland_B1F",
+  "layout": "LAYOUT_GRANITE_CAVE_B1F",
+  "music": "MUS_CAVE_OF_ORIGIN",
+  "region": "REGION_HOENN",
+  "region_map_section": "MAPSEC_IRON_ISLAND",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_UNDERGROUND",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "graphics_id": "OBJ_EVENT_GFX_HIKER",
+      "x": 15,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "IronIsland_B1F_EventScript_Bruno",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 3,
+      "y": 16,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "IronIsland_B1F_EventScript_ItemIron",
+      "flag": "FLAG_SG_ITEM_IRONISLAND_B1F_IRON"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 20,
+      "y": 1,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "IronIsland_B1F_EventScript_ItemMetalCoat",
+      "flag": "FLAG_SG_ITEM_IRONISLAND_B1F_METAL_COAT"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 25,
+      "y": 13,
+      "elevation": 3,
+      "dest_map": "MAP_IRON_ISLAND_MINE",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 4,
+      "y": 21,
+      "elevation": 3,
+      "dest_map": "MAP_IRON_ISLAND_MINE",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 29,
+      "y": 13,
+      "elevation": 3,
+      "dest_map": "MAP_IRON_ISLAND_B2F",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 28,
+      "y": 21,
+      "elevation": 3,
+      "dest_map": "MAP_IRON_ISLAND_B2F",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 8,
+      "y": 5,
+      "elevation": 3,
+      "dest_map": "MAP_IRON_ISLAND_B2F",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 12,
+      "y": 3,
+      "elevation": 3,
+      "dest_map": "MAP_IRON_ISLAND_B2F",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 29,
+      "y": 2,
+      "elevation": 3,
+      "dest_map": "MAP_IRON_ISLAND_B2F",
+      "dest_warp_id": "4"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}

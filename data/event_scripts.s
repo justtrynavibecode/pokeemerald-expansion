@@ -798,6 +798,23 @@ gStdScripts_End::
 	.include "data/maps/PokemonLeague/scripts.inc"
 	.include "data/maps/PokemonLeague_PokemonCenter_1F/scripts.inc"
 	.include "data/maps/PokemonLeague_PokemonCenter_2F/scripts.inc"
+	.include "data/maps/LostTower_2F/scripts.inc"
+	.include "data/maps/LostTower_3F/scripts.inc"
+	.include "data/maps/LostTower_4F/scripts.inc"
+	.include "data/maps/LostTower_5F/scripts.inc"
+	.include "data/maps/OreburghMine_B1F/scripts.inc"
+	.include "data/maps/OreburghMine_B2F/scripts.inc"
+	.include "data/maps/OreburghMine_Storeroom/scripts.inc"
+	.include "data/maps/IronIsland_B1F/scripts.inc"
+	.include "data/maps/IronIsland_B2F/scripts.inc"
+	.include "data/maps/IronIsland_DeepRoom/scripts.inc"
+	.include "data/maps/MtCoronet_1F/scripts.inc"
+	.include "data/maps/MtCoronet_2F/scripts.inc"
+	.include "data/maps/MtCoronet_3F/scripts.inc"
+	.include "data/maps/MtCoronet_4F/scripts.inc"
+	.include "data/maps/MtCoronet_5F/scripts.inc"
+	.include "data/maps/MtCoronet_Summit/scripts.inc"
+	.include "data/maps/SpearPillar/scripts.inc"
 
 .if IS_FRLG
 

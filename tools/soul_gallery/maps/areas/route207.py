@@ -10,9 +10,10 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 
 import painter as P
-from painter import Painter, layout_id
+from painter import Painter, layout_id, copy_layout
 from mapdef import MapDef
 import regiondata as R
+from areas.common import clone_chain, populate
 from areas.oreburgh import put_building
 
 GROUP_OUT = 'gMapGroup_SoulGallery_Overworld'
@@ -65,8 +66,7 @@ def build():
     wi = m.warp(CAVE[0], CAVE[1], cave.id, 0)
     cave.warp(15, 40, m.id, wi)
     cave.warp(39, 5, 'MAP_ROUTE208', 0)
-    cave.add_script('@ RESERVED: Mt. Coronet upper floors, Spear Pillar and the summit. '
-                    'The ladders in this cave lead nowhere yet.\n')
+    build_upper(cave)
     m.sign(3, 10, 'WestSign', 'ROUTE 207\n\nWest: Oreburgh City\nEast: Mt. Coronet')
     m.sign(29, 10, 'CaveSign', 'MT. CORONET\n\nThe mountain that divides Sinnoh. Hearthome City is on the other side.')
 
@@ -91,7 +91,7 @@ def build():
 
     cave.npc('OBJ_EVENT_GFX_HIKER', 14, 39, 'Hiker',
              "Welcome to Mt. Coronet!\n\n"
-             "The way east to Route 208 is up north. The rest of the mountain is closed for now.",
+             "The way east to Route 208 is up north. The ladder to the west climbs to the summit.",
              movement='MOVEMENT_TYPE_FACE_DOWN', rx=0, ry=0)
     R.alloc_flag('FLAG_SG_ITEM_MT_CORONET_SUPER_REPEL')
     cave.item_ball(6, 34, 'ITEM_SUPER_REPEL', 'FLAG_SG_ITEM_MT_CORONET_SUPER_REPEL')
@@ -108,3 +108,68 @@ def build():
 
 if __name__ == '__main__':
     build()
+
+CAVE_UPPER = [('GRAVELER', 42, 44), ('GOLBAT', 42, 44), ('CHINGLING', 41, 43), ('GRAVELER', 43, 45),
+              ('GOLBAT', 43, 45), ('MACHOKE', 42, 44), ('BRONZOR', 42, 44), ('NOSEPASS', 43, 45),
+              ('CHIMECHO', 44, 44), ('MEDITITE', 43, 45), ('BRONZONG', 45, 45), ('ABSOL', 45, 45)]
+SUMMIT = [('SNEASEL', 43, 45), ('SNOVER', 43, 45), ('GOLBAT', 43, 45), ('GRAVELER', 44, 46),
+          ('SNEASEL', 44, 46), ('SNOVER', 44, 46), ('ABOMASNOW', 45, 47), ('MEDICHAM', 44, 46),
+          ('ABSOL', 45, 47), ('MACHOKE', 45, 47), ('ABOMASNOW', 46, 47), ('ABSOL', 47, 47)]
+DOOR_OPEN_TOP, DOOR_OPEN_BOTTOM = 0x2AA, 0x2B2   # METATILE_Pacifidlog_SkyPillar_DoorOpen_Top/Bottom
+LADDER = (9, 14)    # LAYOUT_VICTORY_ROAD_1F ladder that climbs to the upper floors
+
+
+def build_upper(cave):
+    """Mt. Coronet's upper floors, the snowy summit and Spear Pillar.
+
+    The climb uses Cave of Origin (its entrance, 1F and the three unused Ruby/Sapphire floors).
+    The summit and Spear Pillar are Sky Pillar's outside and top. A hiker stands on the ladder
+    until the player has the seventh badge (his object flag is FLAG_BADGE07_GET)."""
+    R.add_mapsec('MAPSEC_SPEAR_PILLAR', 'SPEAR PILLAR')
+    li = cave.warp(LADDER[0], LADDER[1], 'MAP_MT_CORONET_1F', 0)
+    cave.npc('OBJ_EVENT_GFX_HIKER', LADDER[0], LADDER[1], 'LadderHiker',
+             "This ladder climbs all the way up to the summit of Mt. Coronet.\n\n"
+             "The Pokemon up there are fierce. Come back when you have seven Gym Badges!",
+             movement='MOVEMENT_TYPE_FACE_DOWN', rx=0, ry=0, flag='FLAG_BADGE07_GET')
+    U = 'CaveOfOrigin_UnusedRubySapphireMap%d'
+    fl = clone_chain([('CaveOfOrigin_Entrance', 'MtCoronet_1F'), ('CaveOfOrigin_1F', 'MtCoronet_2F'),
+                      (U % 1, 'MtCoronet_3F'), (U % 2, 'MtCoronet_4F'), (U % 3, 'MtCoronet_5F'),
+                      ('SkyPillar_Outside', 'MtCoronet_Summit'), ('SkyPillar_Top', 'SpearPillar')],
+                     'MAPSEC_MT_CORONET', 'MUS_CAVE_OF_ORIGIN',
+                     remap={('CaveOfOrigin_1F', 1): (U % 1, 0), (U % 3, 1): ('SkyPillar_Outside', 0)},
+                     outside={('CaveOfOrigin_Entrance', 0): (cave.id, li),
+                              ('SkyPillar_Outside', 0): ('MAP_MT_CORONET_5F', 1),
+                              ('SkyPillar_Outside', 1): ('MAP_SPEAR_PILLAR', 0),
+                              ('SkyPillar_Top', 0): ('MAP_MT_CORONET_SUMMIT', 1)})
+    summit, spear = fl['MtCoronet_Summit'], fl['SpearPillar']
+    # Sky Pillar's door only opens by script in Emerald; here it is always open.
+    summit.layout = copy_layout('LAYOUT_SKY_PILLAR_OUTSIDE', 'MtCoronet_Summit',
+                                [(14, 4, DOOR_OPEN_TOP, True), (14, 5, DOOR_OPEN_BOTTOM, True)])
+    for m in (summit, spear):
+        m.map_type, m.weather, m.indoor = 'MAP_TYPE_ROUTE', 'WEATHER_SNOW', False
+        m.music = 'MUS_ROUTE119'
+    spear.mapsec, spear.music, spear.weather = 'MAPSEC_SPEAR_PILLAR', 'MUS_SEALED_CHAMBER', 'WEATHER_FOG_HORIZONTAL'
+    spear.add_script('@ RESERVED STORY EVENT: Spear Pillar, the time and space legend.\n')
+
+    populate(fl['MtCoronet_2F'], trainers=[
+        ('OBJ_EVENT_GFX_HIKER', 6, 11, 'MOVEMENT_TYPE_FACE_DOWN', 'TRAINER_SG_MT_CORONET_2F', 'GRANT',
+         'Hiker', 'Hiker', 'Male', [('Graveler', 43), ('Steelix', 44)],
+         "Seven Badges and climbing Mt. Coronet? Prove you belong up here!", 'You belong.',
+         "The higher you go, the colder it gets. Dress warm!")],
+        items=[(17, 14, 'ITEM_MAX_POTION')])
+    populate(fl['MtCoronet_3F'], trainers=[
+        ('OBJ_EVENT_GFX_BLACK_BELT', 15, 14, 'MOVEMENT_TYPE_FACE_LEFT', 'TRAINER_SG_MT_CORONET_3F', 'TAKESHI',
+         'Black Belt', 'Black Belt', 'Male', [('Machoke', 44), ('Medicham', 44), ('Hitmonlee', 45)],
+         "I train on this mountain every day. Let's see your strength!", 'Strong...',
+         "Some people say the mountain's peak is where Sinnoh began.")],
+        items=[(6, 13, 'ITEM_ULTRA_BALL')])
+    populate(fl['MtCoronet_5F'], items=[(8, 5, 'ITEM_TM_ROCK_TOMB')])
+    populate(summit, trainers=[
+        ('OBJ_EVENT_GFX_MAN_5', 9, 8, 'MOVEMENT_TYPE_FACE_RIGHT', 'TRAINER_SG_MT_CORONET_SUMMIT', 'ALPIN',
+         'Cooltrainer', 'Cooltrainer M', 'Male', [('Abomasnow', 45), ('Weavile', 46), ('Absol', 46)],
+         "You made it to the summit! One last battle before the pillars!", 'What a view, and what a battle.',
+         "The ruins ahead are called Spear Pillar. Nobody knows who built them.")],
+        items=[(16, 15, 'ITEM_NEVER_MELT_ICE')])
+    for name, m in fl.items():
+        m.save(GROUP_OUT, HEADER % name.replace('_', ' '))
+        R.set_encounters(m.id, 'g' + name.replace('_', ''), land=SUMMIT if m in (summit, spear) else CAVE_UPPER)

@@ -9917,6 +9917,17 @@
       "border_filepath": "data/layouts/SunyshoreCity_Gym/border.bin",
       "blockdata_filepath": "data/layouts/SunyshoreCity_Gym/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_MT_CORONET_SUMMIT",
+      "name": "MtCoronet_Summit_Layout",
+      "width": 28,
+      "height": 23,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Pacifidlog",
+      "border_filepath": "data/layouts/MtCoronet_Summit/border.bin",
+      "blockdata_filepath": "data/layouts/MtCoronet_Summit/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

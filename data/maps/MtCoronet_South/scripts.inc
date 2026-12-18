@@ -4,7 +4,16 @@
 MtCoronet_South_MapScripts::
 	.byte 0
 
-@ RESERVED: Mt. Coronet upper floors, Spear Pillar and the summit. The ladders in this cave lead nowhere yet.
+MtCoronet_South_EventScript_LadderHiker::
+	msgbox MtCoronet_South_Text_LadderHiker, MSGBOX_NPC
+	end
+
+MtCoronet_South_Text_LadderHiker:
+	.string "This ladder climbs all the way up to\n"
+	.string "the summit of Mt. Coronet.\p"
+	.string "The Pokémon up there are fierce.\n"
+	.string "Come back when you have seven Gym\l"
+	.string "Badges!$"
 
 MtCoronet_South_EventScript_Hiker::
 	msgbox MtCoronet_South_Text_Hiker, MSGBOX_NPC
@@ -13,8 +22,8 @@ MtCoronet_South_EventScript_Hiker::
 MtCoronet_South_Text_Hiker:
 	.string "Welcome to Mt. Coronet!\p"
 	.string "The way east to Route 208 is up\n"
-	.string "north. The rest of the mountain is\l"
-	.string "closed for now.$"
+	.string "north. The ladder to the west climbs\l"
+	.string "to the summit.$"
 
 MtCoronet_South_EventScript_ItemSuperRepel::
 	finditem ITEM_SUPER_REPEL

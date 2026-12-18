@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 from painter import Painter, layout_id
 from mapdef import MapDef
 import regiondata as R
-from areas.common import flowers, link_door
+from areas.common import flowers, link_door, clone_chain, on_floor
 from areas.jubilife import put_building
 
 GROUP_OUT = 'gMapGroup_SoulGallery_Overworld'
@@ -70,12 +70,16 @@ def build():
     R.add_mapsec('MAPSEC_LOST_TOWER', 'LOST TOWER')
     m = MapDef('Route209', layout_id('Route209'), 'MAPSEC_ROUTE_209', music='MUS_ROUTE110',
                map_type='MAP_TYPE_ROUTE')
-    tower = MapDef('LostTower_1F', 'LAYOUT_MT_PYRE_2F', 'MAPSEC_LOST_TOWER', music='MUS_MT_PYRE',
-                   indoor=True, show_name=True)
-    # LAYOUT_MT_PYRE_2F: you come in through the door at (10, 1) and leave the same way.
-    # The other stairs and the hole are RESERVED for the upper floors (no warps yet).
-    link_door(m, d['tower'], tower, [(10, 1)])
-    tower.add_script('@ RESERVED: Lost Tower upper floors (2F to 5F) and the Spiritomb keystone event.\n')
+    # Lost Tower: Mt. Pyre's inside floors (2F to 6F) become the tower's 1F to 5F.
+    # The door comes in on the old way down (2, 1); the hole at (11, 9) also drops you outside.
+    wi = m.warp(d['tower'][0], d['tower'][1], 'MAP_LOST_TOWER_1F', 0)
+    floors = clone_chain([('MtPyre_2F', 'LostTower_1F'), ('MtPyre_3F', 'LostTower_2F'),
+                          ('MtPyre_4F', 'LostTower_3F'), ('MtPyre_5F', 'LostTower_4F'),
+                          ('MtPyre_6F', 'LostTower_5F')],
+                         'MAPSEC_LOST_TOWER', 'MUS_MT_PYRE', map_type='MAP_TYPE_INDOOR',
+                         outside={('MtPyre_2F', 0): (m.id, wi), ('MtPyre_2F', 4): (m.id, wi)})
+    tower = floors['LostTower_1F']
+    build_tower_floors(floors)
 
     m.sign(18, 41, 'WestSign', 'ROUTE 209\n\nWest: Hearthome City\nNorth: Solaceon Town')
     m.sign(22, 3, 'NorthSign', 'ROUTE 209\n\nSolaceon Town is just ahead!')
@@ -120,15 +124,18 @@ def build():
     m.hidden_item(14, 2, 'ITEM_RARE_CANDY', 'FLAG_SG_HIDDEN_ROUTE209_RARE_CANDY')
 
     tower.npc('OBJ_EVENT_GFX_OLD_MAN', 8, 3, 'Keeper',
-              "Welcome to the Lost Tower.\n\nThe upper floors are being repaired. Please pay your respects here.",
+              "Welcome to the Lost Tower.\n\nThe stairs go up five floors. Please be quiet and respectful up there.",
               movement='MOVEMENT_TYPE_FACE_RIGHT', rx=0, ry=0)
     tower.npc('OBJ_EVENT_GFX_WOMAN_1', 5, 6, 'Visitor',
               "I left flowers for my Pokemon. I hope it knows I still think about it.",
               rx=1, ry=1)
 
     m.save(GROUP_OUT, HEADER % 'Route 209')
-    tower.save(GROUP_OUT, HEADER % 'Lost Tower 1F')
+    for name, f in floors.items():
+        f.save(GROUP_OUT, HEADER % name.replace('_', ' '))
     R.set_encounters('MAP_ROUTE209', 'gRoute209', land=LAND, water=WATER, fishing=R.EARLY_FISHING)
+    for n in range(2, 6):
+        R.set_encounters('MAP_LOST_TOWER_%dF' % n, 'gLostTower%dF' % n, land=TOWER_UPPER)
     R.set_encounters('MAP_LOST_TOWER_1F', 'gLostTower1F', land=[
         ('ZUBAT', 17, 18), ('GASTLY', 17, 18), ('DUSKULL', 17, 18), ('MISDREAVUS', 17, 18),
         ('ZUBAT', 18, 19), ('GASTLY', 18, 19), ('DUSKULL', 18, 19), ('GOLBAT', 19, 20),
@@ -138,3 +145,47 @@ def build():
 
 if __name__ == '__main__':
     build()
+
+
+TOWER_UPPER = [('GASTLY', 22, 24), ('DUSKULL', 22, 24), ('ZUBAT', 21, 23),
+               ('GASTLY', 23, 25), ('DUSKULL', 23, 25), ('ZUBAT', 22, 24),
+               ('HAUNTER', 24, 25), ('MISDREAVUS', 23, 25), ('GOLBAT', 24, 24),
+               ('HAUNTER', 25, 25), ('MISDREAVUS', 24, 24), ('DUSCLOPS', 25, 25)]
+
+
+def build_tower_floors(floors):
+    """Lost Tower 2F to 5F: Hex Maniacs and items. The top floor keeps the RESERVED keystone spot."""
+    f2, f3, f4, f5 = (floors['LostTower_%dF' % n] for n in range(2, 6))
+    teams = [
+        (f2, 6, 4, 'MOVEMENT_TYPE_FACE_DOWN', 'TRAINER_SG_LOST_TOWER_2F', 'TABITHA', 'Hex Maniac', 'Hex Maniac', 'Female',
+         [('Gastly', 23), ('Duskull', 23)],
+         "Shh... the tower is listening. Battle quietly!", 'The tower sighs...',
+         "Every floor up here is a little colder than the last."),
+        (f3, 5, 8, 'MOVEMENT_TYPE_FACE_DOWN', 'TRAINER_SG_LOST_TOWER_3F', 'MORDECAI', 'Psychic', 'Psychic M', 'Male',
+         [('Drifloon', 24), ('Haunter', 25)],
+         "I came to talk to the spirits. You'll do instead!", 'They were cheering for you.',
+         "Drifloon floats up here looking for children's hands to hold. Creepy, right?"),
+        (f4, 6, 8, 'MOVEMENT_TYPE_FACE_DOWN', 'TRAINER_SG_LOST_TOWER_4F', 'LENORE', 'Hex Maniac', 'Hex Maniac', 'Female',
+         [('Misdreavus', 25), ('Dusclops', 26)],
+         "You're not leaving this floor without a battle!", 'Kehehe... well done.',
+         "The top floor has an old stone. Some say a hundred and seven spirits sleep inside it."),
+        (f5, 4, 10, 'MOVEMENT_TYPE_FACE_RIGHT', 'TRAINER_SG_LOST_TOWER_5F', 'OSWIN', 'Psychic', 'Psychic M', 'Male',
+         [('Haunter', 26), ('Drifblim', 26), ('Mismagius', 27)],
+         "The top of the tower. The air is heavy here. Feel it?", 'I feel lighter now.',
+         "Leave the old stone alone for now. It isn't ready to wake."),
+    ]
+    for f, x, y, mv, const, name, cls, pic, gender, mons, a, b, c in teams:
+        t = R.add_trainer(const, name, cls, pic, gender, mons)
+        gfx = 'OBJ_EVENT_GFX_HEX_MANIAC' if cls == 'Hex Maniac' else 'OBJ_EVENT_GFX_PSYCHIC_M'
+        on_floor(f, f.trainer(gfx, x, y, name.capitalize(), t, a, b, c, movement=mv, sight=3))
+    items = [(f2, 12, 9, 'ITEM_SPELL_TAG'), (f3, 1, 10, 'ITEM_TM_SHADOW_BALL'), (f4, 2, 2, 'ITEM_REVIVE'),
+             (f5, 12, 3, 'ITEM_CLEANSE_TAG')]
+    for f, x, y, item in items:
+        flag = 'FLAG_SG_ITEM_%s_%s' % (f.name.upper(), item.replace('ITEM_', ''))
+        R.alloc_flag(flag)
+        on_floor(f, f.item_ball(x, y, item, flag))
+    f5.npc('OBJ_EVENT_GFX_OLD_WOMAN', 7, 3, 'Elder',
+           "This stone has stood here longer than the tower.\n\n"
+           "They say it holds a Pokemon made of a hundred and eight spirits.",
+           movement='MOVEMENT_TYPE_FACE_DOWN', rx=0, ry=0, comment='RESERVED: Spiritomb keystone event.')
+    f5.add_script('@ RESERVED: the Spiritomb keystone event (old stone near x 6..7, y 3).\n')

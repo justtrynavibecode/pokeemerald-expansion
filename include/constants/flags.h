@@ -1510,24 +1510,24 @@
 #define FLAG_SG_DEFEATED_SUNYSHORE_GYM               0x8E5 // Soul Gallery
 #define FLAG_SG_ITEM_ROUTE223_FULL_RESTORE           0x8E6 // Soul Gallery
 #define FLAG_SG_ITEM_VICTORY_ROAD_MAX_REVIVE         0x8E7 // Soul Gallery
-#define FLAG_UNUSED_0x8E8                           (SYSTEM_FLAGS + 0x88) // Unused Flag
-#define FLAG_UNUSED_0x8E9                           (SYSTEM_FLAGS + 0x89) // Unused Flag
-#define FLAG_UNUSED_0x8EA                           (SYSTEM_FLAGS + 0x8A) // Unused Flag
-#define FLAG_UNUSED_0x8EB                           (SYSTEM_FLAGS + 0x8B) // Unused Flag
-#define FLAG_UNUSED_0x8EC                           (SYSTEM_FLAGS + 0x8C) // Unused Flag
-#define FLAG_UNUSED_0x8ED                           (SYSTEM_FLAGS + 0x8D) // Unused Flag
-#define FLAG_UNUSED_0x8EE                           (SYSTEM_FLAGS + 0x8E) // Unused Flag
-#define FLAG_UNUSED_0x8EF                           (SYSTEM_FLAGS + 0x8F) // Unused Flag
-#define FLAG_UNUSED_0x8F0                           (SYSTEM_FLAGS + 0x90) // Unused Flag
-#define FLAG_UNUSED_0x8F1                           (SYSTEM_FLAGS + 0x91) // Unused Flag
-#define FLAG_UNUSED_0x8F2                           (SYSTEM_FLAGS + 0x92) // Unused Flag
-#define FLAG_UNUSED_0x8F3                           (SYSTEM_FLAGS + 0x93) // Unused Flag
-#define FLAG_UNUSED_0x8F4                           (SYSTEM_FLAGS + 0x94) // Unused Flag
-#define FLAG_UNUSED_0x8F5                           (SYSTEM_FLAGS + 0x95) // Unused Flag
-#define FLAG_UNUSED_0x8F6                           (SYSTEM_FLAGS + 0x96) // Unused Flag
+#define FLAG_SG_ITEM_LOSTTOWER_2F_SPELL_TAG          0x8E8 // Soul Gallery
+#define FLAG_SG_ITEM_LOSTTOWER_3F_TM_SHADOW_BALL     0x8E9 // Soul Gallery
+#define FLAG_SG_ITEM_LOSTTOWER_4F_REVIVE             0x8EA // Soul Gallery
+#define FLAG_SG_ITEM_LOSTTOWER_5F_CLEANSE_TAG        0x8EB // Soul Gallery
+#define FLAG_SG_ITEM_OREBURGHMINE_B1F_HARD_STONE     0x8EC // Soul Gallery
+#define FLAG_SG_ITEM_OREBURGHMINE_B2F_SUPER_POTION   0x8ED // Soul Gallery
+#define FLAG_SG_ITEM_OREBURGHMINE_B2F_HELIX_FOSSIL   0x8EE // Soul Gallery
+#define FLAG_SG_ITEM_OREBURGHMINE_STOREROOM_HEAT_ROCK 0x8EF // Soul Gallery
+#define FLAG_SG_ITEM_IRONISLAND_B1F_IRON             0x8F0 // Soul Gallery
+#define FLAG_SG_ITEM_IRONISLAND_B1F_METAL_COAT       0x8F1 // Soul Gallery
+#define FLAG_SG_ITEM_IRONISLAND_B2F_ULTRA_BALL       0x8F2 // Soul Gallery
+#define FLAG_SG_ITEM_IRONISLAND_B2F_TM_IRON_TAIL     0x8F3 // Soul Gallery
+#define FLAG_SG_ITEM_IRONISLAND_DEEPROOM_FULL_HEAL   0x8F4 // Soul Gallery
+#define FLAG_SG_ITEM_MTCORONET_2F_MAX_POTION         0x8F5 // Soul Gallery
+#define FLAG_SG_ITEM_MTCORONET_3F_ULTRA_BALL         0x8F6 // Soul Gallery
 #define FLAG_UNUSED_0x8F7                           (SYSTEM_FLAGS + 0x97) // Unused Flag
-#define FLAG_UNUSED_0x8F8                           (SYSTEM_FLAGS + 0x98) // Unused Flag
-#define FLAG_UNUSED_0x8F9                           (SYSTEM_FLAGS + 0x99) // Unused Flag
+#define FLAG_SG_ITEM_MTCORONET_SUMMIT_NEVER_MELT_ICE 0x8F8 // Soul Gallery
+#define FLAG_SG_ITEM_MTCORONET_5F_TM_ROCK_TOMB       0x8F9 // Soul Gallery
 #define FLAG_UNUSED_0x8FA                           (SYSTEM_FLAGS + 0x9A) // Unused Flag
 #define FLAG_UNUSED_0x8FB                           (SYSTEM_FLAGS + 0x9B) // Unused Flag
 #define FLAG_UNUSED_0x8FC                           (SYSTEM_FLAGS + 0x9C) // Unused Flag

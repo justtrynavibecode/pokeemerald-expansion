@@ -72,9 +72,30 @@
     {
       "x": 37,
       "y": 12,
-      "elevation": 0,
+      "elevation": 3,
       "dest_map": "MAP_OREBURGH_CITY",
       "dest_warp_id": "1"
+    },
+    {
+      "x": 35,
+      "y": 3,
+      "elevation": 3,
+      "dest_map": "MAP_OREBURGH_MINE_B1F",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 17,
+      "y": 11,
+      "elevation": 3,
+      "dest_map": "MAP_OREBURGH_MINE_B1F",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 5,
+      "y": 10,
+      "elevation": 3,
+      "dest_map": "MAP_OREBURGH_MINE_STOREROOM",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],
