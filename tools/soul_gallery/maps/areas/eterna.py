@@ -30,18 +30,20 @@ def paint():
     p.forest(0, 2, 2, 32)
     p.forest(42, 2, 2, 32)
     p.clear_trees(42, 20, 2, 2)     # east: Route 211 (rows 20..21)
-    # FUTURE CONNECTION: Route 206 (south-east, Cycling Road).
+    p.clear_trees(36, 34, 4, 6)     # south-east: Route 206, the Cycling Road (x 36..39)
+    p.sand_rect(36, 27, 2, 13)
     p.sand_rect(20, 11, 2, 23)      # main avenue, forest entrance to the gym
     p.sand_rect(3, 20, 41, 2)       # east-west street, out to Route 211
     p.sand_rect(5, 27, 32, 2)
     p.sand_rect(31, 22, 2, 6)
     p.sand_rect(9, 22, 2, 6)
-    p.tall_rect(34, 31, 7, 3)
+    p.tall_rect(39, 29, 2, 5)
     # statue plaza (RESERVED): flower beds around an empty square
     flowers(p, [(x, y) for x in (15, 16, 17, 24, 25, 26) for y in (13, 16)])
     flowers(p, [(5, 31), (6, 31), (38, 3), (39, 4), (12, 3), (13, 4)])
     p.resolve()
-    p.canopy(0, 34, 44, 6, bottom_edge=False)
+    p.canopy(0, 34, 36, 6, bottom_edge=False)
+    p.canopy(40, 34, 4, 6, bottom_edge=False)
     p.forest_entrance_north(FOREST_DOOR[0], FOREST_DOOR[1])
     d = {}
     p.stamp_rect(RB, 24, 15, 6, 5, 18, 6)            # gym building

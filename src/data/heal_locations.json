@@ -439,6 +439,14 @@
       "y": 21,
       "respawn_map": "MAP_CELESTIC_TOWN_POKEMON_CENTER_1F",
       "respawn_npc": "LOCALID_CELESTIC_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_CANALAVE_CITY",
+      "map": "MAP_CANALAVE_CITY",
+      "x": 40,
+      "y": 20,
+      "respawn_map": "MAP_CANALAVE_CITY_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_CANALAVE_NURSE"
     }
   ]
 }

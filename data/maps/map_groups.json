@@ -88,7 +88,8 @@
     "gMapGroup_SoulGallery_Veilstone",
     "gMapGroup_SoulGallery_Valor",
     "gMapGroup_SoulGallery_Pastoria",
-    "gMapGroup_SoulGallery_Celestic"
+    "gMapGroup_SoulGallery_Celestic",
+    "gMapGroup_SoulGallery_Canalave"
   ],
   "gMapGroup_TownsAndRoutes": [
     "PetalburgCity",
@@ -1219,7 +1220,13 @@
     "CelesticRuins",
     "Route211East",
     "Route211West",
-    "MtCoronet_North"
+    "MtCoronet_North",
+    "Route206",
+    "WaywardCave",
+    "Route218",
+    "CanalaveCity",
+    "IronIsland",
+    "IronIsland_Mine"
   ],
   "gMapGroup_SoulGallery_Twinleaf": [
     "TwinleafTown_PlayersHouse_1F",
@@ -1349,5 +1356,19 @@
     "CelesticTown_PokemonCenter_1F",
     "CelesticTown_PokemonCenter_2F",
     "CelesticTown_Mart"
+  ],
+  "gMapGroup_SoulGallery_Canalave": [
+    "CanalaveCity_Library",
+    "CanalaveCity_House1",
+    "CanalaveCity_House2",
+    "CanalaveCity_Apartments",
+    "CanalaveCity_SailorsHouse",
+    "CanalaveCity_House3",
+    "CanalaveCity_House4",
+    "CanalaveCity_Gym",
+    "CanalaveCity_PokemonCenter_1F",
+    "CanalaveCity_PokemonCenter_2F",
+    "CanalaveCity_Mart",
+    "IronIsland_Cabin"
   ]
 }

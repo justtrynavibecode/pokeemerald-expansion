@@ -134,6 +134,27 @@ Fixes this session:
 - Mt. Coronet's north passage first used Rusturf Tunnel, which drew its floor as grass with our tiles. It now uses Meteor Falls.
 - Pastoria Gym's ice slides only went one way, so the leader could not be reached. They are stairs now.
 
+## Phase 8: Cycling Road and Canalave ✅
+
+| Map | Status | Notes |
+|---|---|---|
+| Route 206 (Cycling Road) | Done | Leaves Eterna at the south-east corner and runs south down a wide road to Route 203. 4 trainers, hidden Rare Candy. |
+| Wayward Cave | Done (main cave) | Uses Emerald's Artisan Cave B1F. Gible in the wild list, TM Earthquake. The hidden second entrance and Mira are reserved. |
+| Route 218 | Done | Jubilife's main street now runs out the west side, along the coast to Canalave. 4 trainers. |
+| Canalave City | Done | A canal with two bridges, library (front room), PC, Mart, sailor's house, 4 homes, harbor. PC and Mart not entered this session. |
+| Canalave Gym (Steel) | Built + walked to the leader | Mauville's gym with its one blocking gate switched off. 4 trainers. **Placeholder leader**, Mine Badge = `FLAG_BADGE06_GET`. Leader battle not played yet. |
+| Iron Island | Done | Ferry from the Canalave dock and back (sailor script). Beach, cabin, 2 trainers, Iron. |
+| Iron Island Mine | Done (first room) | Granite Cave 1F. Deeper floors, Riley and the Riolu egg are reserved. |
+
+World connections added:
+- Eterna ↔ Route 206 ↔ Route 203
+- Jubilife ↔ Route 218 ↔ Canalave, plus the Canalave ↔ Iron Island ferry
+
+Fixes and notes this session:
+- **Map section ids ran out.** They are stored in one byte, and Emerald's Hoenn list fills almost all of it. New Sinnoh sections now take over Hoenn sea routes Soul Gallery never uses (Route 134, 133, ...). The old name is renamed everywhere by `add_mapsec` in `regiondata.py`. There are 19 spare slots for the remaining phases.
+- Route 203's bench moved off the new path from the Cycling Road.
+- FRLG overworld sprites (like `OBJ_EVENT_GFX_WORKER_M`) crash the game when they come on screen. Use Emerald ones only.
+
 ## Team Giggleswick HQ (Veilstone) ✅
 
 | Map | Status | Notes |
@@ -176,7 +197,7 @@ Fixes this session:
   - The region map picture is still Hoenn's. A Sinnoh map art pass is planned.
   - Fly is not set up yet.
 - Jubilife uses Emerald's city tileset (Rustboro buildings) for now.
-- Jubilife's west exit is a tree wall until Route 218 exists. Eterna's south-east (Route 206) is still a tree wall.
+- 
 - Oreburgh uses Emerald's Fallarbor tileset (dirt). Eterna, Route 205 and the forest use the Rustboro tileset because they need its woods entrances.
 - Gym puzzles are simple mazes for now (Rustboro and Fortree gym layouts without their special gadgets). Real puzzles can be swapped in later.
 - Badges use Emerald's badge slots, so the trainer card still shows Hoenn badge art.
@@ -186,13 +207,14 @@ Fixes this session:
   - See `FLAG_SG_*` in `include/constants/flags.h`.
 
 ## Next
-- Route 206, Wayward Cave (Eterna south to Mt. Coronet).
 - Inside the reserved spots: Maniac Tunnel, Spring Path, Great Marsh, Lake Valor event, Celestic mural.
-- Routes 218 to 222, Canalave, Sunyshore and the north (Snowpoint) side.
+- Phase 9: Routes 216 and 217, Lake Acuity, Snowpoint City + gym.
+- Phase 10: Route 222, Sunyshore City + gym.
+- Phase 11: Route 223, Victory Road, the Pokemon League.
 - Team Giggleswick sprites and tileset, the two mini bases with tracking flags.
 - Later phases: remaining cities, gyms, dungeons, Battle Zone, Sinnoh region map.
 
-_Last updated: Phase 6/7 session._
+_Last updated: Phase 8 session._
 
 ## NPC graphics overhaul (Dec 16)
 All generic human NPCs on every map now use the Platinum NPC sheet. No map, script, coordinate or flag changed. See `NPC_SPRITE_GUIDE.md` and `NPC_REPLACEMENT_LIST.md`.

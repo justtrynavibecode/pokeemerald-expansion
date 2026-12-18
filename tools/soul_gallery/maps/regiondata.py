@@ -20,18 +20,56 @@ def _dump(path, data):
         f.write('\n')
 
 
+# Map section ids are stored as a u8 "met location", so there are only 0xFC of them,
+# and Emerald's Hoenn list fills almost all of it. Once it is full, new Sinnoh
+# sections take over Hoenn sea routes that Soul Gallery never uses: the old
+# constant is renamed everywhere (C tables, Hoenn map.json files) to the new one.
+MAPSEC_REUSE = ['MAPSEC_ROUTE_134', 'MAPSEC_ROUTE_133', 'MAPSEC_ROUTE_132', 'MAPSEC_ROUTE_131',
+                'MAPSEC_ROUTE_130', 'MAPSEC_ROUTE_129', 'MAPSEC_ROUTE_128', 'MAPSEC_ROUTE_127',
+                'MAPSEC_ROUTE_126', 'MAPSEC_ROUTE_125', 'MAPSEC_ROUTE_124', 'MAPSEC_ROUTE_122',
+                'MAPSEC_UNDERWATER_124', 'MAPSEC_UNDERWATER_126', 'MAPSEC_UNDERWATER_127',
+                'MAPSEC_UNDERWATER_128', 'MAPSEC_UNDERWATER_105', 'MAPSEC_UNDERWATER_125',
+                'MAPSEC_UNDERWATER_129']
+MAPSEC_MAX = 0xFC - 1
+
+
+def _rename_mapsec(old, new):
+    import re
+    import subprocess
+    files = subprocess.run(['grep', '-rlw', old, 'src', 'include', 'data', 'asm'], cwd=ROOT,
+                           capture_output=True, text=True).stdout.split()
+    for rel in files:
+        path = os.path.join(ROOT, rel)
+        with open(path) as f:
+            txt = f.read()
+        txt = re.sub(r'\b%s\b' % old, new, txt)
+        # the reused slot gets a plain land name-popup, not Hoenn's underwater one
+        txt = re.sub(r'(\[%s\]\s*=\s*)MAPPOPUP_THEME_UNDERWATER' % new, r'\1MAPPOPUP_THEME_WOOD', txt)
+        with open(path, 'w') as f:
+            f.write(txt)
+
+
 def add_mapsec(sec_id, name, x=None, y=None, w=1, h=1):
     data = _load(MAPSEC_JSON)
     entry = {'id': sec_id, 'name': name}
     if x is not None:
         entry.update({'x': x, 'y': y, 'width': w, 'height': h})
-    for i, e in enumerate(data['map_sections']):
+    secs = data['map_sections']
+    for i, e in enumerate(secs):
         if e['id'] == sec_id:
-            data['map_sections'][i] = entry
+            secs[i] = entry
             break
     else:
-        data['map_sections'].append(entry)
-    assert len(data['map_sections']) < 0xFD - 1, 'out of map section ids'
+        if len(secs) < MAPSEC_MAX:
+            secs.append(entry)
+        else:
+            ids = [e['id'] for e in secs]
+            old = next((r for r in MAPSEC_REUSE if r in ids), None)
+            assert old, 'out of map section ids: add more unused Hoenn sections to MAPSEC_REUSE'
+            secs[ids.index(old)] = entry
+            _dump(MAPSEC_JSON, data)
+            _rename_mapsec(old, sec_id)
+            return
     _dump(MAPSEC_JSON, data)
 
 
@@ -93,6 +131,10 @@ WORLD = {
     'CelesticTown': (464, -232, 40, 32),
     'Route211East': (424, -226, 40, 20),
     'Route211West': (174, -190, 40, 20),
+    # Phase 8: Route 206 (Eterna south to Route 203), Route 218, Canalave
+    'Route206': (164, -160, 32, 118),
+    'Route218': (14, -50, 60, 24),
+    'CanalaveCity': (-36, -64, 50, 50),
 }
 
 

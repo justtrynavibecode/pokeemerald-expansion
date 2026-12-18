@@ -385,19 +385,19 @@
       "height": 1
     },
     {
-      "id": "MAPSEC_ROUTE_133",
-      "name": "ROUTE 133",
-      "x": 12,
-      "y": 10,
-      "width": 3,
+      "id": "MAPSEC_IRON_ISLAND",
+      "name": "IRON ISLAND",
+      "x": 0,
+      "y": 5,
+      "width": 1,
       "height": 1
     },
     {
-      "id": "MAPSEC_ROUTE_134",
-      "name": "ROUTE 134",
-      "x": 9,
-      "y": 10,
-      "width": 3,
+      "id": "MAPSEC_CANALAVE_CITY",
+      "name": "CANALAVE CITY",
+      "x": 2,
+      "y": 8,
+      "width": 1,
       "height": 1
     },
     {
@@ -1900,6 +1900,30 @@
       "name": "ROUTE 211",
       "x": 12,
       "y": 2,
+      "width": 3,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_ROUTE_206",
+      "name": "ROUTE 206",
+      "x": 11,
+      "y": 3,
+      "width": 1,
+      "height": 3
+    },
+    {
+      "id": "MAPSEC_WAYWARD_CAVE",
+      "name": "WAYWARD CAVE",
+      "x": 12,
+      "y": 4,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_ROUTE_218",
+      "name": "ROUTE 218",
+      "x": 4,
+      "y": 8,
       "width": 3,
       "height": 1
     }
