@@ -302,7 +302,7 @@ OPP_H = os.path.join(ROOT, 'include/constants/opponents.h')
 PARTY = os.path.join(ROOT, 'src/data/trainers.party')
 
 
-def add_trainer(const, name, cls, pic, gender, mons, music=None):
+def add_trainer(const, name, cls, pic, gender, mons, music=None, extra='', ivs=0):
     """mons: [(Species, level)]. Returns the constant. Idempotent."""
     import re
     s = open(OPP_H).read()
@@ -315,10 +315,10 @@ def add_trainer(const, name, cls, pic, gender, mons, music=None):
         s = re.sub(r'(#define TRAINERS_COUNT_EMERALD\s+)\d+', r'\g<1>%d' % (n + 1), s)
         open(OPP_H, 'w').write(s)
     p = open(PARTY).read()
-    block = '=== %s ===\nName: %s\nClass: %s\nPic: %s\nGender: %s\nMusic: %s\nDouble Battle: No\nAI: Check Bad Move\n' % (
-        const, name, cls, pic, gender, music or gender)
+    block = '=== %s ===\nName: %s\nClass: %s\nPic: %s\nGender: %s\nMusic: %s\n%sDouble Battle: No\nAI: %s\n' % (
+        const, name, cls, pic, gender, music or gender, extra, 'Basic Trainer' if ivs else 'Check Bad Move')
     for sp, lv in mons:
-        block += '\n%s\nLevel: %d\nIVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe\n' % (sp, lv)
+        block += '\n%s\nLevel: %d\nIVs: %d HP / %d Atk / %d Def / %d SpA / %d SpD / %d Spe\n' % ((sp, lv) + (ivs,) * 6)
     start = p.find('=== %s ===' % const)
     if start >= 0:
         end = p.find('\n=== ', start + 1)
