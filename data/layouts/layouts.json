@@ -9928,6 +9928,116 @@
       "border_filepath": "data/layouts/MtCoronet_Summit/border.bin",
       "blockdata_filepath": "data/layouts/MtCoronet_Summit/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_FIGHT_AREA",
+      "name": "FightArea_Layout",
+      "width": 40,
+      "height": 36,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Rustboro",
+      "border_filepath": "data/layouts/FightArea/border.bin",
+      "blockdata_filepath": "data/layouts/FightArea/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ROUTE225",
+      "name": "Route225_Layout",
+      "width": 30,
+      "height": 60,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Rustboro",
+      "border_filepath": "data/layouts/Route225/border.bin",
+      "blockdata_filepath": "data/layouts/Route225/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SURVIVAL_AREA",
+      "name": "SurvivalArea_Layout",
+      "width": 40,
+      "height": 36,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Rustboro",
+      "border_filepath": "data/layouts/SurvivalArea/border.bin",
+      "blockdata_filepath": "data/layouts/SurvivalArea/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ROUTE226",
+      "name": "Route226_Layout",
+      "width": 60,
+      "height": 24,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Rustboro",
+      "border_filepath": "data/layouts/Route226/border.bin",
+      "blockdata_filepath": "data/layouts/Route226/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ROUTE227",
+      "name": "Route227_Layout",
+      "width": 30,
+      "height": 50,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Rustboro",
+      "border_filepath": "data/layouts/Route227/border.bin",
+      "blockdata_filepath": "data/layouts/Route227/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ROUTE228",
+      "name": "Route228_Layout",
+      "width": 30,
+      "height": 60,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Rustboro",
+      "border_filepath": "data/layouts/Route228/border.bin",
+      "blockdata_filepath": "data/layouts/Route228/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_RESORT_AREA",
+      "name": "ResortArea_Layout",
+      "width": 40,
+      "height": 36,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Rustboro",
+      "border_filepath": "data/layouts/ResortArea/border.bin",
+      "blockdata_filepath": "data/layouts/ResortArea/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ROUTE229",
+      "name": "Route229_Layout",
+      "width": 15,
+      "height": 24,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Rustboro",
+      "border_filepath": "data/layouts/Route229/border.bin",
+      "blockdata_filepath": "data/layouts/Route229/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ROUTE230",
+      "name": "Route230_Layout",
+      "width": 35,
+      "height": 20,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Rustboro",
+      "border_filepath": "data/layouts/Route230/border.bin",
+      "blockdata_filepath": "data/layouts/Route230/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ROUTE224",
+      "name": "Route224_Layout",
+      "width": 50,
+      "height": 24,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Rustboro",
+      "border_filepath": "data/layouts/Route224/border.bin",
+      "blockdata_filepath": "data/layouts/Route224/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

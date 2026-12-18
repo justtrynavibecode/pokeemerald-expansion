@@ -29,7 +29,12 @@ MAPSEC_REUSE = ['MAPSEC_ROUTE_134', 'MAPSEC_ROUTE_133', 'MAPSEC_ROUTE_132', 'MAP
                 'MAPSEC_ROUTE_126', 'MAPSEC_ROUTE_125', 'MAPSEC_ROUTE_124', 'MAPSEC_ROUTE_122',
                 'MAPSEC_UNDERWATER_124', 'MAPSEC_UNDERWATER_126', 'MAPSEC_UNDERWATER_127',
                 'MAPSEC_UNDERWATER_128', 'MAPSEC_UNDERWATER_105', 'MAPSEC_UNDERWATER_125',
-                'MAPSEC_UNDERWATER_129']
+                'MAPSEC_UNDERWATER_129',
+                # post-game (only src/region_map.c names these; renaming is safe)
+                'MAPSEC_ROUTE_123', 'MAPSEC_ROUTE_121', 'MAPSEC_ROUTE_120', 'MAPSEC_ROUTE_119',
+                'MAPSEC_ROUTE_118', 'MAPSEC_ROUTE_108', 'MAPSEC_ROUTE_107', 'MAPSEC_ROUTE_106',
+                'MAPSEC_ROUTE_105', 'MAPSEC_UNDERWATER_SOOTOPOLIS', 'MAPSEC_UNDERWATER_SEAFLOOR_CAVERN',
+                'MAPSEC_UNDERWATER_SEALED_CHAMBER']
 MAPSEC_MAX = 0xFC - 1
 
 
@@ -153,6 +158,16 @@ WORLD = {
     'Route222': (660, -48, 70, 28),
     'SunyshoreCity': (730, -60, 50, 50),
     'Route223': (740, -130, 30, 70),
+    # Post-game: the Battle Zone island (reached by ship from Snowpoint)
+    'FightArea': (900, -300, 40, 36),
+    'Route225': (906, -360, 30, 60),
+    'SurvivalArea': (900, -396, 40, 36),
+    'Route226': (940, -396, 60, 24),
+    'Route227': (1000, -396, 30, 50),
+    'Route228': (1000, -346, 30, 60),
+    'ResortArea': (990, -286, 40, 36),
+    'Route229': (975, -290, 15, 24),
+    'Route230': (940, -290, 35, 20),
 }
 
 
@@ -162,9 +177,10 @@ FLAGS_H = os.path.join(ROOT, 'include/constants/flags.h')
 FLAG_POOLS = {
     # hidden items and item balls (must be >= FLAG_HIDDEN_ITEMS_START for hidden items)
     # then the free system-flag slots (0x91F and up are daily flags: never touch)
-    'items': list(range(0x264, 0x2BC)) + list(range(0x8E5, 0x91F)),
+    # then the top of the old Giggleswick range (post-game)
+    'items': list(range(0x264, 0x2BC)) + list(range(0x8E5, 0x91F)) + list(range(0x4C0, 0x4F0)),
     # Team Giggleswick mini bases, HQ and all-bases reward
-    'giggleswick': list(range(0x493, 0x4F0)),
+    'giggleswick': list(range(0x493, 0x4C0)),
     # everything else (gates, one-off map states)
     'misc': list(range(0x020, 0x050)),
 }
@@ -175,14 +191,19 @@ def alloc_flag(name, pool='items', comment='Soul Gallery'):
     Idempotent: returns the existing value if `name` is already defined."""
     import re
     s = open(FLAGS_H).read()
-    m = re.search(r'#define %s\s+(0x[0-9A-Fa-f]+)' % re.escape(name), s)
+    m = re.search(r'#define %s\s+(?:(0x[0-9A-Fa-f]+)|\(SYSTEM_FLAGS \+ (0x[0-9A-Fa-f]+)\))' % re.escape(name), s)
     if m:
-        return int(m.group(1), 16)
+        return int(m.group(1), 16) if m.group(1) else 0x860 + int(m.group(2), 16)
     for v in FLAG_POOLS[pool]:
         pat = re.compile(r'#define FLAG_UNUSED_0x%03X\s+(0x0*%X\b|\(SYSTEM_FLAGS \+ 0x%X\))[^\n]*' % (v, v, v - 0x860))
         mm = pat.search(s)
         if mm:
-            s = s[:mm.start()] + '#define %-44s 0x%03X // %s' % (name, v, comment) + s[mm.end():]
+            if mm.group(1).startswith('('):
+                # a system-flag slot: keep it relative, SYSTEM_FLAGS moves with MAX_TRAINERS_COUNT
+                val = '(SYSTEM_FLAGS + 0x%X)' % (v - 0x860)
+            else:
+                val = '0x%03X' % v
+            s = s[:mm.start()] + '#define %-44s %s // %s' % (name, val, comment) + s[mm.end():]
             open(FLAGS_H, 'w').write(s)
             return v
     raise RuntimeError('flag pool %s is full' % pool)

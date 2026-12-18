@@ -994,12 +994,26 @@
 #define TRAINER_SG_GIGGLESWICK_ETERNA_1     986 // Soul Gallery
 #define TRAINER_SG_GIGGLESWICK_ETERNA_2     987 // Soul Gallery
 #define TRAINER_SG_GIGGLESWICK_ETERNA_3     988 // Soul Gallery
+#define TRAINER_SG_ROUTE225_BLACK_BELT      989 // Soul Gallery
+#define TRAINER_SG_ROUTE225_HIKER           990 // Soul Gallery
+#define TRAINER_SG_ROUTE225_ACE             991 // Soul Gallery
+#define TRAINER_SG_ROUTE226_ACE             992 // Soul Gallery
+#define TRAINER_SG_ROUTE226_PSYCHIC         993 // Soul Gallery
+#define TRAINER_SG_ROUTE227_HIKER           994 // Soul Gallery
+#define TRAINER_SG_ROUTE227_ACE             995 // Soul Gallery
+#define TRAINER_SG_ROUTE228_ACE             996 // Soul Gallery
+#define TRAINER_SG_ROUTE228_BATTLE          997 // Soul Gallery
+#define TRAINER_SG_ROUTE229_BUG             998 // Soul Gallery
+#define TRAINER_SG_ROUTE230_FISHER          999 // Soul Gallery
+#define TRAINER_SG_ROUTE230_SWIMMER         1000 // Soul Gallery
+#define TRAINER_SG_ROUTE224_ACE             1001 // Soul Gallery
+#define TRAINER_SG_ROUTE224_GENTLEMAN       1002 // Soul Gallery
 // NOTE: Because each Trainer uses a flag to determine when they are defeated, there is only space for 9 additional trainers before trainer flag space overflows
 //       More space can be made by shifting flags around in constants/flags.h or changing how trainer flags are handled
 //       MAX_TRAINERS_COUNT can be increased but will take up additional saveblock space
 
-#define TRAINERS_COUNT_EMERALD     989
-#define MAX_TRAINERS_COUNT_EMERALD 1000 // Soul Gallery: room for new trainers (was 864)
+#define TRAINERS_COUNT_EMERALD     1003
+#define MAX_TRAINERS_COUNT_EMERALD 1064 // Soul Gallery: room for new trainers (was 864; keep a multiple of 8)
 
 #if IS_FRLG
 #define TRAINERS_COUNT                      TRAINERS_COUNT_FRLG

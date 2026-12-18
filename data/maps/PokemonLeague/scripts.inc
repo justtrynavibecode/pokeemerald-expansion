@@ -23,4 +23,33 @@ PokemonLeague_Text_Gentleman:
 	.string "Once you go in, there's no coming\n"
 	.string "back until it's over.$"
 
-@ PLACEHOLDER: the Elite Four rooms and the Champion are still Emerald's.
+PokemonLeague_EventScript_Route224::
+	lockall
+	goto_if_unset FLAG_IS_CHAMPION, PokemonLeague_EventScript_Route224_Locked
+	msgbox PokemonLeague_Text_Route224, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, PokemonLeague_EventScript_Route224_No
+	closemessage
+	playse SE_EXIT
+	warp MAP_ROUTE224, 2, 12
+	waitstate
+	releaseall
+	end
+
+PokemonLeague_EventScript_Route224_No::
+	releaseall
+	end
+
+PokemonLeague_Text_Route224:
+	.string "A narrow path leads behind the\n"
+	.string "League.\p"
+	.string "Go through?$"
+
+PokemonLeague_EventScript_Route224_Locked::
+	msgbox PokemonLeague_Text_Route224_LockedText, MSGBOX_DEFAULT
+	releaseall
+	end
+
+PokemonLeague_Text_Route224_LockedText:
+	.string "A narrow path leads behind the\n"
+	.string "League, but a guard rope blocks it.\p"
+	.string "Only the Champion may pass.$"

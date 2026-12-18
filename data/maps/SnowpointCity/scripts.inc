@@ -58,16 +58,38 @@ SnowpointCity_Text_TempleGuard:
 	.string "The Temple is closed. Only the Gym\n"
 	.string "Leader may let visitors in.$"
 
-@ RESERVED: ferry to the Battle Zone.
 SnowpointCity_EventScript_Sailor::
-	msgbox SnowpointCity_Text_Sailor, MSGBOX_NPC
+	lock
+	faceplayer
+	goto_if_unset FLAG_IS_CHAMPION, SnowpointCity_EventScript_Sailor_Locked
+	msgbox SnowpointCity_Text_Sailor, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, SnowpointCity_EventScript_Sailor_No
+	closemessage
+	playse SE_EXIT
+	warp MAP_FIGHT_AREA, 20, 29
+	waitstate
+	release
+	end
+
+SnowpointCity_EventScript_Sailor_No::
+	release
 	end
 
 SnowpointCity_Text_Sailor:
-	.string "The ship to the Fight Area leaves\n"
-	.string "from the north dock.\p"
-	.string "...When there is a north dock.\n"
-	.string "They're still building it.$"
+	.string "This ship sails to the Fight Area in\n"
+	.string "the Battle Zone. Want to come\l"
+	.string "aboard?$"
+
+SnowpointCity_EventScript_Sailor_Locked::
+	msgbox SnowpointCity_Text_Sailor_LockedText, MSGBOX_DEFAULT
+	release
+	end
+
+SnowpointCity_Text_Sailor_LockedText:
+	.string "This ship goes to the Battle Zone,\n"
+	.string "where the strongest Trainers gather.\p"
+	.string "Only the League Champion may board.\n"
+	.string "Come back when you've earned it!$"
 
 SnowpointCity_EventScript_ItemMaxRevive::
 	finditem ITEM_MAX_REVIVE

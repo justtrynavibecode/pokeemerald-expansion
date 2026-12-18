@@ -185,11 +185,11 @@
       "height": 1
     },
     {
-      "id": "MAPSEC_ROUTE_108",
-      "name": "ROUTE 108",
-      "x": 6,
-      "y": 14,
-      "width": 2,
+      "id": "MAPSEC_ROUTE_224",
+      "name": "ROUTE 224",
+      "x": 26,
+      "y": 5,
+      "width": 1,
       "height": 1
     },
     {
@@ -265,35 +265,35 @@
       "height": 1
     },
     {
-      "id": "MAPSEC_ROUTE_118",
-      "name": "ROUTE 118",
-      "x": 10,
-      "y": 6,
-      "width": 2,
+      "id": "MAPSEC_ROUTE_230",
+      "name": "ROUTE 230",
+      "x": 25,
+      "y": 2,
+      "width": 1,
       "height": 1
     },
     {
-      "id": "MAPSEC_ROUTE_119",
-      "name": "ROUTE 119",
-      "x": 11,
-      "y": 0,
+      "id": "MAPSEC_ROUTE_229",
+      "name": "ROUTE 229",
+      "x": 26,
+      "y": 2,
       "width": 1,
-      "height": 6
+      "height": 1
     },
     {
-      "id": "MAPSEC_ROUTE_120",
-      "name": "ROUTE 120",
-      "x": 13,
-      "y": 0,
+      "id": "MAPSEC_RESORT_AREA",
+      "name": "RESORT AREA",
+      "x": 27,
+      "y": 2,
       "width": 1,
-      "height": 4
+      "height": 1
     },
     {
-      "id": "MAPSEC_ROUTE_121",
-      "name": "ROUTE 121",
-      "x": 14,
-      "y": 3,
-      "width": 4,
+      "id": "MAPSEC_ROUTE_228",
+      "name": "ROUTE 228",
+      "x": 27,
+      "y": 1,
+      "width": 1,
       "height": 1
     },
     {
@@ -301,11 +301,11 @@
       "name": "SPEAR PILLAR"
     },
     {
-      "id": "MAPSEC_ROUTE_123",
-      "name": "ROUTE 123",
-      "x": 12,
-      "y": 6,
-      "width": 5,
+      "id": "MAPSEC_STARK_MOUNTAIN",
+      "name": "STARK MOUNTAIN",
+      "x": 27,
+      "y": 0,
+      "width": 1,
       "height": 1
     },
     {
@@ -405,19 +405,19 @@
       "name": "OLD CHATEAU"
     },
     {
-      "id": "MAPSEC_UNDERWATER_127",
-      "name": "UNDERWATER",
-      "x": 23,
-      "y": 6,
-      "width": 3,
-      "height": 3
+      "id": "MAPSEC_FIGHT_AREA",
+      "name": "FIGHT AREA",
+      "x": 24,
+      "y": 2,
+      "width": 1,
+      "height": 1
     },
     {
-      "id": "MAPSEC_UNDERWATER_128",
-      "name": "UNDERWATER",
-      "x": 23,
-      "y": 9,
-      "width": 4,
+      "id": "MAPSEC_ROUTE_225",
+      "name": "ROUTE 225",
+      "x": 24,
+      "y": 1,
+      "width": 1,
       "height": 1
     },
     {
@@ -1568,27 +1568,27 @@
       "name": "TERRA CAVE"
     },
     {
-      "id": "MAPSEC_UNDERWATER_105",
-      "name": "UNDERWATER",
-      "x": 0,
-      "y": 10,
+      "id": "MAPSEC_SURVIVAL_AREA",
+      "name": "SURVIVAL AREA",
+      "x": 24,
+      "y": 0,
       "width": 1,
-      "height": 3
+      "height": 1
     },
     {
-      "id": "MAPSEC_UNDERWATER_125",
-      "name": "UNDERWATER",
-      "x": 24,
-      "y": 3,
+      "id": "MAPSEC_ROUTE_226",
+      "name": "ROUTE 226",
+      "x": 25,
+      "y": 0,
       "width": 2,
-      "height": 2
+      "height": 1
     },
     {
-      "id": "MAPSEC_UNDERWATER_129",
-      "name": "UNDERWATER",
-      "x": 24,
-      "y": 10,
-      "width": 2,
+      "id": "MAPSEC_ROUTE_227",
+      "name": "ROUTE 227",
+      "x": 27,
+      "y": 0,
+      "width": 1,
       "height": 1
     },
     {

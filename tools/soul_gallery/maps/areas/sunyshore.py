@@ -16,7 +16,7 @@ from painter import Painter, layout_id, copy_layout
 from mapdef import MapDef
 from sgmap import ROOT
 import regiondata as R
-from areas.common import devon_floors, flowers, link_door, pokemon_center, poke_mart
+from areas.common import devon_floors, flowers, link_door, passage, pokemon_center, poke_mart
 from areas.jubilife import put_building
 from areas.veilstone import gym_building
 
@@ -439,7 +439,10 @@ def build_league():
     m.npc('OBJ_EVENT_GFX_GENTLEMAN', 15, 18, 'Gentleman',
           "You made it through Victory Road! Rest at the Pokemon Center first.\n\n"
           "Once you go in, there's no coming back until it's over.", rx=1, ry=1)
-    m.add_script('@ PLACEHOLDER: the Elite Four rooms and the Champion are still Emerald\'s.\n')
+    passage(m, 34, 13, 'Route224', "A narrow path leads behind the League.\n\nGo through?",
+            'MAP_ROUTE224', 2, 12, need_flag='FLAG_IS_CHAMPION',
+            locked_text="A narrow path leads behind the League, but a guard rope blocks it.\n\n"
+                        "Only the Champion may pass.")
     m.save(GROUP_OUT, HEADER % 'Pokemon League')
     for x in (pc1, pc2):
         x.save(GROUP_IN, HEADER % x.name.replace('_', ' '))

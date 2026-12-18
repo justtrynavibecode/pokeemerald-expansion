@@ -91,7 +91,8 @@
     "gMapGroup_SoulGallery_Celestic",
     "gMapGroup_SoulGallery_Canalave",
     "gMapGroup_SoulGallery_Snowpoint",
-    "gMapGroup_SoulGallery_Sunyshore"
+    "gMapGroup_SoulGallery_Sunyshore",
+    "gMapGroup_SoulGallery_BattleZone"
   ],
   "gMapGroup_TownsAndRoutes": [
     "PetalburgCity",
@@ -1274,7 +1275,19 @@
     "GreatMarsh_Southwest",
     "GreatMarsh_North",
     "GreatMarsh_Northwest",
-    "GreatMarsh_RestHouse"
+    "GreatMarsh_RestHouse",
+    "FightArea",
+    "Route225",
+    "SurvivalArea",
+    "Route226",
+    "Route227",
+    "StarkMountain",
+    "StarkMountain_Interior",
+    "Route228",
+    "ResortArea",
+    "Route229",
+    "Route230",
+    "Route224"
   ],
   "gMapGroup_SoulGallery_Twinleaf": [
     "TwinleafTown_PlayersHouse_1F",
@@ -1458,5 +1471,21 @@
     "PokemonLeague_PokemonCenter_2F",
     "SunyshoreCity_Lighthouse_2F",
     "SunyshoreCity_Lighthouse_Top"
+  ],
+  "gMapGroup_SoulGallery_BattleZone": [
+    "FightArea_PokemonCenter_1F",
+    "FightArea_PokemonCenter_2F",
+    "FightArea_Mart",
+    "FightArea_BattleFrontier",
+    "FightArea_House",
+    "SurvivalArea_PokemonCenter_1F",
+    "SurvivalArea_PokemonCenter_2F",
+    "SurvivalArea_Mart",
+    "SurvivalArea_Battleground",
+    "SurvivalArea_House",
+    "ResortArea_PokemonCenter_1F",
+    "ResortArea_PokemonCenter_2F",
+    "ResortArea_Villa",
+    "ResortArea_RibbonSyndicate"
   ]
 }

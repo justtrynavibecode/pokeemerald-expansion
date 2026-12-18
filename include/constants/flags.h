@@ -1267,10 +1267,10 @@
 #define FLAG_UNUSED_0x4BD                                           0x4BD // Unused Flag
 #define FLAG_UNUSED_0x4BE                                           0x4BE // Unused Flag
 #define FLAG_UNUSED_0x4BF                                           0x4BF // Unused Flag
-#define FLAG_UNUSED_0x4C0                                           0x4C0 // Unused Flag
-#define FLAG_UNUSED_0x4C1                                           0x4C1 // Unused Flag
-#define FLAG_UNUSED_0x4C2                                           0x4C2 // Unused Flag
-#define FLAG_UNUSED_0x4C3                                           0x4C3 // Unused Flag
+#define FLAG_SG_ITEM_ROUTE230_PEARL_STRING           0x4C0 // Soul Gallery
+#define FLAG_SG_ITEM_ROUTE224_TM_PROTECT             0x4C1 // Soul Gallery
+#define FLAG_SG_ITEM_ROUTE224_MIRACLE_SEED           0x4C2 // Soul Gallery
+#define FLAG_SG_HIDDEN_ROUTE224_BIG_PEARL            0x4C3 // Soul Gallery
 #define FLAG_UNUSED_0x4C4                                           0x4C4 // Unused Flag
 #define FLAG_UNUSED_0x4C5                                           0x4C5 // Unused Flag
 #define FLAG_UNUSED_0x4C6                                           0x4C6 // Unused Flag
@@ -1507,64 +1507,64 @@
 
 #define FLAG_RECEIVED_POKEDEX_FROM_BIRCH            (SYSTEM_FLAGS + 0x84)
 
-#define FLAG_SG_DEFEATED_SUNYSHORE_GYM               0x8E5 // Soul Gallery
-#define FLAG_SG_ITEM_ROUTE223_FULL_RESTORE           0x8E6 // Soul Gallery
-#define FLAG_SG_ITEM_VICTORY_ROAD_MAX_REVIVE         0x8E7 // Soul Gallery
-#define FLAG_SG_ITEM_LOSTTOWER_2F_SPELL_TAG          0x8E8 // Soul Gallery
-#define FLAG_SG_ITEM_LOSTTOWER_3F_TM_SHADOW_BALL     0x8E9 // Soul Gallery
-#define FLAG_SG_ITEM_LOSTTOWER_4F_REVIVE             0x8EA // Soul Gallery
-#define FLAG_SG_ITEM_LOSTTOWER_5F_CLEANSE_TAG        0x8EB // Soul Gallery
-#define FLAG_SG_ITEM_OREBURGHMINE_B1F_HARD_STONE     0x8EC // Soul Gallery
-#define FLAG_SG_ITEM_OREBURGHMINE_B2F_SUPER_POTION   0x8ED // Soul Gallery
-#define FLAG_SG_ITEM_OREBURGHMINE_B2F_HELIX_FOSSIL   0x8EE // Soul Gallery
-#define FLAG_SG_ITEM_OREBURGHMINE_STOREROOM_HEAT_ROCK 0x8EF // Soul Gallery
-#define FLAG_SG_ITEM_IRONISLAND_B1F_IRON             0x8F0 // Soul Gallery
-#define FLAG_SG_ITEM_IRONISLAND_B1F_METAL_COAT       0x8F1 // Soul Gallery
-#define FLAG_SG_ITEM_IRONISLAND_B2F_ULTRA_BALL       0x8F2 // Soul Gallery
-#define FLAG_SG_ITEM_IRONISLAND_B2F_TM_IRON_TAIL     0x8F3 // Soul Gallery
-#define FLAG_SG_ITEM_IRONISLAND_DEEPROOM_FULL_HEAL   0x8F4 // Soul Gallery
-#define FLAG_SG_ITEM_MTCORONET_2F_MAX_POTION         0x8F5 // Soul Gallery
-#define FLAG_SG_ITEM_MTCORONET_3F_ULTRA_BALL         0x8F6 // Soul Gallery
-#define FLAG_SG_ITEM_SOLACEONRUINS_CHAMBER_ODD_KEYSTONE 0x8F7 // Soul Gallery
-#define FLAG_SG_ITEM_MTCORONET_SUMMIT_NEVER_MELT_ICE 0x8F8 // Soul Gallery
-#define FLAG_SG_ITEM_MTCORONET_5F_TM_ROCK_TOMB       0x8F9 // Soul Gallery
-#define FLAG_SG_HIDDEN_SOLACEONRUINS_CHAMBER_STAR_PIECE 0x8FA // Soul Gallery
-#define FLAG_SG_ITEM_SOLACEONRUINS_ALTAR_RARE_CANDY  0x8FB // Soul Gallery
-#define FLAG_SG_ITEM_SOLACEONRUINS_ALTAR_TM_HIDDEN_POWER 0x8FC // Soul Gallery
-#define FLAG_SG_ITEM_SNOWPOINTTEMPLE_B1F_NEVER_MELT_ICE 0x8FD // Soul Gallery
-#define FLAG_SG_ITEM_SNOWPOINTTEMPLE_B1F_ULTRA_BALL  0x8FE // Soul Gallery
-#define FLAG_SG_ITEM_MANIACTUNNEL_RARE_BONE          0x8FF // Soul Gallery
-#define FLAG_SG_ITEM_MANIACTUNNEL_TM_DIG             0x900 // Soul Gallery
-#define FLAG_SG_HIDDEN_MANIACTUNNEL_NUGGET           0x901 // Soul Gallery
-#define FLAG_SG_ITEM_SPRINGPATH_SPELL_TAG            0x902 // Soul Gallery
-#define FLAG_SG_ITEM_TURNBACKCAVE_REVIVE             0x903 // Soul Gallery
-#define FLAG_SG_ITEM_RAVAGEDPATH_TM_SANDSTORM        0x904 // Soul Gallery
-#define FLAG_SG_HIDDEN_RAVAGEDPATH_POTION            0x905 // Soul Gallery
-#define FLAG_SG_ITEM_OLDCHATEAU_SUPER_POTION         0x906 // Soul Gallery
-#define FLAG_SG_ITEM_OLDCHATEAU_EASTWING_ETHER       0x907 // Soul Gallery
-#define FLAG_SG_ITEM_OLDCHATEAU_CELLAR_TM_SHADOW_BALL 0x908 // Soul Gallery
-#define FLAG_SG_HIDDEN_OLDCHATEAU_CELLAR_MOON_STONE  0x909 // Soul Gallery
-#define FLAG_SG_ITEM_OLDCHATEAU_STUDY_SPELL_TAG      0x90A // Soul Gallery
-#define FLAG_SG_ITEM_LIGHTHOUSE_TOP_TM_THUNDERBOLT   0x90B // Soul Gallery
-#define FLAG_SG_ITEM_VALLEYWINDWORKS_GENERATORS_THUNDER_STONE 0x90C // Soul Gallery
-#define FLAG_SG_ITEM_VALLEYWINDWORKS_GENERATORS_ELECTIRIZER 0x90D // Soul Gallery
-#define FLAG_SG_ITEM_JUBILIFECITY_GIGGLESWICKBACKROOM_SUPER_POTION 0x90E // Soul Gallery
-#define FLAG_SG_ITEM_ETERNACITY_GIGGLESWICKWAREHOUSE_TM_PROTECT 0x90F // Soul Gallery
-#define FLAG_SG_ITEM_ETERNACITY_GIGGLESWICKWAREHOUSE_HYPER_POTION 0x910 // Soul Gallery
-#define FLAG_SG_ITEM_GREATMARSH_SOUTHWEST_TM_PROTECT 0x911 // Soul Gallery
-#define FLAG_SG_HIDDEN_GREATMARSH_NORTHWEST_BIG_MUSHROOM 0x912 // Soul Gallery
-#define FLAG_UNUSED_0x913                           (SYSTEM_FLAGS + 0xB3) // Unused Flag
-#define FLAG_UNUSED_0x914                           (SYSTEM_FLAGS + 0xB4) // Unused Flag
-#define FLAG_UNUSED_0x915                           (SYSTEM_FLAGS + 0xB5) // Unused Flag
-#define FLAG_UNUSED_0x916                           (SYSTEM_FLAGS + 0xB6) // Unused Flag
-#define FLAG_UNUSED_0x917                           (SYSTEM_FLAGS + 0xB7) // Unused Flag
-#define FLAG_UNUSED_0x918                           (SYSTEM_FLAGS + 0xB8) // Unused Flag
-#define FLAG_UNUSED_0x919                           (SYSTEM_FLAGS + 0xB9) // Unused Flag
-#define FLAG_UNUSED_0x91A                           (SYSTEM_FLAGS + 0xBA) // Unused Flag
-#define FLAG_UNUSED_0x91B                           (SYSTEM_FLAGS + 0xBB) // Unused Flag
-#define FLAG_UNUSED_0x91C                           (SYSTEM_FLAGS + 0xBC) // Unused Flag
-#define FLAG_UNUSED_0x91D                           (SYSTEM_FLAGS + 0xBD) // Unused Flag
-#define FLAG_UNUSED_0x91E                           (SYSTEM_FLAGS + 0xBE) // Unused Flag
+#define FLAG_SG_DEFEATED_SUNYSHORE_GYM               (SYSTEM_FLAGS + 0x85) // Soul Gallery
+#define FLAG_SG_ITEM_ROUTE223_FULL_RESTORE           (SYSTEM_FLAGS + 0x86) // Soul Gallery
+#define FLAG_SG_ITEM_VICTORY_ROAD_MAX_REVIVE         (SYSTEM_FLAGS + 0x87) // Soul Gallery
+#define FLAG_SG_ITEM_LOSTTOWER_2F_SPELL_TAG          (SYSTEM_FLAGS + 0x88) // Soul Gallery
+#define FLAG_SG_ITEM_LOSTTOWER_3F_TM_SHADOW_BALL     (SYSTEM_FLAGS + 0x89) // Soul Gallery
+#define FLAG_SG_ITEM_LOSTTOWER_4F_REVIVE             (SYSTEM_FLAGS + 0x8A) // Soul Gallery
+#define FLAG_SG_ITEM_LOSTTOWER_5F_CLEANSE_TAG        (SYSTEM_FLAGS + 0x8B) // Soul Gallery
+#define FLAG_SG_ITEM_OREBURGHMINE_B1F_HARD_STONE     (SYSTEM_FLAGS + 0x8C) // Soul Gallery
+#define FLAG_SG_ITEM_OREBURGHMINE_B2F_SUPER_POTION   (SYSTEM_FLAGS + 0x8D) // Soul Gallery
+#define FLAG_SG_ITEM_OREBURGHMINE_B2F_HELIX_FOSSIL   (SYSTEM_FLAGS + 0x8E) // Soul Gallery
+#define FLAG_SG_ITEM_OREBURGHMINE_STOREROOM_HEAT_ROCK (SYSTEM_FLAGS + 0x8F) // Soul Gallery
+#define FLAG_SG_ITEM_IRONISLAND_B1F_IRON             (SYSTEM_FLAGS + 0x90) // Soul Gallery
+#define FLAG_SG_ITEM_IRONISLAND_B1F_METAL_COAT       (SYSTEM_FLAGS + 0x91) // Soul Gallery
+#define FLAG_SG_ITEM_IRONISLAND_B2F_ULTRA_BALL       (SYSTEM_FLAGS + 0x92) // Soul Gallery
+#define FLAG_SG_ITEM_IRONISLAND_B2F_TM_IRON_TAIL     (SYSTEM_FLAGS + 0x93) // Soul Gallery
+#define FLAG_SG_ITEM_IRONISLAND_DEEPROOM_FULL_HEAL   (SYSTEM_FLAGS + 0x94) // Soul Gallery
+#define FLAG_SG_ITEM_MTCORONET_2F_MAX_POTION         (SYSTEM_FLAGS + 0x95) // Soul Gallery
+#define FLAG_SG_ITEM_MTCORONET_3F_ULTRA_BALL         (SYSTEM_FLAGS + 0x96) // Soul Gallery
+#define FLAG_SG_ITEM_SOLACEONRUINS_CHAMBER_ODD_KEYSTONE (SYSTEM_FLAGS + 0x97) // Soul Gallery
+#define FLAG_SG_ITEM_MTCORONET_SUMMIT_NEVER_MELT_ICE (SYSTEM_FLAGS + 0x98) // Soul Gallery
+#define FLAG_SG_ITEM_MTCORONET_5F_TM_ROCK_TOMB       (SYSTEM_FLAGS + 0x99) // Soul Gallery
+#define FLAG_SG_HIDDEN_SOLACEONRUINS_CHAMBER_STAR_PIECE (SYSTEM_FLAGS + 0x9A) // Soul Gallery
+#define FLAG_SG_ITEM_SOLACEONRUINS_ALTAR_RARE_CANDY  (SYSTEM_FLAGS + 0x9B) // Soul Gallery
+#define FLAG_SG_ITEM_SOLACEONRUINS_ALTAR_TM_HIDDEN_POWER (SYSTEM_FLAGS + 0x9C) // Soul Gallery
+#define FLAG_SG_ITEM_SNOWPOINTTEMPLE_B1F_NEVER_MELT_ICE (SYSTEM_FLAGS + 0x9D) // Soul Gallery
+#define FLAG_SG_ITEM_SNOWPOINTTEMPLE_B1F_ULTRA_BALL  (SYSTEM_FLAGS + 0x9E) // Soul Gallery
+#define FLAG_SG_ITEM_MANIACTUNNEL_RARE_BONE          (SYSTEM_FLAGS + 0x9F) // Soul Gallery
+#define FLAG_SG_ITEM_MANIACTUNNEL_TM_DIG             (SYSTEM_FLAGS + 0xA0) // Soul Gallery
+#define FLAG_SG_HIDDEN_MANIACTUNNEL_NUGGET           (SYSTEM_FLAGS + 0xA1) // Soul Gallery
+#define FLAG_SG_ITEM_SPRINGPATH_SPELL_TAG            (SYSTEM_FLAGS + 0xA2) // Soul Gallery
+#define FLAG_SG_ITEM_TURNBACKCAVE_REVIVE             (SYSTEM_FLAGS + 0xA3) // Soul Gallery
+#define FLAG_SG_ITEM_RAVAGEDPATH_TM_SANDSTORM        (SYSTEM_FLAGS + 0xA4) // Soul Gallery
+#define FLAG_SG_HIDDEN_RAVAGEDPATH_POTION            (SYSTEM_FLAGS + 0xA5) // Soul Gallery
+#define FLAG_SG_ITEM_OLDCHATEAU_SUPER_POTION         (SYSTEM_FLAGS + 0xA6) // Soul Gallery
+#define FLAG_SG_ITEM_OLDCHATEAU_EASTWING_ETHER       (SYSTEM_FLAGS + 0xA7) // Soul Gallery
+#define FLAG_SG_ITEM_OLDCHATEAU_CELLAR_TM_SHADOW_BALL (SYSTEM_FLAGS + 0xA8) // Soul Gallery
+#define FLAG_SG_HIDDEN_OLDCHATEAU_CELLAR_MOON_STONE  (SYSTEM_FLAGS + 0xA9) // Soul Gallery
+#define FLAG_SG_ITEM_OLDCHATEAU_STUDY_SPELL_TAG      (SYSTEM_FLAGS + 0xAA) // Soul Gallery
+#define FLAG_SG_ITEM_LIGHTHOUSE_TOP_TM_THUNDERBOLT   (SYSTEM_FLAGS + 0xAB) // Soul Gallery
+#define FLAG_SG_ITEM_VALLEYWINDWORKS_GENERATORS_THUNDER_STONE (SYSTEM_FLAGS + 0xAC) // Soul Gallery
+#define FLAG_SG_ITEM_VALLEYWINDWORKS_GENERATORS_ELECTIRIZER (SYSTEM_FLAGS + 0xAD) // Soul Gallery
+#define FLAG_SG_ITEM_JUBILIFECITY_GIGGLESWICKBACKROOM_SUPER_POTION (SYSTEM_FLAGS + 0xAE) // Soul Gallery
+#define FLAG_SG_ITEM_ETERNACITY_GIGGLESWICKWAREHOUSE_TM_PROTECT (SYSTEM_FLAGS + 0xAF) // Soul Gallery
+#define FLAG_SG_ITEM_ETERNACITY_GIGGLESWICKWAREHOUSE_HYPER_POTION (SYSTEM_FLAGS + 0xB0) // Soul Gallery
+#define FLAG_SG_ITEM_GREATMARSH_SOUTHWEST_TM_PROTECT (SYSTEM_FLAGS + 0xB1) // Soul Gallery
+#define FLAG_SG_HIDDEN_GREATMARSH_NORTHWEST_BIG_MUSHROOM (SYSTEM_FLAGS + 0xB2) // Soul Gallery
+#define FLAG_SG_ITEM_ROUTE225_PP_UP                  (SYSTEM_FLAGS + 0xB3) // Soul Gallery
+#define FLAG_SG_ITEM_ROUTE225_FULL_RESTORE           (SYSTEM_FLAGS + 0xB4) // Soul Gallery
+#define FLAG_SG_HIDDEN_ROUTE225_RARE_CANDY           (SYSTEM_FLAGS + 0xB5) // Soul Gallery
+#define FLAG_SG_ITEM_ROUTE226_MAX_ELIXIR             (SYSTEM_FLAGS + 0xB6) // Soul Gallery
+#define FLAG_SG_ITEM_ROUTE226_TM_IRON_TAIL           (SYSTEM_FLAGS + 0xB7) // Soul Gallery
+#define FLAG_SG_ITEM_ROUTE227_FIRE_STONE             (SYSTEM_FLAGS + 0xB8) // Soul Gallery
+#define FLAG_SG_ITEM_ROUTE227_MAGMARIZER             (SYSTEM_FLAGS + 0xB9) // Soul Gallery
+#define FLAG_SG_ITEM_STARKMOUNTAIN_MAX_REVIVE        (SYSTEM_FLAGS + 0xBA) // Soul Gallery
+#define FLAG_SG_ITEM_ROUTE228_TM_DIG                 (SYSTEM_FLAGS + 0xBB) // Soul Gallery
+#define FLAG_SG_ITEM_ROUTE228_FULL_RESTORE           (SYSTEM_FLAGS + 0xBC) // Soul Gallery
+#define FLAG_SG_HIDDEN_ROUTE228_STARDUST             (SYSTEM_FLAGS + 0xBD) // Soul Gallery
+#define FLAG_SG_ITEM_ROUTE229_HEART_SCALE            (SYSTEM_FLAGS + 0xBE) // Soul Gallery
 #define FLAG_UNUSED_0x91F                           (SYSTEM_FLAGS + 0xBF) // Unused Flag
 
 // Daily Flags

@@ -207,3 +207,23 @@ def devon_floors(first, name2, name3, mapsec, music):
     fl = clone_chain([(D + '2F', name2), (D + '3F', name3)], mapsec, music, map_type='MAP_TYPE_INDOOR',
                      show_name=False, outside={(D + '2F', 0): (first.id, 2)})
     return fl[name2], fl[name3]
+
+
+def ferry(m, x, y, name, question, dest_map, dx, dy, need_flag=None, locked_text=None,
+          gfx='OBJ_EVENT_GFX_SAILOR', movement='MOVEMENT_TYPE_FACE_DOWN'):
+    """A person who takes you somewhere (a ship, a boat) after a yes/no question.
+    With need_flag, `locked_text` is all they say until that flag is set."""
+    from mapdef import text_block
+    lbl = m.label('EventScript', name)
+    tl = m.label('Text', name)
+    gate = ''
+    if need_flag:
+        gate = '\tgoto_if_unset %s, %s_Locked\n' % (need_flag, lbl)
+    body = ('%s::\n\tlock\n\tfaceplayer\n%s\tmsgbox %s, MSGBOX_YESNO\n\tgoto_if_eq VAR_RESULT, NO, %s_No\n'
+            '\tclosemessage\n\tplayse SE_EXIT\n\twarp %s, %d, %d\n\twaitstate\n\trelease\n\tend\n\n'
+            '%s_No::\n\trelease\n\tend\n\n%s' % (lbl, gate, tl, lbl, dest_map, dx, dy, lbl, text_block(tl, question)))
+    if need_flag:
+        body += ('\n%s_Locked::\n\tmsgbox %s_LockedText, MSGBOX_DEFAULT\n\trelease\n\tend\n\n%s'
+                 % (lbl, tl, text_block(tl + '_LockedText', locked_text)))
+    m.add_script(body)
+    return m.obj(gfx, x, y, script=lbl, movement=movement)

@@ -16,7 +16,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 from painter import Painter, layout_id, copy_layout
 from mapdef import MapDef
 import regiondata as R
-from areas.common import flowers, link_door, pokemon_center, poke_mart, passage, populate
+from areas.common import ferry, flowers, link_door, pokemon_center, poke_mart, passage, populate
 from areas.jubilife import put_building
 from areas.veilstone import gym_building
 
@@ -325,10 +325,11 @@ def build_city():
     city.npc('OBJ_EVENT_GFX_MAN_2', 7, 11, 'TempleGuard',
              "The Temple is closed. Only the Gym Leader may let visitors in.",
              movement='MOVEMENT_TYPE_FACE_DOWN', rx=0, ry=0, comment='RESERVED: Snowpoint Temple and Regigigas.')
-    city.npc('OBJ_EVENT_GFX_SAILOR', 38, 20, 'Sailor',
-             "The ship to the Fight Area leaves from the north dock.\n\n"
-             "...When there is a north dock. They're still building it.",
-             rx=1, ry=1, comment='RESERVED: ferry to the Battle Zone.')
+    ferry(city, 38, 20, 'Sailor',
+          "This ship sails to the Fight Area in the Battle Zone.\nWant to come aboard?",
+          'MAP_FIGHT_AREA', 20, 29, need_flag='FLAG_IS_CHAMPION',
+          locked_text="This ship goes to the Battle Zone, where the strongest Trainers gather.\n\n"
+                      "Only the League Champion may board. Come back when you've earned it!")
     R.alloc_flag('FLAG_SG_ITEM_SNOWPOINT_MAX_REVIVE')
     city.item_ball(42, 46, 'ITEM_MAX_REVIVE', 'FLAG_SG_ITEM_SNOWPOINT_MAX_REVIVE')
     temple.npc('OBJ_EVENT_GFX_OLD_MAN', 4, 9, 'Monk',

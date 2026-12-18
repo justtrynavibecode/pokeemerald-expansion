@@ -203,6 +203,37 @@ Fixes and notes this session:
 - Victory Road first used B2F, which needs Surf. Soul Gallery has no Surf yet, so it moved to B1F.
 - The League guards are still Emerald's and only check for the sixth badge. They should check the eighth badge and say Sinnoh things.
 
+## "Make everything": League, dungeons, buildings, post-game ✅
+Pokémon League
+- Sinnoh-style Elite Four (Bug, Ground, Fire, Psychic) and a Champion, all PLACEHOLDER teams (`areas/league.py`).
+- The lobby guards check all eight badges. Beating the Champion goes to the Hall of Fame and sets `FLAG_IS_CHAMPION`.
+
+Dungeons
+- Lost Tower 1F to 5F; Oreburgh Mine depths; Iron Island mine and deep room (Riley RESERVED).
+- Mt. Coronet 1F to 5F, the summit and Spear Pillar (story RESERVED).
+- Solaceon Ruins chambers; Snowpoint Temple B1F (needs badge 7, Regigigas RESERVED).
+- Maniac Tunnel; Spring Path to Turnback Cave; Old Chateau (7 rooms, Rotom RESERVED); Ravaged Path.
+
+Buildings
+- Veilstone Dept. Store 2F to 5F and roof, with shops.
+- Vista Lighthouse 2F and top; Canalave Library 2F/3F; Jubilife TV Station 2F/3F; Pokémon Mansion 2F/3F.
+- Valley Windworks generator room; Snowbound Lodge on Route 216 (free heal).
+- Team Giggleswick mini bases. Base 1 is a back room behind the Jubilife tech store (STAFF ONLY door). Base 2 is a warehouse on Eterna's old reserved lot. Both have grunts; their story stays RESERVED.
+- Great Marsh: a working safari behind the Pastoria gate. It costs 500, gives 30 Safari Balls and 500 steps, and uses Emerald's four Safari Zone fields and rest house. It is a third safari, `SAFARI_EVENT_GREAT_MARSH` in `src/data/safaris.h`. Leaving or running out drops you back in the gate. Tested in the emulator.
+
+Post-game (`areas/battlezone.py`)
+- After the Hall of Fame, the sailor in Snowpoint City sails to the Fight Area, and a sailor there sails back. Before that he only says the ship is for the Champion.
+- Battle Zone loop: Fight Area → Route 225 → Survival Area → Route 226 → Route 227 (Stark Mountain) → Route 228 (sandstorm desert) → Resort Area → Routes 229 and 230 → Fight Area. All of it is walkable with no HMs.
+- Stark Mountain: an entrance cave and an inner chamber. The legend is RESERVED; the exit at the far end is a mat (stand on it and press Down).
+- Route 224: a path behind the Pokémon League plateau, open only to the Champion. The stone tablet and the Seabreak Path are RESERVED.
+- RESERVED buildings: Battle Frontier (Fight Area), Battleground (Survival Area), Villa and Ribbon Syndicate (Resort Area), and the Fight Area move tutor.
+
+Fixes in this batch
+- **Item flags:** item flags in the old system-flag slots were written as fixed numbers. When the trainer limit was raised, the system flags moved up, so some pickups could have toggled real flags, including badges. Those flags are now written relative to `SYSTEM_FLAGS`, and the allocator keeps them that way. Saves made on older test ROMs may show a few items missing or already taken.
+- The trainer limit is now 1064 (`MAX_TRAINERS_COUNT_EMERALD`); keep it a multiple of 8.
+- Item flag pool now also uses 0x4C0 to 0x4EF; the Giggleswick pool is 0x493 to 0x4BF.
+- 12 more unused Hoenn map sections are on the reuse list for new place names.
+
 ## Placeholders to replace (search the scripts for these tags)
 - `PLACEHOLDER STARTER PICK`: three balls in Dank's lab. The species list is `STARTERS` in `areas/sandgem.py`.
 - `PLACEHOLDER GATE`: the "you need a Pokémon" check at Sandgem's north exit.
@@ -242,13 +273,12 @@ Fixes and notes this session:
   - See `FLAG_SG_*` in `include/constants/flags.h`.
 
 ## Next
-- Inside the reserved spots: Maniac Tunnel, Spring Path, Great Marsh, Lake Valor event, Celestic mural.
-- The League itself: a Sinnoh Elite Four and Champion, guards that check eight badges.
-- Fight Area / Battle Zone, Routes 224 to 230 and Stark Mountain (post-game).
-- Team Giggleswick sprites and tileset, the two mini bases with tracking flags.
-- Later phases: remaining cities, gyms, dungeons, Battle Zone, Sinnoh region map.
+- Story events at every RESERVED tag (legendaries, Galactic/Giggleswick plot, lake events).
+- Real Gym Leader, Elite Four and Champion teams and sprites.
+- Battle Frontier facilities, Battleground rematches, Villa, Ribbon Syndicate.
+- Team Giggleswick sprites and tileset; the Sinnoh region map art.
 
-_Last updated: Phases 10 and 11 session._
+_Last updated: "make everything" session (post-game)._
 
 ## NPC graphics overhaul (Dec 16)
 All generic human NPCs on every map now use the Platinum NPC sheet. No map, script, coordinate or flag changed. See `NPC_SPRITE_GUIDE.md` and `NPC_REPLACEMENT_LIST.md`.

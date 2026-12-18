@@ -42470,6 +42470,657 @@
               }
             ]
           }
+        },
+        {
+          "map": "MAP_ROUTE225",
+          "base_label": "gRoute225",
+          "land_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 56,
+                "max_level": 57,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 56,
+                "max_level": 57,
+                "species": "SPECIES_MACHOKE"
+              },
+              {
+                "min_level": 56,
+                "max_level": 57,
+                "species": "SPECIES_NOCTOWL"
+              },
+              {
+                "min_level": 56,
+                "max_level": 57,
+                "species": "SPECIES_GIRAFARIG"
+              },
+              {
+                "min_level": 57,
+                "max_level": 58,
+                "species": "SPECIES_MAGMAR"
+              },
+              {
+                "min_level": 57,
+                "max_level": 58,
+                "species": "SPECIES_ELECTABUZZ"
+              },
+              {
+                "min_level": 57,
+                "max_level": 58,
+                "species": "SPECIES_PRIMEAPE"
+              },
+              {
+                "min_level": 57,
+                "max_level": 58,
+                "species": "SPECIES_SKARMORY"
+              },
+              {
+                "min_level": 58,
+                "max_level": 58,
+                "species": "SPECIES_MAGMORTAR"
+              },
+              {
+                "min_level": 58,
+                "max_level": 58,
+                "species": "SPECIES_ELECTIVIRE"
+              },
+              {
+                "min_level": 59,
+                "max_level": 59,
+                "species": "SPECIES_URSARING"
+              },
+              {
+                "min_level": 59,
+                "max_level": 59,
+                "species": "SPECIES_HERACROSS"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_ROUTE226",
+          "base_label": "gRoute226",
+          "land_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 56,
+                "max_level": 57,
+                "species": "SPECIES_FLOATZEL"
+              },
+              {
+                "min_level": 56,
+                "max_level": 57,
+                "species": "SPECIES_MANTYKE"
+              },
+              {
+                "min_level": 56,
+                "max_level": 57,
+                "species": "SPECIES_GIRAFARIG"
+              },
+              {
+                "min_level": 56,
+                "max_level": 57,
+                "species": "SPECIES_NOCTOWL"
+              },
+              {
+                "min_level": 57,
+                "max_level": 58,
+                "species": "SPECIES_HOUNDOUR"
+              },
+              {
+                "min_level": 57,
+                "max_level": 58,
+                "species": "SPECIES_KINGLER"
+              },
+              {
+                "min_level": 57,
+                "max_level": 58,
+                "species": "SPECIES_PELIPPER"
+              },
+              {
+                "min_level": 57,
+                "max_level": 58,
+                "species": "SPECIES_CHATOT"
+              },
+              {
+                "min_level": 58,
+                "max_level": 58,
+                "species": "SPECIES_HOUNDOOM"
+              },
+              {
+                "min_level": 58,
+                "max_level": 58,
+                "species": "SPECIES_LUXRAY"
+              },
+              {
+                "min_level": 59,
+                "max_level": 59,
+                "species": "SPECIES_TROPIUS"
+              },
+              {
+                "min_level": 59,
+                "max_level": 59,
+                "species": "SPECIES_ABSOL"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_ROUTE227",
+          "base_label": "gRoute227",
+          "land_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 57,
+                "max_level": 58,
+                "species": "SPECIES_NINETALES"
+              },
+              {
+                "min_level": 57,
+                "max_level": 58,
+                "species": "SPECIES_MAGMAR"
+              },
+              {
+                "min_level": 57,
+                "max_level": 58,
+                "species": "SPECIES_TORKOAL"
+              },
+              {
+                "min_level": 57,
+                "max_level": 58,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 58,
+                "max_level": 59,
+                "species": "SPECIES_SKARMORY"
+              },
+              {
+                "min_level": 58,
+                "max_level": 59,
+                "species": "SPECIES_CAMERUPT"
+              },
+              {
+                "min_level": 58,
+                "max_level": 59,
+                "species": "SPECIES_SANDSLASH"
+              },
+              {
+                "min_level": 58,
+                "max_level": 59,
+                "species": "SPECIES_SPINDA"
+              },
+              {
+                "min_level": 59,
+                "max_level": 59,
+                "species": "SPECIES_MAGMORTAR"
+              },
+              {
+                "min_level": 59,
+                "max_level": 59,
+                "species": "SPECIES_GLIGAR"
+              },
+              {
+                "min_level": 60,
+                "max_level": 60,
+                "species": "SPECIES_GLISCOR"
+              },
+              {
+                "min_level": 60,
+                "max_level": 60,
+                "species": "SPECIES_ABSOL"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_STARK_MOUNTAIN",
+          "base_label": "gStarkMountain",
+          "land_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_TORKOAL"
+              },
+              {
+                "min_level": 59,
+                "max_level": 61,
+                "species": "SPECIES_MAGMORTAR"
+              },
+              {
+                "min_level": 59,
+                "max_level": 61,
+                "species": "SPECIES_CAMERUPT"
+              },
+              {
+                "min_level": 59,
+                "max_level": 61,
+                "species": "SPECIES_MACHOKE"
+              },
+              {
+                "min_level": 59,
+                "max_level": 61,
+                "species": "SPECIES_RHYDON"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_GOLEM"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_HOUNDOOM"
+              },
+              {
+                "min_level": 61,
+                "max_level": 62,
+                "species": "SPECIES_HEATMOR"
+              },
+              {
+                "min_level": 62,
+                "max_level": 62,
+                "species": "SPECIES_STEELIX"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_STARK_MOUNTAIN_INTERIOR",
+          "base_label": "gStarkMountainInterior",
+          "land_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_TORKOAL"
+              },
+              {
+                "min_level": 59,
+                "max_level": 61,
+                "species": "SPECIES_MAGMORTAR"
+              },
+              {
+                "min_level": 59,
+                "max_level": 61,
+                "species": "SPECIES_CAMERUPT"
+              },
+              {
+                "min_level": 59,
+                "max_level": 61,
+                "species": "SPECIES_MACHOKE"
+              },
+              {
+                "min_level": 59,
+                "max_level": 61,
+                "species": "SPECIES_RHYDON"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_GOLEM"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_HOUNDOOM"
+              },
+              {
+                "min_level": 61,
+                "max_level": 62,
+                "species": "SPECIES_HEATMOR"
+              },
+              {
+                "min_level": 62,
+                "max_level": 62,
+                "species": "SPECIES_STEELIX"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_ROUTE228",
+          "base_label": "gRoute228",
+          "land_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 57,
+                "max_level": 58,
+                "species": "SPECIES_CACTURNE"
+              },
+              {
+                "min_level": 57,
+                "max_level": 58,
+                "species": "SPECIES_HIPPOWDON"
+              },
+              {
+                "min_level": 57,
+                "max_level": 58,
+                "species": "SPECIES_SANDSLASH"
+              },
+              {
+                "min_level": 57,
+                "max_level": 58,
+                "species": "SPECIES_RHYDON"
+              },
+              {
+                "min_level": 58,
+                "max_level": 59,
+                "species": "SPECIES_DONPHAN"
+              },
+              {
+                "min_level": 58,
+                "max_level": 59,
+                "species": "SPECIES_FLYGON"
+              },
+              {
+                "min_level": 58,
+                "max_level": 59,
+                "species": "SPECIES_NINJASK"
+              },
+              {
+                "min_level": 58,
+                "max_level": 59,
+                "species": "SPECIES_SHEDINJA"
+              },
+              {
+                "min_level": 59,
+                "max_level": 59,
+                "species": "SPECIES_RHYPERIOR"
+              },
+              {
+                "min_level": 59,
+                "max_level": 59,
+                "species": "SPECIES_DUGTRIO"
+              },
+              {
+                "min_level": 60,
+                "max_level": 60,
+                "species": "SPECIES_TRAPINCH"
+              },
+              {
+                "min_level": 60,
+                "max_level": 60,
+                "species": "SPECIES_VIBRAVA"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_ROUTE229",
+          "base_label": "gRoute229",
+          "land_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 56,
+                "max_level": 57,
+                "species": "SPECIES_BEEDRILL"
+              },
+              {
+                "min_level": 56,
+                "max_level": 57,
+                "species": "SPECIES_BUTTERFREE"
+              },
+              {
+                "min_level": 56,
+                "max_level": 57,
+                "species": "SPECIES_BELLOSSOM"
+              },
+              {
+                "min_level": 56,
+                "max_level": 57,
+                "species": "SPECIES_SCYTHER"
+              },
+              {
+                "min_level": 57,
+                "max_level": 58,
+                "species": "SPECIES_HERACROSS"
+              },
+              {
+                "min_level": 57,
+                "max_level": 58,
+                "species": "SPECIES_YANMEGA"
+              },
+              {
+                "min_level": 57,
+                "max_level": 58,
+                "species": "SPECIES_VESPIQUEN"
+              },
+              {
+                "min_level": 57,
+                "max_level": 58,
+                "species": "SPECIES_SCIZOR"
+              },
+              {
+                "min_level": 58,
+                "max_level": 58,
+                "species": "SPECIES_PINSIR"
+              },
+              {
+                "min_level": 58,
+                "max_level": 58,
+                "species": "SPECIES_LEDIAN"
+              },
+              {
+                "min_level": 59,
+                "max_level": 59,
+                "species": "SPECIES_ARIADOS"
+              },
+              {
+                "min_level": 59,
+                "max_level": 59,
+                "species": "SPECIES_VOLBEAT"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_ROUTE230",
+          "base_label": "gRoute230",
+          "land_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 56,
+                "max_level": 57,
+                "species": "SPECIES_PELIPPER"
+              },
+              {
+                "min_level": 56,
+                "max_level": 57,
+                "species": "SPECIES_WINGULL"
+              },
+              {
+                "min_level": 56,
+                "max_level": 57,
+                "species": "SPECIES_FLOATZEL"
+              },
+              {
+                "min_level": 56,
+                "max_level": 57,
+                "species": "SPECIES_BIBAREL"
+              },
+              {
+                "min_level": 57,
+                "max_level": 58,
+                "species": "SPECIES_KINGLER"
+              },
+              {
+                "min_level": 57,
+                "max_level": 58,
+                "species": "SPECIES_GOLDUCK"
+              },
+              {
+                "min_level": 57,
+                "max_level": 58,
+                "species": "SPECIES_MANTINE"
+              },
+              {
+                "min_level": 57,
+                "max_level": 58,
+                "species": "SPECIES_CHATOT"
+              },
+              {
+                "min_level": 58,
+                "max_level": 58,
+                "species": "SPECIES_LANTURN"
+              },
+              {
+                "min_level": 58,
+                "max_level": 58,
+                "species": "SPECIES_QUAGSIRE"
+              },
+              {
+                "min_level": 60,
+                "max_level": 60,
+                "species": "SPECIES_LAPRAS"
+              },
+              {
+                "min_level": 60,
+                "max_level": 60,
+                "species": "SPECIES_RELICANTH"
+              }
+            ]
+          },
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 50,
+                "max_level": 55,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 50,
+                "max_level": 55,
+                "species": "SPECIES_MANTINE"
+              },
+              {
+                "min_level": 50,
+                "max_level": 55,
+                "species": "SPECIES_PELIPPER"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LAPRAS"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_WAILORD"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_ROUTE224",
+          "base_label": "gRoute224",
+          "land_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 52,
+                "max_level": 53,
+                "species": "SPECIES_BEAUTIFLY"
+              },
+              {
+                "min_level": 52,
+                "max_level": 53,
+                "species": "SPECIES_DUSTOX"
+              },
+              {
+                "min_level": 52,
+                "max_level": 53,
+                "species": "SPECIES_ROSELIA"
+              },
+              {
+                "min_level": 52,
+                "max_level": 53,
+                "species": "SPECIES_GLOOM"
+              },
+              {
+                "min_level": 53,
+                "max_level": 54,
+                "species": "SPECIES_CHATOT"
+              },
+              {
+                "min_level": 53,
+                "max_level": 54,
+                "species": "SPECIES_PELIPPER"
+              },
+              {
+                "min_level": 53,
+                "max_level": 54,
+                "species": "SPECIES_FLOATZEL"
+              },
+              {
+                "min_level": 53,
+                "max_level": 54,
+                "species": "SPECIES_GRANBULL"
+              },
+              {
+                "min_level": 54,
+                "max_level": 54,
+                "species": "SPECIES_MR_MIME"
+              },
+              {
+                "min_level": 54,
+                "max_level": 54,
+                "species": "SPECIES_ROSERADE"
+              },
+              {
+                "min_level": 55,
+                "max_level": 55,
+                "species": "SPECIES_BELLOSSOM"
+              },
+              {
+                "min_level": 55,
+                "max_level": 55,
+                "species": "SPECIES_TOGEKISS"
+              }
+            ]
+          }
         }
       ]
     },
