@@ -190,11 +190,12 @@ def paint_211e():
     p.forest(0, 10, 2, 8)
     p.clear_trees(38, 8, 2, 4)      # east: Celestic Town (rows 8..11)
     p.sand_rect(8, 9, 32, 2)
+    p.sand_rect(3, 9, 6, 2)
     p.tall_rect(14, 12, 12, 5)
     p.tall_rect(28, 2, 8, 5)
     flowers(p, [(20, 4), (21, 5), (32, 14), (33, 15)])
     p.resolve()
-    p.mountain_wall(0, 13, 0, 6, caves=[9])    # Mt. Coronet
+    p.mountain_wall(0, 13, 0, 6, caves=[3, 9])    # Mt. Coronet; the west cave is the tunnel to Route 216
     p.put(12, 11, 0x003)
     return p
 
@@ -217,6 +218,7 @@ def build_211():
     cave.warp(6, 39, w.id, wi)
     ei = e.warp(9, 8, cave.id, 1)
     cave.warp(27, 18, e.id, ei)
+    e.warp(3, 8, 'MAP_ROUTE216', 0)    # tunnel to Route 216 (areas/snowpoint.py); warp 1 on Route 211 east
     cave.add_script('@ RESERVED: the rest of Mt. Coronet (summit, Spear Pillar). This passage only links Route 211.\n')
     cave.npc('OBJ_EVENT_GFX_HIKER', 24, 17, 'Hiker',
              "This tunnel cuts straight through Mt. Coronet. Eterna is west, Celestic is east.",

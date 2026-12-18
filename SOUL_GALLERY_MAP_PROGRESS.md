@@ -134,6 +134,21 @@ Fixes this session:
 - Mt. Coronet's north passage first used Rusturf Tunnel, which drew its floor as grass with our tiles. It now uses Meteor Falls.
 - Pastoria Gym's ice slides only went one way, so the leader could not be reached. They are stairs now.
 
+## Phase 9: the snowy north ✅
+
+| Map | Status | Notes |
+|---|---|---|
+| Route 211 (east) | Done | A second cave mouth (west of the first) is a tunnel through Mt. Coronet to Route 216. |
+| Route 216 | Done | Snowfall. 3 trainers. Snowbound Lodge reserved. |
+| Route 217 | Done | Snowfall, deep grass. 4 trainers, TM Blizzard, hidden Never-Melt Ice. The frozen pond is a normal pond for now. |
+| Acuity Lakefront | Done | 1 trainer. Links Route 217, Lake Acuity and Snowpoint. |
+| Lake Acuity | Done | Researcher by the lake. The legend event is reserved. |
+| Snowpoint City | Done | Gym, Snowpoint Temple (front room, closed below), PC, Mart, ski lodge, 2 homes. North dock and the Battle Zone ferry reserved. |
+| Snowpoint Gym (Ice) | Built + walked to the leader | Sootopolis gym's lower floor; its one-way ice slides are stairs now. 3 trainers. **Placeholder leader**, Icicle Badge = `FLAG_BADGE07_GET`. Leader battle not played yet. |
+
+- The snow is snowfall weather (`WEATHER_SNOW`) over normal grass. Emerald has no snow tiles; a Sinnoh tileset pass can swap them later.
+- Walked in the emulator: Route 211 tunnel → 216 → 217 → Lakefront → Lake Acuity → Snowpoint → into the gym, up to the leader, and back out.
+
 ## Phase 8: Cycling Road and Canalave ✅
 
 | Map | Status | Notes |
@@ -208,13 +223,12 @@ Fixes and notes this session:
 
 ## Next
 - Inside the reserved spots: Maniac Tunnel, Spring Path, Great Marsh, Lake Valor event, Celestic mural.
-- Phase 9: Routes 216 and 217, Lake Acuity, Snowpoint City + gym.
 - Phase 10: Route 222, Sunyshore City + gym.
 - Phase 11: Route 223, Victory Road, the Pokemon League.
 - Team Giggleswick sprites and tileset, the two mini bases with tracking flags.
 - Later phases: remaining cities, gyms, dungeons, Battle Zone, Sinnoh region map.
 
-_Last updated: Phase 8 session._
+_Last updated: Phase 9 session._
 
 ## NPC graphics overhaul (Dec 16)
 All generic human NPCs on every map now use the Platinum NPC sheet. No map, script, coordinate or flag changed. See `NPC_SPRITE_GUIDE.md` and `NPC_REPLACEMENT_LIST.md`.

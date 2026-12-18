@@ -135,6 +135,12 @@ WORLD = {
     'Route206': (164, -160, 32, 118),
     'Route218': (14, -50, 60, 24),
     'CanalaveCity': (-36, -64, 50, 50),
+    # Phase 9: the snowy north (Route 216 is reached by a tunnel from Route 211 east)
+    'Route216': (380, -300, 60, 24),
+    'Route217': (380, -370, 30, 70),
+    'AcuityLakefront': (372, -410, 46, 40),
+    'LakeAcuity': (340, -404, 32, 28),
+    'SnowpointCity': (372, -460, 46, 50),
 }
 
 

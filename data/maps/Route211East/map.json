@@ -42,6 +42,13 @@
       "elevation": 0,
       "dest_map": "MAP_MT_CORONET_NORTH",
       "dest_warp_id": "1"
+    },
+    {
+      "x": 3,
+      "y": 8,
+      "elevation": 0,
+      "dest_map": "MAP_ROUTE216",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],

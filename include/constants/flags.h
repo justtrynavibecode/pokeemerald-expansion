@@ -745,11 +745,11 @@
 #define FLAG_SG_HIDDEN_CANALAVE_RARE_CANDY           0x2B2 // Soul Gallery
 #define FLAG_SG_DEFEATED_CANALAVE_GYM                0x2B3 // Soul Gallery
 #define FLAG_SG_ITEM_IRON_ISLAND_IRON                0x2B4 // Soul Gallery
-#define FLAG_UNUSED_0x2B5  0x2B5 // Unused Flag
-#define FLAG_UNUSED_0x2B6  0x2B6 // Unused Flag
-#define FLAG_UNUSED_0x2B7  0x2B7 // Unused Flag
-#define FLAG_UNUSED_0x2B8  0x2B8 // Unused Flag
-#define FLAG_UNUSED_0x2B9  0x2B9 // Unused Flag
+#define FLAG_SG_ITEM_ROUTE216_ULTRA_BALL             0x2B5 // Soul Gallery
+#define FLAG_SG_ITEM_ROUTE217_TM_BLIZZARD            0x2B6 // Soul Gallery
+#define FLAG_SG_HIDDEN_ROUTE217_NEVER_MELT_ICE       0x2B7 // Soul Gallery
+#define FLAG_SG_ITEM_SNOWPOINT_MAX_REVIVE            0x2B8 // Soul Gallery
+#define FLAG_SG_DEFEATED_SNOWPOINT_GYM               0x2B9 // Soul Gallery
 #define FLAG_UNUSED_0x2BA  0x2BA // Unused Flag
 #define FLAG_UNUSED_0x2BB  0x2BB // Unused Flag
 

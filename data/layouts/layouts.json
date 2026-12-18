@@ -9796,6 +9796,72 @@
       "border_filepath": "data/layouts/IronIsland/border.bin",
       "blockdata_filepath": "data/layouts/IronIsland/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ROUTE216",
+      "name": "Route216_Layout",
+      "width": 60,
+      "height": 24,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_SgTown",
+      "border_filepath": "data/layouts/Route216/border.bin",
+      "blockdata_filepath": "data/layouts/Route216/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ROUTE217",
+      "name": "Route217_Layout",
+      "width": 30,
+      "height": 70,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_SgTown",
+      "border_filepath": "data/layouts/Route217/border.bin",
+      "blockdata_filepath": "data/layouts/Route217/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ACUITY_LAKEFRONT",
+      "name": "AcuityLakefront_Layout",
+      "width": 46,
+      "height": 40,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_SgTown",
+      "border_filepath": "data/layouts/AcuityLakefront/border.bin",
+      "blockdata_filepath": "data/layouts/AcuityLakefront/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_LAKE_ACUITY",
+      "name": "LakeAcuity_Layout",
+      "width": 32,
+      "height": 28,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_SgTown",
+      "border_filepath": "data/layouts/LakeAcuity/border.bin",
+      "blockdata_filepath": "data/layouts/LakeAcuity/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SNOWPOINT_CITY",
+      "name": "SnowpointCity_Layout",
+      "width": 46,
+      "height": 50,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Rustboro",
+      "border_filepath": "data/layouts/SnowpointCity/border.bin",
+      "blockdata_filepath": "data/layouts/SnowpointCity/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SNOWPOINT_CITY_GYM",
+      "name": "SnowpointCity_Gym_Layout",
+      "width": 17,
+      "height": 26,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_SootopolisGym",
+      "border_filepath": "data/layouts/SnowpointCity_Gym/border.bin",
+      "blockdata_filepath": "data/layouts/SnowpointCity_Gym/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

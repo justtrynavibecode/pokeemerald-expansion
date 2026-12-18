@@ -768,6 +768,19 @@ gStdScripts_End::
 	.include "data/maps/IronIsland/scripts.inc"
 	.include "data/maps/IronIsland_Mine/scripts.inc"
 	.include "data/maps/IronIsland_Cabin/scripts.inc"
+	.include "data/maps/Route216/scripts.inc"
+	.include "data/maps/Route217/scripts.inc"
+	.include "data/maps/AcuityLakefront/scripts.inc"
+	.include "data/maps/LakeAcuity/scripts.inc"
+	.include "data/maps/SnowpointCity/scripts.inc"
+	.include "data/maps/SnowpointCity_Temple/scripts.inc"
+	.include "data/maps/SnowpointCity_House1/scripts.inc"
+	.include "data/maps/SnowpointCity_House2/scripts.inc"
+	.include "data/maps/SnowpointCity_Lodge/scripts.inc"
+	.include "data/maps/SnowpointCity_Gym/scripts.inc"
+	.include "data/maps/SnowpointCity_PokemonCenter_1F/scripts.inc"
+	.include "data/maps/SnowpointCity_PokemonCenter_2F/scripts.inc"
+	.include "data/maps/SnowpointCity_Mart/scripts.inc"
 
 .if IS_FRLG
 

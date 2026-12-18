@@ -89,7 +89,8 @@
     "gMapGroup_SoulGallery_Valor",
     "gMapGroup_SoulGallery_Pastoria",
     "gMapGroup_SoulGallery_Celestic",
-    "gMapGroup_SoulGallery_Canalave"
+    "gMapGroup_SoulGallery_Canalave",
+    "gMapGroup_SoulGallery_Snowpoint"
   ],
   "gMapGroup_TownsAndRoutes": [
     "PetalburgCity",
@@ -1226,7 +1227,12 @@
     "Route218",
     "CanalaveCity",
     "IronIsland",
-    "IronIsland_Mine"
+    "IronIsland_Mine",
+    "Route216",
+    "Route217",
+    "AcuityLakefront",
+    "LakeAcuity",
+    "SnowpointCity"
   ],
   "gMapGroup_SoulGallery_Twinleaf": [
     "TwinleafTown_PlayersHouse_1F",
@@ -1370,5 +1376,15 @@
     "CanalaveCity_PokemonCenter_2F",
     "CanalaveCity_Mart",
     "IronIsland_Cabin"
+  ],
+  "gMapGroup_SoulGallery_Snowpoint": [
+    "SnowpointCity_Temple",
+    "SnowpointCity_House1",
+    "SnowpointCity_House2",
+    "SnowpointCity_Lodge",
+    "SnowpointCity_Gym",
+    "SnowpointCity_PokemonCenter_1F",
+    "SnowpointCity_PokemonCenter_2F",
+    "SnowpointCity_Mart"
   ]
 }
