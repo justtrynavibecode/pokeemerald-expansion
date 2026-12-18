@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 from painter import Painter, layout_id, copy_layout
 from mapdef import MapDef
 import regiondata as R
-from areas.common import flowers, link_door, pokemon_center, poke_mart, clone_chain, populate
+from areas.common import devon_floors, flowers, link_door, pokemon_center, poke_mart, clone_chain, populate
 from areas.jubilife import put_building
 from areas.veilstone import gym_building
 
@@ -203,8 +203,16 @@ def build_city():
 
     library.npc('OBJ_EVENT_GFX_WOMAN_2', 4, 3, 'Librarian',
                 "Welcome to the Canalave Library.\n\n"
-                "The upper floors are closed for repairs. Shh!",
-                movement='MOVEMENT_TYPE_FACE_DOWN', rx=0, ry=0, comment='RESERVED: library upper floors and the lake legend.')
+                "Stories and history are upstairs. The old legends are on the top floor. Shh!",
+                movement='MOVEMENT_TYPE_FACE_DOWN', rx=0, ry=0)
+    lib2, lib3 = devon_floors(library, 'CanalaveCity_Library_2F', 'CanalaveCity_Library_3F', mapsec, 'MUS_SLATEPORT')
+    lib2.npc('OBJ_EVENT_GFX_SCHOOL_KID_M', 9, 5, 'Student',
+             "I'm reading about Pokemon evolution. Did you know some Pokemon evolve when they're happy?", rx=1, ry=1)
+    lib3.npc('OBJ_EVENT_GFX_OLD_WOMAN', 4, 3, 'Elder',
+             "This book is the oldest in Sinnoh. It tells of three Pokemon that sleep in the lakes:\n\n"
+             "one gave people knowledge, one gave emotion, and one gave willpower.",
+             movement='MOVEMENT_TYPE_FACE_DOWN', rx=0, ry=0)
+    lib3.add_script('@ RESERVED STORY EVENT: the lake legend (top floor of the library).\n')
     library.npc('OBJ_EVENT_GFX_MAN_4', 9, 5, 'Reader',
                 "This book says the Pokemon of the lakes gave people knowledge, emotion and willpower.\n\n"
                 "I could use more willpower. I've read the same page five times.", rx=1, ry=1)
@@ -231,7 +239,7 @@ def build_city():
     build_gym(gym)
 
     city.save(GROUP_OUT, HEADER % 'Canalave City')
-    for m in (library, h1, h2, flat, sailor, h3, h4, gym, pc1, pc2, shop):
+    for m in (library, lib2, lib3, h1, h2, flat, sailor, h3, h4, gym, pc1, pc2, shop):
         m.save(GROUP_IN, HEADER % m.name.replace('_', ' '))
 
 

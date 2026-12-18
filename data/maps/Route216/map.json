@@ -76,6 +76,13 @@
   ],
   "warp_events": [
     {
+      "x": 48,
+      "y": 18,
+      "elevation": 0,
+      "dest_map": "MAP_ROUTE216_SNOWBOUND_LODGE",
+      "dest_warp_id": "0"
+    },
+    {
       "x": 52,
       "y": 8,
       "elevation": 0,

@@ -1268,7 +1268,13 @@
     "OldChateau_Cellar",
     "OldChateau_Kitchen",
     "OldChateau_Study",
-    "OldChateau_Bedrooms"
+    "OldChateau_Bedrooms",
+    "ValleyWindworks_Generators",
+    "GreatMarsh_South",
+    "GreatMarsh_Southwest",
+    "GreatMarsh_North",
+    "GreatMarsh_Northwest",
+    "GreatMarsh_RestHouse"
   ],
   "gMapGroup_SoulGallery_Twinleaf": [
     "TwinleafTown_PlayersHouse_1F",
@@ -1307,7 +1313,10 @@
     "JubilifeCity_House3",
     "JubilifeCity_PokemonCenter_1F",
     "JubilifeCity_PokemonCenter_2F",
-    "JubilifeCity_Mart"
+    "JubilifeCity_Mart",
+    "JubilifeCity_TVStation_2F",
+    "JubilifeCity_TVStation_3F",
+    "JubilifeCity_GiggleswickBackRoom"
   ],
   "gMapGroup_SoulGallery_Oreburgh": [
     "OreburghCity_Gym",
@@ -1337,7 +1346,8 @@
     "EternaCity_House3",
     "EternaCity_PokemonCenter_1F",
     "EternaCity_PokemonCenter_2F",
-    "EternaCity_Mart"
+    "EternaCity_Mart",
+    "EternaCity_GiggleswickWarehouse"
   ],
   "gMapGroup_SoulGallery_Hearthome": [
     "HearthomeCity_ContestHall",
@@ -1372,7 +1382,12 @@
     "VeilstoneCity_PokemonCenter_1F",
     "VeilstoneCity_PokemonCenter_2F",
     "VeilstoneCity_GiggleswickHQ_1F",
-    "VeilstoneCity_GiggleswickHQ_2F"
+    "VeilstoneCity_GiggleswickHQ_2F",
+    "VeilstoneCity_DeptStore_2F",
+    "VeilstoneCity_DeptStore_3F",
+    "VeilstoneCity_DeptStore_4F",
+    "VeilstoneCity_DeptStore_5F",
+    "VeilstoneCity_DeptStore_Roof"
   ],
   "gMapGroup_SoulGallery_Valor": [
     "ValorLakefront_Hotel",
@@ -1389,7 +1404,9 @@
     "PastoriaCity_PokemonCenter_1F",
     "PastoriaCity_PokemonCenter_2F",
     "PastoriaCity_Mart",
-    "Route212_PokemonMansion"
+    "Route212_PokemonMansion",
+    "Route212_PokemonMansion_2F",
+    "Route212_PokemonMansion_3F"
   ],
   "gMapGroup_SoulGallery_Celestic": [
     "CelesticTown_ElderHouse",
@@ -1411,7 +1428,9 @@
     "CanalaveCity_PokemonCenter_1F",
     "CanalaveCity_PokemonCenter_2F",
     "CanalaveCity_Mart",
-    "IronIsland_Cabin"
+    "IronIsland_Cabin",
+    "CanalaveCity_Library_2F",
+    "CanalaveCity_Library_3F"
   ],
   "gMapGroup_SoulGallery_Snowpoint": [
     "SnowpointCity_Temple",
@@ -1421,7 +1440,8 @@
     "SnowpointCity_Gym",
     "SnowpointCity_PokemonCenter_1F",
     "SnowpointCity_PokemonCenter_2F",
-    "SnowpointCity_Mart"
+    "SnowpointCity_Mart",
+    "Route216_SnowboundLodge"
   ],
   "gMapGroup_SoulGallery_Sunyshore": [
     "Route222_House",
@@ -1435,6 +1455,8 @@
     "SunyshoreCity_PokemonCenter_2F",
     "SunyshoreCity_Mart",
     "PokemonLeague_PokemonCenter_1F",
-    "PokemonLeague_PokemonCenter_2F"
+    "PokemonLeague_PokemonCenter_2F",
+    "SunyshoreCity_Lighthouse_2F",
+    "SunyshoreCity_Lighthouse_Top"
   ]
 }

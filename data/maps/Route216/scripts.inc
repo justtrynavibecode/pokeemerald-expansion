@@ -67,5 +67,3 @@ Route216_Text_AceAfter:
 Route216_EventScript_ItemUltraBall::
 	finditem ITEM_ULTRA_BALL
 	end
-
-@ RESERVED: Snowbound Lodge.

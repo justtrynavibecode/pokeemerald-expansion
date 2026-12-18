@@ -185,3 +185,25 @@ def passage(m, x, y, name, text, dest_map, dx, dy, elevation=0, need_flag=None, 
                  % (lbl, tl, text_block(tl + '_LockedText', locked_text)))
     m.add_script(body)
     m.bg(x, y, lbl, elevation=elevation)
+
+
+def shop_clerk(m, x, y, name, items, gfx='OBJ_EVENT_GFX_WOMAN_3', movement='MOVEMENT_TYPE_FACE_DOWN'):
+    """A shop counter clerk that opens a Poke Mart menu with `items`."""
+    lbl = '%s_EventScript_%s' % (m.name, name)
+    m.obj(gfx, x, y, script=lbl, movement=movement)
+    m.add_script('%s::\n\tlock\n\tfaceplayer\n\tmessage gText_HowMayIServeYou\n\twaitmessage\n'
+                 '\tpokemart %s_Items\n\tmsgbox gText_PleaseComeAgain, MSGBOX_DEFAULT\n\trelease\n\tend\n\n'
+                 '\t.align 2\n%s_Items:\n%s\tpokemartlistend\n' % (
+                     lbl, lbl, lbl, ''.join('\t.2byte %s\n' % i for i in items)))
+
+
+def devon_floors(first, name2, name3, mapsec, music):
+    """Give a map on LAYOUT_RUSTBORO_CITY_DEVON_CORP_1F its two upper floors (Devon's 2F and 3F).
+    `first` must already have the two exit warps (0 and 1), as interior()/link_door make them."""
+    assert len(first.warps) == 2, first.name
+    D = 'RustboroCity_DevonCorp_'
+    from mapdef import map_const
+    first.warp(14, 1, map_const(name2), 0)
+    fl = clone_chain([(D + '2F', name2), (D + '3F', name3)], mapsec, music, map_type='MAP_TYPE_INDOOR',
+                     show_name=False, outside={(D + '2F', 0): (first.id, 2)})
+    return fl[name2], fl[name3]

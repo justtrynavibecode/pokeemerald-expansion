@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 from painter import Painter, layout_id
 from mapdef import MapDef
 import regiondata as R
-from areas.common import flowers, link_door, pokemon_center, poke_mart
+from areas.common import devon_floors, flowers, link_door, pokemon_center, poke_mart
 
 GROUP_OUT = 'gMapGroup_SoulGallery_Overworld'
 GROUP_IN = 'gMapGroup_SoulGallery_Jubilife'
@@ -183,13 +183,19 @@ def build():
     # ---------------------------------------------------------------- interiors
     tv.npc('OBJ_EVENT_GFX_WOMAN_3', 4, 6, 'Receptionist',
            "Welcome to Jubilife TV!\n\n"
-           "The studios upstairs are closed to visitors today. Sorry!",
+           "Feel free to look around the studios upstairs. Please don't touch the cameras!",
            movement='MOVEMENT_TYPE_FACE_DOWN', rx=0, ry=0,
            comment='FUTURE CUSTOM NPC / RESERVED STORY EVENT: TV station.')
     tv.npc('OBJ_EVENT_GFX_MAN_2', 11, 5, 'Producer',
            "We're planning a new show: \"Sinnoh's Funniest Pokemon.\"\n\n"
            "Giggleswick wants to sponsor it. They really love the word 'funny.'",
            rx=1, ry=1)
+    tv2, tv3 = devon_floors(tv, 'JubilifeCity_TVStation_2F', 'JubilifeCity_TVStation_3F', mapsec, 'MUS_SLATEPORT')
+    tv2.npc('OBJ_EVENT_GFX_MAN_4', 9, 5, 'Cameraman',
+            "We film the quiz show in here. Want to know a secret? The host reads the answers off a card.", rx=1, ry=1)
+    tv3.npc('OBJ_EVENT_GFX_WOMAN_2', 4, 3, 'Director',
+            "This is the director's office. Next season, we're making a show about YOU. Maybe.",
+            movement='MOVEMENT_TYPE_FACE_DOWN', rx=0, ry=0)
     school.npc('OBJ_EVENT_GFX_WOMAN_4', 5, 3, 'Teacher',
                "Welcome to the Trainers' School!\n\n"
                "Lesson one: a Pokemon that's asleep can't attack. Lesson two: neither can a Pokemon that's fainted!",
@@ -239,12 +245,45 @@ def build():
             "Rumor is Giggleswick wants to buy it. Yikes!",
             movement='MOVEMENT_TYPE_FACE_RIGHT', rx=0, ry=0)
 
+    # ---------------------------------------------------------------- Giggleswick mini base 1
+    back = build_back_room(tech, mapsec)
+
     # ---------------------------------------------------------------- save
     city.save(GROUP_OUT, HEADER % 'Jubilife City')
-    for m in (tv, school, flatA, flatB, tech, hall, terminal, h1, h2, h3, pc1, pc2, mart):
+    for m in (tv, tv2, tv3, school, flatA, flatB, tech, hall, terminal, h1, h2, h3, pc1, pc2, mart, back):
         m.save(GROUP_IN, HEADER % m.name.replace('_', ' '))
     return city
 
 
 if __name__ == '__main__':
     build()
+
+
+def build_back_room(tech, mapsec):
+    """Giggleswick mini base 1: the 'repair room' behind the tech store."""
+    from areas.common import passage, populate
+    from areas.giggleswick_hq import GRUNT_M, GRUNT_F
+    back = MapDef('JubilifeCity_GiggleswickBackRoom', 'LAYOUT_MOSSDEEP_CITY_SPACE_CENTER_2F', mapsec,
+                  music='MUS_ENCOUNTER_MAGMA', indoor=True)
+    passage(tech, 7, 1, 'BackDoor',
+            "A door marked STAFF ONLY.\nIt's not locked...\n\nGo through?",
+            back.id, 13, 2)
+    back.warp(13, 1, tech.id, 0)
+    populate(back, trainers=[
+        (GRUNT_M, 6, 3, 'MOVEMENT_TYPE_FACE_RIGHT', 'TRAINER_SG_GIGGLESWICK_JUBILIFE_1', 'GRUNT',
+         'Team Magma', 'Magma Grunt M', 'Male', [('Stunky', 11), ('Glameow', 11)],
+         "Customers aren't allowed back here! Ha ha!",
+         'Not funny...',
+         "We just 'fix' computers. And keep a few parts for ourselves."),
+        (GRUNT_F, 5, 8, 'MOVEMENT_TYPE_FACE_UP', 'TRAINER_SG_GIGGLESWICK_JUBILIFE_2', 'GRUNT',
+         'Team Magma', 'Magma Grunt F', 'Female', [('Mime Jr', 12)],
+         'Did you get lost on the way to the restroom?',
+         'Ugh, okay, you win.',
+         'Every PokePhone we sell has a little extra something inside. Ha ha!'),
+    ], items=[(1, 9, 'ITEM_SUPER_POTION')])
+    back.npc('OBJ_EVENT_GFX_SCIENTIST_1', 2, 6, 'Technician',
+             "Shh! I'm installing the funny chip.\n\nDon't ask what the funny chip does.",
+             movement='MOVEMENT_TYPE_FACE_LEFT', rx=0, ry=0,
+             comment='GIGGLESWICK MINI BASE 1. RESERVED STORY EVENT: what the base is for.')
+    back.add_script('@ RESERVED STORY EVENT: Giggleswick mini base 1 (behind the Jubilife tech store).\n')
+    return back

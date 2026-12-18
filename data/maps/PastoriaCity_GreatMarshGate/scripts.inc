@@ -2,22 +2,95 @@
 @ All dialogue, the Gym Leader and trainer teams are placeholders and safe to replace.
 
 PastoriaCity_GreatMarshGate_MapScripts::
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, PastoriaCity_GreatMarshGate_OnFrame
 	.byte 0
 
-@ RESERVED: Great Marsh.
-PastoriaCity_GreatMarshGate_EventScript_Attendant::
-	msgbox PastoriaCity_GreatMarshGate_Text_Attendant, MSGBOX_NPC
+PastoriaCity_GreatMarshGate_OnFrame:
+	map_script_2 VAR_SAFARI_WARP_STATE, SAFARI_WARP_MANUAL_EXIT, PastoriaCity_GreatMarshGate_EventScript_BackFromMarsh
+	map_script_2 VAR_SAFARI_WARP_STATE, SAFARI_WARP_NO_STEPS, PastoriaCity_GreatMarshGate_EventScript_BackFromMarsh
+	map_script_2 VAR_SAFARI_WARP_STATE, SAFARI_WARP_NO_BALLS, PastoriaCity_GreatMarshGate_EventScript_BackFromMarsh
+	map_script_2 VAR_SAFARI_WARP_STATE, SAFARI_WARP_NO_BALLS_MID_BATTLE, PastoriaCity_GreatMarshGate_EventScript_BackFromMarsh
+	map_script_2 VAR_SAFARI_WARP_STATE, SAFARI_WARP_RETIRING, PastoriaCity_GreatMarshGate_EventScript_BackFromMarsh
+	map_script_2 VAR_SAFARI_WARP_STATE, SAFARI_WARP_WHITEOUT, PastoriaCity_GreatMarshGate_EventScript_BackFromMarsh
+	.2byte 0
+
+PastoriaCity_GreatMarshGate_EventScript_BackFromMarsh::
+	lockall
+	applymovement LOCALID_PLAYER, Common_Movement_WalkUp
+	waitmovement 0
+	setvar VAR_SAFARI_WARP_STATE, 0
+	msgbox PastoriaCity_GreatMarshGate_Text_WelcomeBack, MSGBOX_DEFAULT
+	releaseall
 	end
 
-PastoriaCity_GreatMarshGate_Text_Attendant:
-	.string "Welcome to the Great Marsh! The\n"
-	.string "marsh is closed while we put up a\l"
-	.string "new observation deck.$"
+PastoriaCity_GreatMarshGate_EventScript_MarshAttendant::
+	lock
+	faceplayer
+	showmoneybox 0, 0
+	msgbox PastoriaCity_GreatMarshGate_Text_Play, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, PastoriaCity_GreatMarshGate_EventScript_MarshNo
+	getpartysize
+	goto_if_ne VAR_RESULT, PARTY_SIZE, PastoriaCity_GreatMarshGate_EventScript_MarshRoom
+	specialvar VAR_RESULT, ScriptCheckFreePokemonStorageSpace
+	goto_if_eq VAR_RESULT, 1, PastoriaCity_GreatMarshGate_EventScript_MarshRoom
+	msgbox PastoriaCity_GreatMarshGate_Text_Full, MSGBOX_DEFAULT
+	goto PastoriaCity_GreatMarshGate_EventScript_MarshDone
+PastoriaCity_GreatMarshGate_EventScript_MarshRoom::
+	checkmoney 500
+	goto_if_eq VAR_RESULT, FALSE, PastoriaCity_GreatMarshGate_EventScript_MarshPoor
+	playse SE_SHOP
+	removemoney 500
+	updatemoneybox
+	playfanfare MUS_OBTAIN_ITEM
+	message PastoriaCity_GreatMarshGate_Text_Balls
+	waitfanfare
+	msgbox PastoriaCity_GreatMarshGate_Text_Enjoy, MSGBOX_DEFAULT
+	closemessage
+	hidemoneybox
+	safari_enter SAFARI_EVENT_GREAT_MARSH
+	playse SE_EXIT
+	warp MAP_GREAT_MARSH_SOUTH, 32, 33
+	waitstate
+	release
+	end
+
+PastoriaCity_GreatMarshGate_EventScript_MarshPoor::
+	msgbox PastoriaCity_GreatMarshGate_Text_Poor, MSGBOX_DEFAULT
+	goto PastoriaCity_GreatMarshGate_EventScript_MarshDone
+PastoriaCity_GreatMarshGate_EventScript_MarshNo::
+	msgbox PastoriaCity_GreatMarshGate_Text_No, MSGBOX_DEFAULT
+PastoriaCity_GreatMarshGate_EventScript_MarshDone::
+	closemessage
+	hidemoneybox
+	release
+	end
+
+PastoriaCity_GreatMarshGate_Text_Play:
+	.string "Welcome to the Great Marsh! It's 500\n"
+	.string "Pokedollars to enter. You get 30\l"
+	.string "Safari Balls and 500 steps.\p"
+	.string "Would you like to go in?$"
+PastoriaCity_GreatMarshGate_Text_Balls:
+	.string "Here are your 30 Safari Balls!$"
+PastoriaCity_GreatMarshGate_Text_Enjoy:
+	.string "Have fun in the marsh! Choose RETIRE\n"
+	.string "from the menu when you want to come\l"
+	.string "back.$"
+PastoriaCity_GreatMarshGate_Text_Full:
+	.string "Your party and your PC Boxes are\n"
+	.string "full! Make some room first.$"
+PastoriaCity_GreatMarshGate_Text_Poor:
+	.string "Sorry, you don't have enough money.$"
+PastoriaCity_GreatMarshGate_Text_No:
+	.string "Okay. Come back anytime!$"
+PastoriaCity_GreatMarshGate_Text_WelcomeBack:
+	.string "Welcome back! Did you catch anything\n"
+	.string "good?$"
 
 PastoriaCity_GreatMarshGate_EventScript_Visitor::
 	msgbox PastoriaCity_GreatMarshGate_Text_Visitor, MSGBOX_NPC
 	end
 
 PastoriaCity_GreatMarshGate_Text_Visitor:
-	.string "I came to catch a Carnivine. Guess\n"
-	.string "I'll come back later.$"
+	.string "I came to catch a Carnivine! They\n"
+	.string "only live out in the marsh.$"

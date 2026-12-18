@@ -61,7 +61,8 @@ def paint():
     p.put(23, 11, 0x003)   # gym sign
     p.put(22, 32, 0x003)   # city sign
     p.put(19, 14, 0x003)   # statue plaza sign
-    p.put(26, 26, 0x003)   # reserved lot sign
+    d['warehouse'] = put_building(p, 'house2', 24, 22)   # (26, 26) Giggleswick mini base 2
+    p.put(29, 26, 0x003)   # warehouse sign
     p.save()
     return p, d
 
@@ -108,7 +109,8 @@ def build():
     city.sign(23, 11, 'GymSign', 'ETERNA CITY POKEMON GYM\n\nLEADER: HEERABOO\nThe lovely, blooming Trainer!')
     city.sign(19, 14, 'StatueSign', 'STATUE PLAZA\n\nThe ancient statue is being restored. Please come back later!')
     city.add_script('@ RESERVED STORY EVENT: statue plaza (x 15..26, y 13..16).\n')
-    city.sign(26, 26, 'LotSign', 'RESERVED LOT\n\nSomething big is being built here soon...')
+    city.sign(29, 26, 'LotSign', 'GIGGLESWICK STORAGE\n\nNothing funny going on in here!')
+    ware = build_warehouse(city, d['warehouse'], mapsec)
     city.add_script('@ GIGGLESWICK MINI BASE 2 (Phase 4): the reserved lot east of the avenue (x 23..30, y 22..27).\n')
     city.npc('OBJ_EVENT_GFX_OLD_WOMAN', 18, 16, 'Elder',
              "That statue in the plaza is older than anyone can remember.\n\n"
@@ -189,7 +191,7 @@ def build():
 
     city.save(GROUP_OUT, HEADER % 'Eterna City')
     forest.save(GROUP_OUT, HEADER % 'Eterna Forest')
-    for m in (gym, under, cycle, h1, h2, h3, pc1, pc2, mart):
+    for m in (gym, under, cycle, h1, h2, h3, pc1, pc2, mart, ware):
         m.save(GROUP_IN, HEADER % m.name.replace('_', ' '))
     R.set_encounters('MAP_ETERNA_FOREST', 'gEternaForest', land=[
         ('WURMPLE', 10, 11), ('SILCOON', 10, 11), ('CASCOON', 10, 11), ('BUDEW', 10, 11),
@@ -313,3 +315,30 @@ def build_chateau(forest):
             ('GASTLY', 14, 16), ('GASTLY', 15, 17), ('HAUNTER', 16, 16), ('GASTLY', 14, 16),
             ('GASTLY', 15, 17), ('HAUNTER', 16, 17), ('GASTLY', 16, 16), ('HAUNTER', 17, 17),
             ('GASTLY', 17, 17), ('HAUNTER', 17, 17), ('GASTLY', 15, 15), ('HAUNTER', 15, 15)])
+
+
+def build_warehouse(city, door, mapsec):
+    """Giggleswick mini base 2: the warehouse on Eterna's old reserved lot."""
+    from areas.giggleswick_hq import GRUNT_M, GRUNT_F
+    ware = MapDef('EternaCity_GiggleswickWarehouse', 'LAYOUT_SLATEPORT_CITY_STERNS_SHIPYARD_1F', mapsec,
+                  music='MUS_ENCOUNTER_MAGMA', indoor=True)
+    link_door(city, door, ware, [(2, 14), (3, 14)])
+    populate(ware, trainers=[
+        (GRUNT_M, 4, 9, 'MOVEMENT_TYPE_FACE_DOWN', 'TRAINER_SG_GIGGLESWICK_ETERNA_1', 'GRUNT',
+         'Team Magma', 'Magma Grunt M', 'Male', [('Croagunk', 19), ('Stunky', 19)],
+         'This warehouse is full of clown bikes. Totally normal!',
+         'You pedaled right over me!',
+         "Five hundred tiny clown bikes. Don't ask why. I don't know either."),
+        (GRUNT_F, 13, 10, 'MOVEMENT_TYPE_FACE_LEFT', 'TRAINER_SG_GIGGLESWICK_ETERNA_2', 'GRUNT',
+         'Team Magma', 'Magma Grunt F', 'Female', [('Drifloon', 20), ('Glameow', 20)],
+         'Inventory day! And you are not on the list!',
+         'Hmph. Count that as a loss.',
+         'The boss says these crates go to Veilstone. Ha ha!'),
+        (GRUNT_M, 18, 3, 'MOVEMENT_TYPE_FACE_LEFT', 'TRAINER_SG_GIGGLESWICK_ETERNA_3', 'GRUNT',
+         'Team Magma', 'Magma Grunt M', 'Male', [('Golbat', 20), ('Mime Jr', 20)],
+         'Whoa, whoa! Staff only past the crates!',
+         "That's not a joke I wanted.",
+         'Fine, look around. Just boxes. Boring boxes.'),
+    ], items=[(20, 2, 'ITEM_TM_PROTECT'), (1, 10, 'ITEM_HYPER_POTION')])
+    ware.add_script('@ RESERVED STORY EVENT: Giggleswick mini base 2 (Eterna warehouse).\n')
+    return ware

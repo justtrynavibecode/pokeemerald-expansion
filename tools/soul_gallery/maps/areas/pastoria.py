@@ -11,9 +11,9 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 
 from painter import Painter, layout_id, copy_layout
-from mapdef import MapDef
+from mapdef import MapDef, text_block
 import regiondata as R
-from areas.common import flowers, link_door, pokemon_center, poke_mart
+from areas.common import devon_floors, flowers, link_door, pokemon_center, poke_mart, populate
 from areas.jubilife import put_building
 from areas.veilstone import gym_building
 
@@ -118,11 +118,9 @@ def build_city():
     R.alloc_flag('FLAG_SG_HIDDEN_PASTORIA_BIG_MUSHROOM')
     city.hidden_item(3, 3, 'ITEM_BIG_MUSHROOM', 'FLAG_SG_HIDDEN_PASTORIA_BIG_MUSHROOM')
 
-    marsh.npc('OBJ_EVENT_GFX_WOMAN_3', 5, 3, 'Attendant',
-              "Welcome to the Great Marsh! The marsh is closed while we put up a new observation deck.",
-              movement='MOVEMENT_TYPE_FACE_DOWN', rx=0, ry=0, comment='RESERVED: Great Marsh.')
+    marsh_maps = build_great_marsh(marsh)
     marsh.npc('OBJ_EVENT_GFX_MAN_4', 9, 6, 'Visitor',
-              "I came to catch a Carnivine. Guess I'll come back later.", rx=1, ry=1)
+              "I came to catch a Carnivine! They only live out in the marsh.", rx=1, ry=1)
     croagunk.npc('OBJ_EVENT_GFX_MAN_2', 8, 4, 'Fan',
                  "I'm Croagunk's biggest fan! Look at that face. Isn't it the best face ever?", rx=1, ry=1)
     croagunk.npc('OBJ_EVENT_GFX_SPECIES(CROAGUNK)', 9, 5, 'Croagunk', 'Croagunk: Croak!', rx=1, ry=1)
@@ -136,6 +134,8 @@ def build_city():
     city.save(GROUP_OUT, HEADER % 'Pastoria City')
     for m in (marsh, gym, croagunk, h1, h2, pc1, pc2, mart):
         m.save(GROUP_IN, HEADER % m.name.replace('_', ' '))
+    for m in marsh_maps:
+        m.save(GROUP_OUT, HEADER % m.name.replace('_', ' '))
     R.set_encounters('MAP_PASTORIA_CITY', 'gPastoriaCity', water=WATER_212, fishing=R.EARLY_FISHING)
 
 
@@ -290,12 +290,22 @@ def build_212():
     R.alloc_flag('FLAG_SG_HIDDEN_ROUTE212_TINY_MUSHROOM')
     m.hidden_item(68, 36, 'ITEM_TINY_MUSHROOM', 'FLAG_SG_HIDDEN_ROUTE212_TINY_MUSHROOM')
     mansion.npc('OBJ_EVENT_GFX_GENTLEMAN', 4, 3, 'Butler',
-                "Welcome to the Pokemon Mansion. The master is away.\n\nThe rest of the house is closed to guests.",
-                movement='MOVEMENT_TYPE_FACE_DOWN', rx=0, ry=0, comment='RESERVED: the rest of the mansion and its garden.')
+                "Welcome to the Pokemon Mansion. The master is away.\n\nGuests may look around upstairs.",
+                movement='MOVEMENT_TYPE_FACE_DOWN', rx=0, ry=0)
+    man2, man3 = devon_floors(mansion, 'Route212_PokemonMansion_2F', 'Route212_PokemonMansion_3F',
+                              'MAPSEC_ROUTE_212', mansion.music)
+    man2.npc('OBJ_EVENT_GFX_WOMAN_2', 9, 5, 'Maid',
+             "The master collects statues of every Pokemon in Sinnoh. He's still missing a few!", rx=1, ry=1)
+    man3.npc('OBJ_EVENT_GFX_GENTLEMAN', 4, 3, 'Master',
+             "Ah, a visitor! This is my trophy room.\n\n"
+             "One day I'll have a statue of every Pokemon. Even the legendary ones!",
+             movement='MOVEMENT_TYPE_FACE_DOWN', rx=0, ry=0)
+    man3.add_script('@ RESERVED: the mansion garden (Trophy Garden) outside.\n')
     mansion.npc('OBJ_EVENT_GFX_RICH_BOY', 9, 5, 'RichBoy',
                 "My dad bought this mansion. My dad also bought half of Giggleswick. Want to be friends?", rx=1, ry=1)
     m.save(GROUP_OUT, HEADER % 'Route 212')
-    mansion.save(GROUP_IN, HEADER % 'Pokemon Mansion')
+    for x in (mansion, man2, man3):
+        x.save(GROUP_IN, HEADER % x.name.replace('_', ' '))
     R.set_encounters('MAP_ROUTE212', 'gRoute212', land=LAND_212, water=WATER_212, fishing=R.EARLY_FISHING)
 
 
@@ -306,3 +316,116 @@ def build():
 
 if __name__ == '__main__':
     build()
+
+
+# ----------------------------------------------------------------------------- Great Marsh
+MARSH_LAND = {
+    'South': [('WOOPER', 24, 26), ('BIBAREL', 24, 26), ('SKORUPI', 24, 26), ('CROAGUNK', 24, 26),
+              ('CARNIVINE', 25, 27), ('QUAGSIRE', 26, 28), ('GULPIN', 25, 27), ('PARAS', 25, 27),
+              ('YANMA', 26, 28), ('TANGELA', 26, 28), ('EXEGGCUTE', 27, 29), ('DRAPION', 28, 30)],
+    'Southwest': [('WOOPER', 24, 26), ('SHROOMISH', 24, 26), ('CARNIVINE', 25, 27), ('PARAS', 24, 26),
+                  ('SKORUPI', 25, 27), ('GULPIN', 25, 27), ('ARBOK', 26, 28), ('QUAGSIRE', 26, 28),
+                  ('TANGELA', 27, 29), ('TOXICROAK', 27, 29), ('KANGASKHAN', 28, 30), ('YANMA', 28, 30)],
+    'North': [('BIBAREL', 25, 27), ('CROAGUNK', 25, 27), ('HIPPOPOTAS', 25, 27), ('SKORUPI', 25, 27),
+              ('CARNIVINE', 26, 28), ('QUAGSIRE', 26, 28), ('YANMA', 26, 28), ('TANGELA', 27, 29),
+              ('EXEGGCUTE', 27, 29), ('DRAPION', 28, 30), ('TOXICROAK', 28, 30), ('KANGASKHAN', 29, 31)],
+    'Northwest': [('WOOPER', 25, 27), ('SHROOMISH', 25, 27), ('PARAS', 25, 27), ('GULPIN', 25, 27),
+                  ('CARNIVINE', 26, 28), ('ARBOK', 26, 28), ('HIPPOPOTAS', 27, 29), ('TANGELA', 27, 29),
+                  ('YANMA', 27, 29), ('EXEGGCUTE', 28, 30), ('DRAPION', 29, 31), ('TOXICROAK', 29, 31)],
+}
+MARSH_WATER = [('WOOPER', 20, 25), ('QUAGSIRE', 25, 30), ('BARBOACH', 20, 25), ('AZURILL', 20, 25),
+               ('WHISCASH', 25, 30)]
+
+
+def build_great_marsh(gate):
+    """The Great Marsh: Emerald's four Safari Zone fields and rest house, run as a
+    third safari (SAFARI_EVENT_GREAT_MARSH, src/data/safaris.h). 500 Pokedollars,
+    30 Safari Balls, 500 steps. Leaving drops you back in the gate."""
+    sec = 'MAPSEC_GREAT_MARSH'
+    kw = dict(music='MUS_SAFARI_ZONE', weather='WEATHER_SHADE', map_type='MAP_TYPE_ROUTE',
+              allow_escaping=False)
+    f = {n: MapDef('GreatMarsh_' + n, 'LAYOUT_SAFARI_ZONE_' + n.upper(), sec, **kw)
+         for n in ('South', 'Southwest', 'North', 'Northwest')}
+    S, SW, N, NW = f['South'], f['Southwest'], f['North'], f['Northwest']
+    S.connect('up', N.id, 0); S.connect('left', SW.id, 0)
+    SW.connect('up', NW.id, 0); SW.connect('right', S.id, 0)
+    N.connect('left', NW.id, 0); N.connect('down', S.id, 0)
+    NW.connect('right', N.id, 0); NW.connect('down', SW.id, 0)
+    rest = MapDef('GreatMarsh_RestHouse', 'LAYOUT_SAFARI_ZONE_REST_HOUSE', sec, music='MUS_SAFARI_ZONE',
+                  indoor=True)
+    link_door(SW, (29, 7), rest, [(3, 8), (4, 8)])
+    rest.npc('OBJ_EVENT_GFX_WOMAN_2', 6, 4, 'Ranger',
+             "The marsh is deep in places. Your feet sink in and you can't run.\n\n"
+             "Carnivine hide in the tall grass. Be patient!", rx=1, ry=1)
+
+    # ---- the gate: attendant takes the fee and starts the safari
+    g = gate.name
+    gate.obj('OBJ_EVENT_GFX_WOMAN_3', 5, 3, script=g + '_EventScript_MarshAttendant')
+    gate.on('MAP_SCRIPT_ON_FRAME_TABLE', g + '_OnFrame')
+    states = ['SAFARI_WARP_MANUAL_EXIT', 'SAFARI_WARP_NO_STEPS', 'SAFARI_WARP_NO_BALLS',
+              'SAFARI_WARP_NO_BALLS_MID_BATTLE', 'SAFARI_WARP_RETIRING', 'SAFARI_WARP_WHITEOUT']
+    gate.add_script(
+        '%(g)s_OnFrame:\n' % {'g': g} +
+        ''.join('\tmap_script_2 VAR_SAFARI_WARP_STATE, %s, %s_EventScript_BackFromMarsh\n' % (st, g) for st in states) +
+        '\t.2byte 0\n\n'
+        '%(g)s_EventScript_BackFromMarsh::\n\tlockall\n\tapplymovement LOCALID_PLAYER, Common_Movement_WalkUp\n'
+        '\twaitmovement 0\n\tsetvar VAR_SAFARI_WARP_STATE, 0\n\tmsgbox %(g)s_Text_WelcomeBack, MSGBOX_DEFAULT\n'
+        '\treleaseall\n\tend\n\n'
+        '%(g)s_EventScript_MarshAttendant::\n\tlock\n\tfaceplayer\n\tshowmoneybox 0, 0\n'
+        '\tmsgbox %(g)s_Text_Play, MSGBOX_YESNO\n'
+        '\tgoto_if_eq VAR_RESULT, NO, %(g)s_EventScript_MarshNo\n'
+        '\tgetpartysize\n\tgoto_if_ne VAR_RESULT, PARTY_SIZE, %(g)s_EventScript_MarshRoom\n'
+        '\tspecialvar VAR_RESULT, ScriptCheckFreePokemonStorageSpace\n'
+        '\tgoto_if_eq VAR_RESULT, 1, %(g)s_EventScript_MarshRoom\n'
+        '\tmsgbox %(g)s_Text_Full, MSGBOX_DEFAULT\n\tgoto %(g)s_EventScript_MarshDone\n'
+        '%(g)s_EventScript_MarshRoom::\n\tcheckmoney 500\n'
+        '\tgoto_if_eq VAR_RESULT, FALSE, %(g)s_EventScript_MarshPoor\n'
+        '\tplayse SE_SHOP\n\tremovemoney 500\n\tupdatemoneybox\n'
+        '\tplayfanfare MUS_OBTAIN_ITEM\n\tmessage %(g)s_Text_Balls\n\twaitfanfare\n'
+        '\tmsgbox %(g)s_Text_Enjoy, MSGBOX_DEFAULT\n\tclosemessage\n\thidemoneybox\n'
+        '\tsafari_enter SAFARI_EVENT_GREAT_MARSH\n\tplayse SE_EXIT\n\twarp MAP_GREAT_MARSH_SOUTH, 32, 33\n'
+        '\twaitstate\n\trelease\n\tend\n\n'
+        '%(g)s_EventScript_MarshPoor::\n\tmsgbox %(g)s_Text_Poor, MSGBOX_DEFAULT\n'
+        '\tgoto %(g)s_EventScript_MarshDone\n'
+        '%(g)s_EventScript_MarshNo::\n\tmsgbox %(g)s_Text_No, MSGBOX_DEFAULT\n'
+        '%(g)s_EventScript_MarshDone::\n\tclosemessage\n\thidemoneybox\n\trelease\n\tend\n\n' % {'g': g}
+        + text_block(g + '_Text_Play', "Welcome to the Great Marsh!\nIt's 500 Pokedollars to enter. You get 30 Safari Balls and 500 steps.\n\nWould you like to go in?")
+        + text_block(g + '_Text_Balls', "Here are your 30 Safari Balls!")
+        + text_block(g + '_Text_Enjoy', "Have fun in the marsh! Choose RETIRE from the menu when you want to come back.")
+        + text_block(g + '_Text_Full', "Your party and your PC Boxes are full! Make some room first.")
+        + text_block(g + '_Text_Poor', "Sorry, you don't have enough money.")
+        + text_block(g + '_Text_No', "Okay. Come back anytime!")
+        + text_block(g + '_Text_WelcomeBack', "Welcome back! Did you catch anything good?"))
+
+    # ---- arriving in the marsh: step off the gate tile
+    S.on('MAP_SCRIPT_ON_FRAME_TABLE', 'GreatMarsh_South_OnFrame')
+    S.add_script('GreatMarsh_South_OnFrame:\n'
+                 '\tmap_script_2 VAR_SAFARI_WARP_STATE, SAFARI_WARP_ENTERING, GreatMarsh_South_EventScript_Enter\n'
+                 '\t.2byte 0\n\n'
+                 'GreatMarsh_South_EventScript_Enter::\n\tlockall\n'
+                 '\tapplymovement LOCALID_PLAYER, Common_Movement_WalkDown\n\twaitmovement 0\n'
+                 '\tsetvar VAR_SAFARI_WARP_STATE, 0\n\treleaseall\n\tend\n\n'
+                 'GreatMarsh_South_EventScript_ExitAttendant::\n\tlock\n\tfaceplayer\n'
+                 '\tmsgbox GreatMarsh_South_Text_Exit, MSGBOX_YESNO\n'
+                 '\tgoto_if_eq VAR_RESULT, YES, GreatMarsh_South_EventScript_Leave\n'
+                 '\trelease\n\tend\n\n'
+                 'GreatMarsh_South_EventScript_Leave::\n'
+                 '\tsetvar VAR_SAFARI_WARP_STATE, SAFARI_WARP_MANUAL_EXIT\n\tsafari_exit\n\tend\n\n'
+                 + text_block('GreatMarsh_South_Text_Exit', "You still have time left.\nDo you want to head back to the gate?"))
+    S.obj('OBJ_EVENT_GFX_CAMPER', 31, 34, script='GreatMarsh_South_EventScript_ExitAttendant',
+          movement='MOVEMENT_TYPE_FACE_RIGHT')
+    S.npc('OBJ_EVENT_GFX_BOY_1', 26, 28, 'Boy',
+          "The mud here is so deep! My boots are stuck!", rx=1, ry=1)
+    S.npc('OBJ_EVENT_GFX_MAN_4', 15, 31, 'Watcher',
+          "I've watched a Carnivine eat a whole bug from up close. Nature is wild.", rx=1, ry=1)
+    SW.npc('OBJ_EVENT_GFX_WOMAN_2', 22, 9, 'Hiker',
+           "There's a little rest house up ahead. You can sit and breathe a bit.", rx=1, ry=1)
+    N.npc('OBJ_EVENT_GFX_MAN_4', 20, 7, 'Birder',
+          "I came for Yanma and stayed for the view. That observation deck is coming along!",
+          comment='RESERVED: Great Marsh observation deck.', rx=1, ry=1)
+    populate(SW, items=[(0, 37, 'ITEM_TM_PROTECT')])
+    populate(NW, hidden=[(10, 10, 'ITEM_BIG_MUSHROOM')])
+    for n, m in f.items():
+        R.set_encounters(m.id, 'gGreatMarsh_' + n, land=MARSH_LAND[n], water=MARSH_WATER,
+                         fishing=R.EARLY_FISHING, land_rate=25)
+    return [S, SW, N, NW, rest]

@@ -61,7 +61,7 @@ def paint_216():
     p.tall_rect(8, 4, 14, 6)
     p.tall_rect(26, 15, 16, 5)
     p.tall_rect(8, 15, 10, 5)
-    for t in [(24, 4), (28, 6), (34, 4), (40, 8), (46, 16)]:
+    for t in [(24, 4), (28, 6), (34, 4), (40, 8)]:
         p.tree(*t)
     flowers(p, [(30, 10), (31, 11)])
     p.resolve()
@@ -69,6 +69,7 @@ def paint_216():
     p.ledge(8, 20, 14)
     p.put(50, 11, 0x003)
     p.put(7, 14, 0x003)
+    p.lodge = p.stamp('house_red4', 47, 15)        # Snowbound Lodge
     return p
 
 
@@ -103,7 +104,17 @@ def build_216(e211_id):
               movement='MOVEMENT_TYPE_FACE_DOWN', sight=2)
     R.alloc_flag('FLAG_SG_ITEM_ROUTE216_ULTRA_BALL')
     m.item_ball(20, 20, 'ITEM_ULTRA_BALL', 'FLAG_SG_ITEM_ROUTE216_ULTRA_BALL')
-    m.add_script('@ RESERVED: Snowbound Lodge.\n')
+    lodge216 = MapDef('Route216_SnowboundLodge', 'LAYOUT_RUSTBORO_CITY_HOUSE1', 'MAPSEC_ROUTE_216',
+                      music='MUS_ROUTE120', indoor=True)
+    link_door(m, p.lodge, lodge216, [(5, 7), (6, 7)])
+    lodge216.npc('OBJ_EVENT_GFX_OLD_MAN', 7, 4, 'Keeper',
+                 "Welcome to the Snowbound Lodge! Rest by the fire as long as you like.\n\n"
+                 "Your Pokemon look tired. Let them warm up too.", movement='MOVEMENT_TYPE_FACE_DOWN', rx=0, ry=0)
+    lodge216.add_script('SnowboundLodge_EventScript_Bed::\n\tlockall\n\tmsgbox SnowboundLodge_Text_Bed, MSGBOX_DEFAULT\n'
+                        '\tcall Common_EventScript_OutOfCenterPartyHeal\n\treleaseall\n\tend\n\n'
+                        'SnowboundLodge_Text_Bed:\n\t.string "You took a rest by the warm fire.$"\n')
+    lodge216.bg(3, 2, 'SnowboundLodge_EventScript_Bed')
+    lodge216.save(GROUP_IN, HEADER % 'Snowbound Lodge')
     wi = m.warp(CAVE_216[0], CAVE_216[1], e211_id, 1)
     m.save(GROUP_OUT, HEADER % 'Route 216')
     R.set_encounters('MAP_ROUTE216', 'gRoute216', land=LAND_216)

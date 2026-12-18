@@ -36,7 +36,6 @@ VeilstoneCity_DeptStore_1F_Items:
 	.2byte ITEM_LEAF_STONE
 	pokemartlistend
 
-@ RESERVED: upper floors.
 VeilstoneCity_DeptStore_1F_EventScript_Info::
 	msgbox VeilstoneCity_DeptStore_1F_Text_Info, MSGBOX_NPC
 	end
@@ -44,9 +43,9 @@ VeilstoneCity_DeptStore_1F_EventScript_Info::
 VeilstoneCity_DeptStore_1F_Text_Info:
 	.string "Welcome to the Giggleswick\n"
 	.string "Department Store!\p"
-	.string "The upper floors are closed while\n"
-	.string "we, um, redecorate. Please shop down\l"
-	.string "here!$"
+	.string "2F: medicine. 3F: TMs. 4F: stones\n"
+	.string "and vitamins. 5F: battle items. The\l"
+	.string "roof has a nice view!$"
 
 VeilstoneCity_DeptStore_1F_EventScript_Pokefan::
 	msgbox VeilstoneCity_DeptStore_1F_Text_Pokefan, MSGBOX_NPC

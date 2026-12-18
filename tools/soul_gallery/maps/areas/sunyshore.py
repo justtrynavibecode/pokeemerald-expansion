@@ -16,7 +16,7 @@ from painter import Painter, layout_id, copy_layout
 from mapdef import MapDef
 from sgmap import ROOT
 import regiondata as R
-from areas.common import flowers, link_door, pokemon_center, poke_mart
+from areas.common import devon_floors, flowers, link_door, pokemon_center, poke_mart
 from areas.jubilife import put_building
 from areas.veilstone import gym_building
 
@@ -198,9 +198,20 @@ def build_city():
     R.alloc_flag('FLAG_SG_ITEM_SUNYSHORE_PP_MAX')
     city.item_ball(46, 22, 'ITEM_PP_MAX', 'FLAG_SG_ITEM_SUNYSHORE_PP_MAX')
     light.npc('OBJ_EVENT_GFX_SCIENTIST_1', 4, 3, 'Keeper',
-              "Welcome to the Vista Lighthouse. The elevator to the top is being fixed.\n\n"
-              "The Gym Leader is supposed to come by. He's... late.",
-              movement='MOVEMENT_TYPE_FACE_DOWN', rx=0, ry=0, comment='RESERVED: lighthouse top floor.')
+              "Welcome to the Vista Lighthouse. The stairs go all the way to the top.\n\n"
+              "On a clear day you can see the Pokemon League from up there!",
+              movement='MOVEMENT_TYPE_FACE_DOWN', rx=0, ry=0)
+    light2, light3 = devon_floors(light, 'SunyshoreCity_Lighthouse_2F', 'SunyshoreCity_Lighthouse_Top',
+                                  mapsec, 'MUS_SLATEPORT')
+    light2.npc('OBJ_EVENT_GFX_SAILOR', 9, 5, 'Sailor',
+               "Ships use this light to find the harbor at night. It's powered by the Gym Leader's Pokemon!",
+               rx=1, ry=1)
+    light3.npc('OBJ_EVENT_GFX_MAN_2', 9, 2, 'Watcher',
+               "From up here you can see all the way across the sea to the Pokemon League.\n\n"
+               "Wow... it's beautiful.", movement='MOVEMENT_TYPE_FACE_UP', rx=0, ry=0)
+    light3.add_script('@ RESERVED STORY EVENT: meeting the Sunyshore Gym Leader at the top of the lighthouse.\n')
+    R.alloc_flag('FLAG_SG_ITEM_LIGHTHOUSE_TOP_TM_THUNDERBOLT')
+    light3.item_ball(17, 8, 'ITEM_TM_THUNDERBOLT', 'FLAG_SG_ITEM_LIGHTHOUSE_TOP_TM_THUNDERBOLT')
     market.npc('OBJ_EVENT_GFX_WOMAN_2', 7, 4, 'Seller',
                "The seaside market opens soon! Seals, Mail, all sorts of things.",
                rx=0, ry=0, comment='RESERVED: Sunyshore Market.')
@@ -212,7 +223,7 @@ def build_city():
            "Eight Badges and then the League. You're almost there, kid!", rx=1, ry=1)
     build_gym(gym)
     city.save(GROUP_OUT, HEADER % 'Sunyshore City')
-    for m in (light, h1, h2, h3, market, gym, pc1, pc2, shop):
+    for m in (light, light2, light3, h1, h2, h3, market, gym, pc1, pc2, shop):
         m.save(GROUP_IN, HEADER % m.name.replace('_', ' '))
 
 

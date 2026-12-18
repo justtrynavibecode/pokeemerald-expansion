@@ -5,6 +5,7 @@ enum SafariEvents {
     SAFARI_EVENT_NONE,
     SAFARI_EVENT_HOENN,
     SAFARI_EVENT_KANTO,
+    SAFARI_EVENT_GREAT_MARSH,   // Soul Gallery
     SAFARI_EVENT_COUNT
 };
 

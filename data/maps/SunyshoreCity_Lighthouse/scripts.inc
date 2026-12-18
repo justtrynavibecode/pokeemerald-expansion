@@ -4,13 +4,12 @@
 SunyshoreCity_Lighthouse_MapScripts::
 	.byte 0
 
-@ RESERVED: lighthouse top floor.
 SunyshoreCity_Lighthouse_EventScript_Keeper::
 	msgbox SunyshoreCity_Lighthouse_Text_Keeper, MSGBOX_NPC
 	end
 
 SunyshoreCity_Lighthouse_Text_Keeper:
 	.string "Welcome to the Vista Lighthouse. The\n"
-	.string "elevator to the top is being fixed.\p"
-	.string "The Gym Leader is supposed to come\n"
-	.string "by. He's... late.$"
+	.string "stairs go all the way to the top.\p"
+	.string "On a clear day you can see the\n"
+	.string "Pokémon League from up there!$"

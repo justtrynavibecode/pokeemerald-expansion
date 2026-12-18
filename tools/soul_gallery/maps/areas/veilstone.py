@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 from painter import Painter, layout_id
 from mapdef import MapDef
 import regiondata as R
-from areas.common import link_door, pokemon_center, flowers
+from areas.common import link_door, pokemon_center, flowers, clone_chain, shop_clerk
 from areas.jubilife import put_building, RB, PAVE
 from areas.giggleswick_hq import build_hq
 
@@ -135,8 +135,9 @@ def build():
                              'ITEM_THUNDER_STONE', 'ITEM_LEAF_STONE'])))
     store.npc('OBJ_EVENT_GFX_BEAUTY', 10, 2, 'Info',
               "Welcome to the Giggleswick Department Store!\n\n"
-              "The upper floors are closed while we, um, redecorate. Please shop down here!",
-              movement='MOVEMENT_TYPE_FACE_DOWN', rx=0, ry=0, comment='RESERVED: upper floors.')
+              "2F: medicine. 3F: TMs. 4F: stones and vitamins. 5F: battle items. The roof has a nice view!",
+              movement='MOVEMENT_TYPE_FACE_DOWN', rx=0, ry=0)
+    upper = build_store_floors(store)
     store.npc('OBJ_EVENT_GFX_POKEFAN_F', 14, 5, 'Pokefan',
               "Everything here has a little clown face on the price tag. It's kind of creepy.", rx=1, ry=1)
     store.npc('OBJ_EVENT_GFX_LITTLE_GIRL', 4, 4, 'Kid',
@@ -159,7 +160,7 @@ def build():
     build_hq(city, d['hq'], mapsec, GROUP_IN, HEADER)
 
     city.save(GROUP_OUT, HEADER % 'Veilstone City')
-    for m in (store, corner, gym, flat, h1, h2, h3, pc1, pc2):
+    for m in (store, corner, gym, flat, h1, h2, h3, pc1, pc2) + upper:
         m.save(GROUP_IN, HEADER % m.name.replace('_', ' '))
     return city
 
@@ -235,3 +236,45 @@ def build_gym(gym):
 
 if __name__ == '__main__':
     build()
+
+
+STORE_FLOORS = {
+    '2F': ['ITEM_POTION', 'ITEM_SUPER_POTION', 'ITEM_HYPER_POTION', 'ITEM_MAX_POTION', 'ITEM_FULL_RESTORE',
+           'ITEM_REVIVE', 'ITEM_ANTIDOTE', 'ITEM_PARALYZE_HEAL', 'ITEM_AWAKENING', 'ITEM_BURN_HEAL',
+           'ITEM_ICE_HEAL', 'ITEM_FULL_HEAL'],
+    '3F': ['ITEM_TM_PROTECT', 'ITEM_TM_LIGHT_SCREEN', 'ITEM_TM_REFLECT', 'ITEM_TM_SAFEGUARD',
+           'ITEM_TM_SUNNY_DAY', 'ITEM_TM_RAIN_DANCE', 'ITEM_TM_HAIL', 'ITEM_TM_SANDSTORM',
+           'ITEM_TM_FACADE', 'ITEM_TM_REST', 'ITEM_TM_HIDDEN_POWER'],
+    '4F': ['ITEM_FIRE_STONE', 'ITEM_WATER_STONE', 'ITEM_THUNDER_STONE', 'ITEM_LEAF_STONE', 'ITEM_HP_UP',
+           'ITEM_PROTEIN', 'ITEM_IRON', 'ITEM_CALCIUM', 'ITEM_ZINC', 'ITEM_CARBOS'],
+    '5F': ['ITEM_X_ATTACK', 'ITEM_X_DEFENSE', 'ITEM_X_SPEED', 'ITEM_X_ACCURACY', 'ITEM_X_SP_ATK',
+           'ITEM_X_SP_DEF', 'ITEM_DIRE_HIT', 'ITEM_GUARD_SPEC', 'ITEM_ULTRA_BALL', 'ITEM_TIMER_BALL',
+           'ITEM_REPEAT_BALL', 'ITEM_LUXURY_BALL'],
+}
+
+
+def build_store_floors(store):
+    """Department store 2F to 5F and the roof (Lilycove's). The elevator doors are an express
+    lift to the roof (Emerald's elevator room needs its own floor-picker scripts)."""
+    import json as _json
+    L = 'LilycoveCity_DepartmentStore_'
+    store.warp(16, 1, 'MAP_VEILSTONE_CITY_DEPT_STORE_2F', 0)      # same order as Lilycove 1F
+    store.warp(2, 1, 'MAP_VEILSTONE_CITY_DEPT_STORE_ROOF', 0)
+    roof = ('MAP_VEILSTONE_CITY_DEPT_STORE_ROOF', 0)
+    fl = clone_chain([(L + '2F', 'VeilstoneCity_DeptStore_2F'), (L + '3F', 'VeilstoneCity_DeptStore_3F'),
+                      (L + '4F', 'VeilstoneCity_DeptStore_4F'), (L + '5F', 'VeilstoneCity_DeptStore_5F'),
+                      ('LilycoveCity_DepartmentStoreRooftop', 'VeilstoneCity_DeptStore_Roof')],
+                     'MAPSEC_VEILSTONE_CITY', 'MUS_POKE_MART', map_type='MAP_TYPE_INDOOR', show_name=False,
+                     outside={(L + '2F', 0): (store.id, 2), (L + '2F', 2): roof, (L + '3F', 2): roof,
+                              (L + '4F', 2): roof, (L + '5F', 1): roof})
+    for f, items in STORE_FLOORS.items():
+        m = fl['VeilstoneCity_DeptStore_' + f]
+        src = _json.load(open(os.path.join(R.ROOT, 'data/maps', L + f, 'map.json')))
+        o = next(o for o in src['object_events'] if o['graphics_id'] == 'OBJ_EVENT_GFX_WOMAN_3')
+        shop_clerk(m, o['x'], o['y'], 'Clerk', items, movement=o['movement_type'])
+    r = fl['VeilstoneCity_DeptStore_Roof']
+    r.music = 'MUS_SLATEPORT'
+    r.npc('OBJ_EVENT_GFX_MAN_3', 7, 5, 'Watcher',
+          "From up here you can see the whole city, and the warehouse by the sea.\n\n"
+          "The lights there go on and off all night. Ha... ha...", rx=1, ry=1)
+    return tuple(fl.values())

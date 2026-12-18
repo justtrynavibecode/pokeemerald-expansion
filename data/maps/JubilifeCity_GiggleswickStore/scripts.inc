@@ -24,3 +24,23 @@ JubilifeCity_GiggleswickStore_Text_Customer:
 	.string "three weeks ago.\p"
 	.string "They keep saying it's 'almost\n"
 	.string "ready.' And they keep laughing...$"
+
+JubilifeCity_GiggleswickStore_EventScript_BackDoor::
+	lockall
+	msgbox JubilifeCity_GiggleswickStore_Text_BackDoor, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, JubilifeCity_GiggleswickStore_EventScript_BackDoor_No
+	closemessage
+	playse SE_EXIT
+	warp MAP_JUBILIFE_CITY_GIGGLESWICK_BACK_ROOM, 13, 2
+	waitstate
+	releaseall
+	end
+
+JubilifeCity_GiggleswickStore_EventScript_BackDoor_No::
+	releaseall
+	end
+
+JubilifeCity_GiggleswickStore_Text_BackDoor:
+	.string "A door marked STAFF ONLY. It's not\n"
+	.string "locked...\p"
+	.string "Go through?$"

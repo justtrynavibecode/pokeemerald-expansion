@@ -1545,14 +1545,14 @@
 #define FLAG_SG_ITEM_OLDCHATEAU_CELLAR_TM_SHADOW_BALL 0x908 // Soul Gallery
 #define FLAG_SG_HIDDEN_OLDCHATEAU_CELLAR_MOON_STONE  0x909 // Soul Gallery
 #define FLAG_SG_ITEM_OLDCHATEAU_STUDY_SPELL_TAG      0x90A // Soul Gallery
-#define FLAG_UNUSED_0x90B                           (SYSTEM_FLAGS + 0xAB) // Unused Flag
-#define FLAG_UNUSED_0x90C                           (SYSTEM_FLAGS + 0xAC) // Unused Flag
-#define FLAG_UNUSED_0x90D                           (SYSTEM_FLAGS + 0xAD) // Unused Flag
-#define FLAG_UNUSED_0x90E                           (SYSTEM_FLAGS + 0xAE) // Unused Flag
-#define FLAG_UNUSED_0x90F                           (SYSTEM_FLAGS + 0xAF) // Unused Flag
-#define FLAG_UNUSED_0x910                           (SYSTEM_FLAGS + 0xB0) // Unused Flag
-#define FLAG_UNUSED_0x911                           (SYSTEM_FLAGS + 0xB1) // Unused Flag
-#define FLAG_UNUSED_0x912                           (SYSTEM_FLAGS + 0xB2) // Unused Flag
+#define FLAG_SG_ITEM_LIGHTHOUSE_TOP_TM_THUNDERBOLT   0x90B // Soul Gallery
+#define FLAG_SG_ITEM_VALLEYWINDWORKS_GENERATORS_THUNDER_STONE 0x90C // Soul Gallery
+#define FLAG_SG_ITEM_VALLEYWINDWORKS_GENERATORS_ELECTIRIZER 0x90D // Soul Gallery
+#define FLAG_SG_ITEM_JUBILIFECITY_GIGGLESWICKBACKROOM_SUPER_POTION 0x90E // Soul Gallery
+#define FLAG_SG_ITEM_ETERNACITY_GIGGLESWICKWAREHOUSE_TM_PROTECT 0x90F // Soul Gallery
+#define FLAG_SG_ITEM_ETERNACITY_GIGGLESWICKWAREHOUSE_HYPER_POTION 0x910 // Soul Gallery
+#define FLAG_SG_ITEM_GREATMARSH_SOUTHWEST_TM_PROTECT 0x911 // Soul Gallery
+#define FLAG_SG_HIDDEN_GREATMARSH_NORTHWEST_BIG_MUSHROOM 0x912 // Soul Gallery
 #define FLAG_UNUSED_0x913                           (SYSTEM_FLAGS + 0xB3) // Unused Flag
 #define FLAG_UNUSED_0x914                           (SYSTEM_FLAGS + 0xB4) // Unused Flag
 #define FLAG_UNUSED_0x915                           (SYSTEM_FLAGS + 0xB5) // Unused Flag

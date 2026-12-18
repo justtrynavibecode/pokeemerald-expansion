@@ -175,6 +175,13 @@
       "elevation": 0,
       "dest_map": "MAP_ETERNA_CITY_MART",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 26,
+      "y": 26,
+      "elevation": 0,
+      "dest_map": "MAP_ETERNA_CITY_GIGGLESWICK_WAREHOUSE",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],
@@ -205,7 +212,7 @@
     },
     {
       "type": "sign",
-      "x": 26,
+      "x": 29,
       "y": 26,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",

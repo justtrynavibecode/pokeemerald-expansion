@@ -4,15 +4,15 @@
 CanalaveCity_Library_MapScripts::
 	.byte 0
 
-@ RESERVED: library upper floors and the lake legend.
 CanalaveCity_Library_EventScript_Librarian::
 	msgbox CanalaveCity_Library_Text_Librarian, MSGBOX_NPC
 	end
 
 CanalaveCity_Library_Text_Librarian:
 	.string "Welcome to the Canalave Library.\p"
-	.string "The upper floors are closed for\n"
-	.string "repairs. Shh!$"
+	.string "Stories and history are upstairs.\n"
+	.string "The old legends are on the top\l"
+	.string "floor. Shh!$"
 
 CanalaveCity_Library_EventScript_Reader::
 	msgbox CanalaveCity_Library_Text_Reader, MSGBOX_NPC

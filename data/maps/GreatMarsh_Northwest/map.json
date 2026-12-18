@@ -1,0 +1,43 @@
+{
+  "id": "MAP_GREAT_MARSH_NORTHWEST",
+  "name": "GreatMarsh_Northwest",
+  "layout": "LAYOUT_SAFARI_ZONE_NORTHWEST",
+  "music": "MUS_SAFARI_ZONE",
+  "region": "REGION_HOENN",
+  "region_map_section": "MAPSEC_GREAT_MARSH",
+  "requires_flash": false,
+  "weather": "WEATHER_SHADE",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_GREAT_MARSH_NORTH",
+      "offset": 0,
+      "direction": "right"
+    },
+    {
+      "map": "MAP_GREAT_MARSH_SOUTHWEST",
+      "offset": 0,
+      "direction": "down"
+    }
+  ],
+  "object_events": [],
+  "warp_events": [],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "hidden_item",
+      "x": 10,
+      "y": 10,
+      "elevation": 3,
+      "item": "ITEM_BIG_MUSHROOM",
+      "flag": "FLAG_SG_HIDDEN_GREATMARSH_NORTHWEST_BIG_MUSHROOM",
+      "quantity": 1,
+      "underfoot": false
+    }
+  ]
+}
