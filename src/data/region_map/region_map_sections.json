@@ -313,36 +313,36 @@
       "height": 1
     },
     {
-      "id": "MAPSEC_ROUTE_124",
-      "name": "ROUTE 124",
-      "x": 20,
-      "y": 3,
-      "width": 4,
+      "id": "MAPSEC_SINNOH_LEAGUE",
+      "name": "POKEMON LEAGUE",
+      "x": 25,
+      "y": 5,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_ROUTE_223",
+      "name": "ROUTE 223",
+      "x": 25,
+      "y": 7,
+      "width": 1,
       "height": 3
     },
     {
-      "id": "MAPSEC_ROUTE_125",
-      "name": "ROUTE 125",
-      "x": 24,
-      "y": 3,
-      "width": 2,
-      "height": 2
+      "id": "MAPSEC_SUNYSHORE_CITY",
+      "name": "SUNYSHORE CITY",
+      "x": 25,
+      "y": 10,
+      "width": 1,
+      "height": 1
     },
     {
-      "id": "MAPSEC_ROUTE_126",
-      "name": "ROUTE 126",
-      "x": 20,
-      "y": 6,
-      "width": 3,
-      "height": 3
-    },
-    {
-      "id": "MAPSEC_ROUTE_127",
-      "name": "ROUTE 127",
+      "id": "MAPSEC_ROUTE_222",
+      "name": "ROUTE 222",
       "x": 23,
-      "y": 6,
-      "width": 3,
-      "height": 3
+      "y": 10,
+      "width": 2,
+      "height": 1
     },
     {
       "id": "MAPSEC_SNOWPOINT_CITY",
@@ -563,8 +563,8 @@
     {
       "id": "MAPSEC_VICTORY_ROAD",
       "name": "VICTORY ROAD",
-      "x": 27,
-      "y": 9,
+      "x": 25,
+      "y": 6,
       "width": 1,
       "height": 1
     },

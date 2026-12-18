@@ -38,7 +38,15 @@ def _rename_mapsec(old, new):
     import subprocess
     files = subprocess.run(['grep', '-rlw', old, 'src', 'include', 'data', 'asm'], cwd=ROOT,
                            capture_output=True, text=True).stdout.split()
+    # generated from region_map_sections.json: drop them so make rebuilds them,
+    # since renaming in place would leave them newer than the json and stale
+    generated = ['src/data/region_map/region_map_entries.h', 'include/constants/region_map_sections.h']
+    for rel in generated:
+        if os.path.exists(os.path.join(ROOT, rel)):
+            os.remove(os.path.join(ROOT, rel))
     for rel in files:
+        if rel in generated:
+            continue
         path = os.path.join(ROOT, rel)
         with open(path) as f:
             txt = f.read()
@@ -141,6 +149,10 @@ WORLD = {
     'AcuityLakefront': (372, -410, 46, 40),
     'LakeAcuity': (340, -404, 32, 28),
     'SnowpointCity': (372, -460, 46, 50),
+    # Phase 10/11: Route 213's beach runs east as Route 222 to Sunyshore; Route 223 north to Victory Road
+    'Route222': (660, -48, 70, 28),
+    'SunyshoreCity': (730, -60, 50, 50),
+    'Route223': (740, -130, 30, 70),
 }
 
 
@@ -149,7 +161,8 @@ WORLD = {
 FLAGS_H = os.path.join(ROOT, 'include/constants/flags.h')
 FLAG_POOLS = {
     # hidden items and item balls (must be >= FLAG_HIDDEN_ITEMS_START for hidden items)
-    'items': list(range(0x264, 0x2BC)),
+    # then the free system-flag slots (0x91F and up are daily flags: never touch)
+    'items': list(range(0x264, 0x2BC)) + list(range(0x8E5, 0x91F)),
     # Team Giggleswick mini bases, HQ and all-bases reward
     'giggleswick': list(range(0x493, 0x4F0)),
     # everything else (gates, one-off map states)
@@ -166,7 +179,7 @@ def alloc_flag(name, pool='items', comment='Soul Gallery'):
     if m:
         return int(m.group(1), 16)
     for v in FLAG_POOLS[pool]:
-        pat = re.compile(r'#define FLAG_UNUSED_0x%03X\s+0x0*%X\b[^\n]*' % (v, v))
+        pat = re.compile(r'#define FLAG_UNUSED_0x%03X\s+(0x0*%X\b|\(SYSTEM_FLAGS \+ 0x%X\))[^\n]*' % (v, v, v - 0x860))
         mm = pat.search(s)
         if mm:
             s = s[:mm.start()] + '#define %-44s 0x%03X // %s' % (name, v, comment) + s[mm.end():]

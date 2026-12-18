@@ -264,7 +264,7 @@ def paint_213():
     p.edge_trees_continue = True
     p.forest(0, 0, 80, 2)
     p.forest(0, 2, 2, 12)
-    p.forest(78, 2, 2, 12)
+    p.forest(78, 2, 2, 10)          # east: the beach runs on into Route 222
     p.clear_trees(40, 0, 4, 2)      # north: Valor Lakefront (x 40..43)
     p.clear_trees(0, 8, 2, 4)       # west: Pastoria City (rows 8..11)
     for t in [(14, 2), (16, 2), (56, 2), (58, 2), (66, 4)]:
@@ -273,7 +273,7 @@ def paint_213():
     p.sand_rect(40, 0, 2, 10)
     p.tall_rect(20, 3, 14, 4)
     p.tall_rect(46, 3, 10, 6)
-    p.beach_rect(2, 12, 76, 4)      # the beach
+    p.beach_rect(2, 12, 78, 4)      # the beach (east end: Route 222)
     p.sea_rect(2, 16, 78, 12)       # sea, deep enough that the map edge never shows
     p.forest(0, 12, 2, 16)          # trees on the point next to Pastoria
     p.resolve()

@@ -750,8 +750,8 @@
 #define FLAG_SG_HIDDEN_ROUTE217_NEVER_MELT_ICE       0x2B7 // Soul Gallery
 #define FLAG_SG_ITEM_SNOWPOINT_MAX_REVIVE            0x2B8 // Soul Gallery
 #define FLAG_SG_DEFEATED_SNOWPOINT_GYM               0x2B9 // Soul Gallery
-#define FLAG_UNUSED_0x2BA  0x2BA // Unused Flag
-#define FLAG_UNUSED_0x2BB  0x2BB // Unused Flag
+#define FLAG_SG_ITEM_ROUTE222_RARE_CANDY             0x2BA // Soul Gallery
+#define FLAG_SG_ITEM_SUNYSHORE_PP_MAX                0x2BB // Soul Gallery
 
 // Event Flags
 #define FLAG_HIDE_ROUTE_101_BIRCH_STARTERS_BAG                      0x2BC
@@ -1507,9 +1507,9 @@
 
 #define FLAG_RECEIVED_POKEDEX_FROM_BIRCH            (SYSTEM_FLAGS + 0x84)
 
-#define FLAG_UNUSED_0x8E5                           (SYSTEM_FLAGS + 0x85) // Unused Flag
-#define FLAG_UNUSED_0x8E6                           (SYSTEM_FLAGS + 0x86) // Unused Flag
-#define FLAG_UNUSED_0x8E7                           (SYSTEM_FLAGS + 0x87) // Unused Flag
+#define FLAG_SG_DEFEATED_SUNYSHORE_GYM               0x8E5 // Soul Gallery
+#define FLAG_SG_ITEM_ROUTE223_FULL_RESTORE           0x8E6 // Soul Gallery
+#define FLAG_SG_ITEM_VICTORY_ROAD_MAX_REVIVE         0x8E7 // Soul Gallery
 #define FLAG_UNUSED_0x8E8                           (SYSTEM_FLAGS + 0x88) // Unused Flag
 #define FLAG_UNUSED_0x8E9                           (SYSTEM_FLAGS + 0x89) // Unused Flag
 #define FLAG_UNUSED_0x8EA                           (SYSTEM_FLAGS + 0x8A) // Unused Flag

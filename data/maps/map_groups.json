@@ -90,7 +90,8 @@
     "gMapGroup_SoulGallery_Pastoria",
     "gMapGroup_SoulGallery_Celestic",
     "gMapGroup_SoulGallery_Canalave",
-    "gMapGroup_SoulGallery_Snowpoint"
+    "gMapGroup_SoulGallery_Snowpoint",
+    "gMapGroup_SoulGallery_Sunyshore"
   ],
   "gMapGroup_TownsAndRoutes": [
     "PetalburgCity",
@@ -1232,7 +1233,12 @@
     "Route217",
     "AcuityLakefront",
     "LakeAcuity",
-    "SnowpointCity"
+    "SnowpointCity",
+    "Route222",
+    "SunyshoreCity",
+    "Route223",
+    "SinnohVictoryRoad",
+    "PokemonLeague"
   ],
   "gMapGroup_SoulGallery_Twinleaf": [
     "TwinleafTown_PlayersHouse_1F",
@@ -1386,5 +1392,19 @@
     "SnowpointCity_PokemonCenter_1F",
     "SnowpointCity_PokemonCenter_2F",
     "SnowpointCity_Mart"
+  ],
+  "gMapGroup_SoulGallery_Sunyshore": [
+    "Route222_House",
+    "SunyshoreCity_Lighthouse",
+    "SunyshoreCity_House1",
+    "SunyshoreCity_House2",
+    "SunyshoreCity_House3",
+    "SunyshoreCity_Market",
+    "SunyshoreCity_Gym",
+    "SunyshoreCity_PokemonCenter_1F",
+    "SunyshoreCity_PokemonCenter_2F",
+    "SunyshoreCity_Mart",
+    "PokemonLeague_PokemonCenter_1F",
+    "PokemonLeague_PokemonCenter_2F"
   ]
 }

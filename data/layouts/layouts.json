@@ -9862,6 +9862,61 @@
       "border_filepath": "data/layouts/SnowpointCity_Gym/border.bin",
       "blockdata_filepath": "data/layouts/SnowpointCity_Gym/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ROUTE222",
+      "name": "Route222_Layout",
+      "width": 70,
+      "height": 28,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Rustboro",
+      "border_filepath": "data/layouts/Route222/border.bin",
+      "blockdata_filepath": "data/layouts/Route222/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SUNYSHORE_CITY",
+      "name": "SunyshoreCity_Layout",
+      "width": 50,
+      "height": 50,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Rustboro",
+      "border_filepath": "data/layouts/SunyshoreCity/border.bin",
+      "blockdata_filepath": "data/layouts/SunyshoreCity/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ROUTE223",
+      "name": "Route223_Layout",
+      "width": 30,
+      "height": 70,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Rustboro",
+      "border_filepath": "data/layouts/Route223/border.bin",
+      "blockdata_filepath": "data/layouts/Route223/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_POKEMON_LEAGUE",
+      "name": "PokemonLeague_Layout",
+      "width": 36,
+      "height": 30,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Rustboro",
+      "border_filepath": "data/layouts/PokemonLeague/border.bin",
+      "blockdata_filepath": "data/layouts/PokemonLeague/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SUNYSHORE_CITY_GYM",
+      "name": "SunyshoreCity_Gym_Layout",
+      "width": 9,
+      "height": 112,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_PetalburgGym",
+      "border_filepath": "data/layouts/SunyshoreCity_Gym/border.bin",
+      "blockdata_filepath": "data/layouts/SunyshoreCity_Gym/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

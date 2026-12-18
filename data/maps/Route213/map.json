@@ -20,6 +20,11 @@
       "direction": "left"
     },
     {
+      "map": "MAP_ROUTE222",
+      "offset": 0,
+      "direction": "right"
+    },
+    {
       "map": "MAP_VALOR_LAKEFRONT",
       "offset": 32,
       "direction": "up"

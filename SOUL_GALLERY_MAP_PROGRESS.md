@@ -183,6 +183,26 @@ Fixes and notes this session:
 - Walked in the emulator: the guard runs off, both floors and the stairs, and the boss battle starts. The after-battle scene was checked with the battle skipped in a test build: the boss leaves and the way is clear.
 - Still reserved: mini base 1 (Jubilife Tech Store back room) and mini base 2 (Eterna lot).
 
+## Phases 10 and 11: Sunyshore, Victory Road and the League ✅
+
+| Map | Status | Notes |
+|---|---|---|
+| Route 222 | Done | Route 213's beach now carries on east into it. Fisherman's house, 4 trainers, Rare Candy. |
+| Sunyshore City | Done | Beach town by the sea. Gym, Vista Lighthouse (front room, top floor reserved), PC, Mart, market (reserved), 3 homes. |
+| Sunyshore Gym (Electric) | Built + walked to the leader | A copy of Petalburg's gym with every sliding door open: face a door, press A, pick YES. 4 trainers. **Placeholder leader**, Beacon Badge = `FLAG_BADGE08_GET`. Leader battle not played yet. |
+| Route 223 | Done | North out of Sunyshore to the Victory Road cave. 4 trainers, Full Restore. |
+| Victory Road | Done (one long floor) | Emerald's Victory Road B1F, ladder to ladder on foot, no HMs needed. Hiker, Max Revive. |
+| Pokemon League | Done (plateau) | Comes out of Victory Road. PC, and the League building leads into Emerald's League 1F, which then runs Emerald's Elite Four rooms for now. |
+
+World connections added:
+- Route 213 ↔ Route 222 ↔ Sunyshore ↔ Route 223 → Victory Road → Pokemon League
+
+Fixes and notes this session:
+- **The "items" flag pool ran out.** It now carries on into the free system-flag slots 0x8E5 to 0x91E. 0x91F and up are daily flags and must not be used.
+- **Wrong town names on the popup.** When a Hoenn map section was reused, the header made from `region_map_sections.json` was renamed in place and then not rebuilt, so new towns showed old names (Sunyshore said "ROUTE 126"). `add_mapsec` now deletes that header so `make` rebuilds it. Canalave, Iron Island and the snowy north had the same bug in the Phase 8 and 9 ROMs, and this ROM fixes it.
+- Victory Road first used B2F, which needs Surf. Soul Gallery has no Surf yet, so it moved to B1F.
+- The League guards are still Emerald's and only check for the sixth badge. They should check the eighth badge and say Sinnoh things.
+
 ## Placeholders to replace (search the scripts for these tags)
 - `PLACEHOLDER STARTER PICK`: three balls in Dank's lab. The species list is `STARTERS` in `areas/sandgem.py`.
 - `PLACEHOLDER GATE`: the "you need a Pokémon" check at Sandgem's north exit.
@@ -217,18 +237,18 @@ Fixes and notes this session:
 - Gym puzzles are simple mazes for now (Rustboro and Fortree gym layouts without their special gadgets). Real puzzles can be swapped in later.
 - Badges use Emerald's badge slots, so the trainer card still shows Hoenn badge art.
 - Flags used:
-  - Items use 0x264 and up.
+  - Items use 0x264 to 0x2BB, then 0x8E5 to 0x91E.
   - Starter flags use 0x020 and 0x021.
   - See `FLAG_SG_*` in `include/constants/flags.h`.
 
 ## Next
 - Inside the reserved spots: Maniac Tunnel, Spring Path, Great Marsh, Lake Valor event, Celestic mural.
-- Phase 10: Route 222, Sunyshore City + gym.
-- Phase 11: Route 223, Victory Road, the Pokemon League.
+- The League itself: a Sinnoh Elite Four and Champion, guards that check eight badges.
+- Fight Area / Battle Zone, Routes 224 to 230 and Stark Mountain (post-game).
 - Team Giggleswick sprites and tileset, the two mini bases with tracking flags.
 - Later phases: remaining cities, gyms, dungeons, Battle Zone, Sinnoh region map.
 
-_Last updated: Phase 9 session._
+_Last updated: Phases 10 and 11 session._
 
 ## NPC graphics overhaul (Dec 16)
 All generic human NPCs on every map now use the Platinum NPC sheet. No map, script, coordinate or flag changed. See `NPC_SPRITE_GUIDE.md` and `NPC_REPLACEMENT_LIST.md`.

@@ -959,11 +959,24 @@
 #define TRAINER_SG_SNOWPOINT_GYM_2          951 // Soul Gallery
 #define TRAINER_SG_SNOWPOINT_GYM_3          952 // Soul Gallery
 #define TRAINER_SG_SNOWPOINT_LEADER         953 // Soul Gallery
+#define TRAINER_SG_ROUTE222_FISHERMAN       954 // Soul Gallery
+#define TRAINER_SG_ROUTE222_GUITARIST       955 // Soul Gallery
+#define TRAINER_SG_ROUTE222_BEAUTY          956 // Soul Gallery
+#define TRAINER_SG_ROUTE222_POKEFAN         957 // Soul Gallery
+#define TRAINER_SG_SUNYSHORE_GYM_1          958 // Soul Gallery
+#define TRAINER_SG_SUNYSHORE_GYM_2          959 // Soul Gallery
+#define TRAINER_SG_SUNYSHORE_GYM_3          960 // Soul Gallery
+#define TRAINER_SG_SUNYSHORE_GYM_4          961 // Soul Gallery
+#define TRAINER_SG_SUNYSHORE_LEADER         962 // Soul Gallery
+#define TRAINER_SG_ROUTE223_ACE_M           963 // Soul Gallery
+#define TRAINER_SG_ROUTE223_ACE_F           964 // Soul Gallery
+#define TRAINER_SG_ROUTE223_SWIMMER         965 // Soul Gallery
+#define TRAINER_SG_ROUTE223_EXPERT          966 // Soul Gallery
 // NOTE: Because each Trainer uses a flag to determine when they are defeated, there is only space for 9 additional trainers before trainer flag space overflows
 //       More space can be made by shifting flags around in constants/flags.h or changing how trainer flags are handled
 //       MAX_TRAINERS_COUNT can be increased but will take up additional saveblock space
 
-#define TRAINERS_COUNT_EMERALD     954
+#define TRAINERS_COUNT_EMERALD     967
 #define MAX_TRAINERS_COUNT_EMERALD 1000 // Soul Gallery: room for new trainers (was 864)
 
 #if IS_FRLG

@@ -781,6 +781,23 @@ gStdScripts_End::
 	.include "data/maps/SnowpointCity_PokemonCenter_1F/scripts.inc"
 	.include "data/maps/SnowpointCity_PokemonCenter_2F/scripts.inc"
 	.include "data/maps/SnowpointCity_Mart/scripts.inc"
+	.include "data/maps/Route222/scripts.inc"
+	.include "data/maps/Route222_House/scripts.inc"
+	.include "data/maps/SunyshoreCity/scripts.inc"
+	.include "data/maps/SunyshoreCity_Lighthouse/scripts.inc"
+	.include "data/maps/SunyshoreCity_House1/scripts.inc"
+	.include "data/maps/SunyshoreCity_House2/scripts.inc"
+	.include "data/maps/SunyshoreCity_House3/scripts.inc"
+	.include "data/maps/SunyshoreCity_Market/scripts.inc"
+	.include "data/maps/SunyshoreCity_Gym/scripts.inc"
+	.include "data/maps/SunyshoreCity_PokemonCenter_1F/scripts.inc"
+	.include "data/maps/SunyshoreCity_PokemonCenter_2F/scripts.inc"
+	.include "data/maps/SunyshoreCity_Mart/scripts.inc"
+	.include "data/maps/Route223/scripts.inc"
+	.include "data/maps/SinnohVictoryRoad/scripts.inc"
+	.include "data/maps/PokemonLeague/scripts.inc"
+	.include "data/maps/PokemonLeague_PokemonCenter_1F/scripts.inc"
+	.include "data/maps/PokemonLeague_PokemonCenter_2F/scripts.inc"
 
 .if IS_FRLG
 

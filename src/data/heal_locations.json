@@ -455,6 +455,22 @@
       "y": 29,
       "respawn_map": "MAP_SNOWPOINT_CITY_POKEMON_CENTER_1F",
       "respawn_npc": "LOCALID_SNOWPOINT_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_SUNYSHORE_CITY",
+      "map": "MAP_SUNYSHORE_CITY",
+      "x": 9,
+      "y": 21,
+      "respawn_map": "MAP_SUNYSHORE_CITY_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_SUNYSHORE_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_SINNOH_LEAGUE",
+      "map": "MAP_POKEMON_LEAGUE",
+      "x": 29,
+      "y": 20,
+      "respawn_map": "MAP_POKEMON_LEAGUE_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_SINNOH_LEAGUE_NURSE"
     }
   ]
 }

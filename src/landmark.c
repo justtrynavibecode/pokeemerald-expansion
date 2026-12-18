@@ -335,8 +335,8 @@ static const struct LandmarkList sLandmarkLists[] =
     {MAPSEC_ROUTE_123, 0, Landmarks_Route123_0},
     {MAPSEC_ROUTE_122, 1, Landmarks_Route122_0},
 #endif
-    {MAPSEC_ROUTE_124, 7, Landmarks_Route124_7},
-    {MAPSEC_ROUTE_125, 2, Landmarks_Route125_2},
+    {MAPSEC_SINNOH_LEAGUE, 7, Landmarks_Route124_7},
+    {MAPSEC_ROUTE_223, 2, Landmarks_Route125_2},
     {MAPSEC_SNOWPOINT_CITY, 1, Landmarks_Route128_1},
     {MAPSEC_ROUTE_217, 1, Landmarks_Route131_1},
     {MAPSEC_ROUTE_216, 0, Landmarks_OceanCurrent},
