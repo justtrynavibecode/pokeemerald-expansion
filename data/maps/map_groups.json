@@ -1321,7 +1321,9 @@
     "VeilstoneCity_House2",
     "VeilstoneCity_House3",
     "VeilstoneCity_PokemonCenter_1F",
-    "VeilstoneCity_PokemonCenter_2F"
+    "VeilstoneCity_PokemonCenter_2F",
+    "VeilstoneCity_GiggleswickHQ_1F",
+    "VeilstoneCity_GiggleswickHQ_2F"
   ],
   "gMapGroup_SoulGallery_Valor": [
     "ValorLakefront_Hotel",

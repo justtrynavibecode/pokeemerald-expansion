@@ -734,8 +734,8 @@
 #define FLAG_SG_ITEM_CELESTIC_RARE_CANDY             0x2A7 // Soul Gallery
 #define FLAG_SG_ITEM_MT_CORONET_N_MAX_ETHER          0x2A8 // Soul Gallery
 #define FLAG_SG_HIDDEN_ROUTE211_CALCIUM              0x2A9 // Soul Gallery
-#define FLAG_UNUSED_0x2AA  0x2AA // Unused Flag
-#define FLAG_UNUSED_0x2AB  0x2AB // Unused Flag
+#define FLAG_SG_ITEM_GIGGLESWICK_HQ_1F_FULL_HEAL     0x2AA // Soul Gallery
+#define FLAG_SG_ITEM_GIGGLESWICK_HQ_2F_TM            0x2AB // Soul Gallery
 #define FLAG_UNUSED_0x2AC  0x2AC // Unused Flag
 #define FLAG_UNUSED_0x2AD  0x2AD // Unused Flag
 #define FLAG_UNUSED_0x2AE  0x2AE // Unused Flag
@@ -1222,9 +1222,9 @@
 #define FLAG_ITEM_SAFARI_ZONE_NORTH_EAST_NUGGET                     0x491
 #define FLAG_ITEM_SAFARI_ZONE_SOUTH_EAST_BIG_PEARL                  0x492
 
-#define FLAG_UNUSED_0x493                                           0x493 // Unused Flag
-#define FLAG_UNUSED_0x494                                           0x494 // Unused Flag
-#define FLAG_UNUSED_0x495                                           0x495 // Unused Flag
+#define FLAG_SG_GIGGLESWICK_HQ_OPEN                  0x493 // Soul Gallery
+#define FLAG_SG_DEFEATED_GIGGLESWICK_HQ              0x494 // Soul Gallery
+#define FLAG_SG_HIDE_GIGGLESWICK_BOSS                0x495 // Soul Gallery
 #define FLAG_UNUSED_0x496                                           0x496 // Unused Flag
 #define FLAG_UNUSED_0x497                                           0x497 // Unused Flag
 #define FLAG_UNUSED_0x498                                           0x498 // Unused Flag

@@ -748,6 +748,8 @@ gStdScripts_End::
 	.include "data/maps/Route211East/scripts.inc"
 	.include "data/maps/Route211West/scripts.inc"
 	.include "data/maps/MtCoronet_North/scripts.inc"
+	.include "data/maps/VeilstoneCity_GiggleswickHQ_1F/scripts.inc"
+	.include "data/maps/VeilstoneCity_GiggleswickHQ_2F/scripts.inc"
 
 .if IS_FRLG
 

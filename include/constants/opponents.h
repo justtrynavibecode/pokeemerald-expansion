@@ -926,11 +926,17 @@
 #define TRAINER_SG_ROUTE211_BLACK_BELT      918 // Soul Gallery
 #define TRAINER_SG_ROUTE211_HIKER           919 // Soul Gallery
 #define TRAINER_SG_ROUTE211_GUITARIST       920 // Soul Gallery
+#define TRAINER_SG_GIGGLESWICK_HQ_1         921 // Soul Gallery
+#define TRAINER_SG_GIGGLESWICK_HQ_2         922 // Soul Gallery
+#define TRAINER_SG_GIGGLESWICK_HQ_3         923 // Soul Gallery
+#define TRAINER_SG_GIGGLESWICK_HQ_4         924 // Soul Gallery
+#define TRAINER_SG_GIGGLESWICK_ADMIN_1      925 // Soul Gallery
+#define TRAINER_SG_GIGGLESWICK_BOSS         926 // Soul Gallery
 // NOTE: Because each Trainer uses a flag to determine when they are defeated, there is only space for 9 additional trainers before trainer flag space overflows
 //       More space can be made by shifting flags around in constants/flags.h or changing how trainer flags are handled
 //       MAX_TRAINERS_COUNT can be increased but will take up additional saveblock space
 
-#define TRAINERS_COUNT_EMERALD     921
+#define TRAINERS_COUNT_EMERALD     927
 #define MAX_TRAINERS_COUNT_EMERALD 1000 // Soul Gallery: room for new trainers (was 864)
 
 #if IS_FRLG

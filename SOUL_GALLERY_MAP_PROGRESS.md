@@ -134,6 +134,19 @@ Fixes this session:
 - Mt. Coronet's north passage first used Rusturf Tunnel, which drew its floor as grass with our tiles. It now uses Meteor Falls.
 - Pastoria Gym's ice slides only went one way, so the leader could not be reached. They are stairs now.
 
+## Team Giggleswick HQ (Veilstone) ✅
+
+| Map | Status | Notes |
+|---|---|---|
+| Giggleswick warehouse door | Done | The guard blocks it until you have the Cobble Badge (`FLAG_BADGE04_GET`). Then he panics and runs inside (`FLAG_SG_GIGGLESWICK_HQ_OPEN`). |
+| HQ 1F, warehouse floor | Done | Uses Emerald's Weather Institute 1F. 3 grunts, a worker and a scientist who drop story hints, Full Heal. |
+| HQ 2F, the Fun Lab | Done | Weather Institute 2F. 1 grunt, Admin CHUCKLE, a prisoner, TM12 Taunt, and **Boss GIGGLES** at the back. Beating him sets `FLAG_SG_DEFEATED_GIGGLESWICK_HQ` and he leaves. |
+
+- Team Giggleswick has no sprites of its own yet. It borrows Team Magma's overworld and battle sprites. The Magma trainer classes now read GIGGLESWICK, GIGGLE ADMIN and GIGGLE BOSS in battle (`src/battle_main.c`).
+- The boss's name, dialogue and team, the badge gate and the admin are all **placeholders**. The code is in `tools/soul_gallery/maps/areas/giggleswick_hq.py`.
+- Walked in the emulator: the guard runs off, both floors and the stairs, and the boss battle starts. The after-battle scene was checked with the battle skipped in a test build: the boss leaves and the way is clear.
+- Still reserved: mini base 1 (Jubilife Tech Store back room) and mini base 2 (Eterna lot).
+
 ## Placeholders to replace (search the scripts for these tags)
 - `PLACEHOLDER STARTER PICK`: three balls in Dank's lab. The species list is `STARTERS` in `areas/sandgem.py`.
 - `PLACEHOLDER GATE`: the "you need a Pokémon" check at Sandgem's north exit.
@@ -176,7 +189,7 @@ Fixes this session:
 - Route 206, Wayward Cave (Eterna south to Mt. Coronet).
 - Inside the reserved spots: Maniac Tunnel, Spring Path, Great Marsh, Lake Valor event, Celestic mural.
 - Routes 218 to 222, Canalave, Sunyshore and the north (Snowpoint) side.
-- Team Giggleswick tileset, Veilstone HQ, mini bases with tracking flags.
+- Team Giggleswick sprites and tileset, the two mini bases with tracking flags.
 - Later phases: remaining cities, gyms, dungeons, Battle Zone, Sinnoh region map.
 
 _Last updated: Phase 6/7 session._

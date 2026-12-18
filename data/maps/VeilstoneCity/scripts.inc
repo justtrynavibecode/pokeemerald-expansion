@@ -47,7 +47,6 @@ VeilstoneCity_Text_WarehouseSign:
 	.string "STAFF ONLY. KEEP OUT. This means\n"
 	.string "you!$"
 
-@ GIGGLESWICK HQ (Phase 4): the warehouse door at (40, 41) has no warp yet.
 @ RESERVED: meteorites, the Game Corner, the department store upper floors.
 
 VeilstoneCity_EventScript_BlackBelt::
@@ -67,16 +66,6 @@ VeilstoneCity_Text_Shopper:
 	.string "family run.\p"
 	.string "Now everything has a Giggleswick\n"
 	.string "sticker on it. Even the stairs!$"
-
-@ Team Giggleswick HQ guard (placeholder).
-VeilstoneCity_EventScript_Guard::
-	msgbox VeilstoneCity_Text_Guard, MSGBOX_NPC
-	end
-
-VeilstoneCity_Text_Guard:
-	.string "Hey! This warehouse is off limits.\p"
-	.string "What's inside? Uh... boxes. Normal\n"
-	.string "boxes. Go away!$"
 
 VeilstoneCity_EventScript_OldMan::
 	msgbox VeilstoneCity_Text_OldMan, MSGBOX_NPC
@@ -101,3 +90,33 @@ VeilstoneCity_Text_Girl:
 VeilstoneCity_EventScript_ItemMaxPotion::
 	finditem ITEM_MAX_POTION
 	end
+
+@ GIGGLESWICK HQ guard. PLACEHOLDER gate: opens once you have the Cobble Badge.
+VeilstoneCity_EventScript_HQGuard::
+	lock
+	faceplayer
+	goto_if_set FLAG_BADGE04_GET, VeilstoneCity_EventScript_HQGuardPanic
+	msgbox VeilstoneCity_EventScript_HQGuardText_Locked, MSGBOX_DEFAULT
+	release
+	end
+
+VeilstoneCity_EventScript_HQGuardPanic::
+	playse SE_PIN
+	msgbox VeilstoneCity_EventScript_HQGuardText_Panic, MSGBOX_DEFAULT
+	applymovement VAR_LAST_TALKED, Common_Movement_WalkInPlaceFasterUp
+	waitmovement 0
+	playse SE_EXIT
+	removeobject VAR_LAST_TALKED
+	setflag FLAG_SG_GIGGLESWICK_HQ_OPEN
+	release
+	end
+
+VeilstoneCity_EventScript_HQGuardText_Locked:
+	.string "Hey! This warehouse is off limits.\p"
+	.string "What's inside? Uh... boxes.\n"
+	.string "Normal boxes. Go away!$"
+
+VeilstoneCity_EventScript_HQGuardText_Panic:
+	.string "W-wait, you beat the Gym Leader?\p"
+	.string "Nope! Not my job! I'm telling\n"
+	.string "the boss! Ha... ha ha!$"

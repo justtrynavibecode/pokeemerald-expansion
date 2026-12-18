@@ -3,7 +3,7 @@
 A city carved out of the rock under tall cliffs. The Giggleswick
 Department Store (one floor open), the Game Corner (RESERVED), Pokemon
 Center, apartments, homes, a little fountain plaza and the Giggleswick
-warehouse, the future Team Giggleswick HQ (RESERVED, locked).
+warehouse, which hides the Team Giggleswick HQ (areas/giggleswick_hq.py).
 Gym Leader, gym trainers and teams are PLACEHOLDERS.
 """
 import os
@@ -15,6 +15,7 @@ from mapdef import MapDef
 import regiondata as R
 from areas.common import link_door, pokemon_center, flowers
 from areas.jubilife import put_building, RB, PAVE
+from areas.giggleswick_hq import build_hq
 
 GROUP_OUT = 'gMapGroup_SoulGallery_Overworld'
 GROUP_IN = 'gMapGroup_SoulGallery_Veilstone'
@@ -102,17 +103,13 @@ def build():
     city.sign(17, 17, 'StoreSign', 'GIGGLESWICK DEPARTMENT STORE\n\nEverything you need, and lots you don\'t!')
     city.sign(20, 14, 'CornerSign', 'VEILSTONE GAME CORNER\n\nClosed for renovation.')
     city.sign(43, 40, 'WarehouseSign', 'GIGGLESWICK WAREHOUSE\n\nSTAFF ONLY. KEEP OUT.\nThis means you!')
-    city.add_script('@ GIGGLESWICK HQ (Phase 4): the warehouse door at (40, 41) has no warp yet.\n'
-                    '@ RESERVED: meteorites, the Game Corner, the department store upper floors.\n')
+    city.add_script('@ RESERVED: meteorites, the Game Corner, the department store upper floors.\n')
     city.npc('OBJ_EVENT_GFX_BLACK_BELT', 34, 24, 'BlackBelt',
              "Hoo! The Gym Leader here trains under the waterfall every morning!",
              rx=2, ry=1)
     city.npc('OBJ_EVENT_GFX_WOMAN_4', 16, 30, 'Shopper',
              "The department store used to be family run.\n\nNow everything has a Giggleswick sticker on it. Even the stairs!",
              rx=2, ry=0)
-    city.npc('OBJ_EVENT_GFX_MAN_2', 40, 42, 'Guard',
-             "Hey! This warehouse is off limits.\n\nWhat's inside? Uh... boxes. Normal boxes. Go away!",
-             movement='MOVEMENT_TYPE_FACE_DOWN', rx=0, ry=0, comment='Team Giggleswick HQ guard (placeholder).')
     city.npc('OBJ_EVENT_GFX_OLD_MAN', 49, 30, 'OldMan',
              "Long ago, meteorites fell all around here.\n\nThe people carved their homes right into the rock.",
              rx=1, ry=1)
@@ -159,6 +156,7 @@ def build():
            "Veilstone was a quiet town when I was young. Now it's all shops and lights.", rx=1, ry=1)
 
     build_gym(gym)
+    build_hq(city, d['hq'], mapsec, GROUP_IN, HEADER)
 
     city.save(GROUP_OUT, HEADER % 'Veilstone City')
     for m in (store, corner, gym, flat, h1, h2, h3, pc1, pc2):
